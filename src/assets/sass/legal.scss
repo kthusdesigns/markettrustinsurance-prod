@@ -1,0 +1,47 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// PAGE STYLES
+// Interior pages have their own stylesheet for styles that only exist on
+// that page. Any styles shared between pages, including repeated sections,
+// should go into root.scss
+// ─────────────────────────────────────────────────────────────────────────────
+
+/*========================================
+==                  Hero                ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#hero:not(.homepage) {
+        .container {
+            .inner {
+                .content {
+                    max-height: unset;
+                    min-height: unset;
+
+                    max-width: 1080px;
+                    margin: 0 auto;
+                }
+            }
+        }
+    }
+}
+
+/*========================================
+==            Privacy Policy            ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#legal {
+        .container {
+            .inner {
+                .content {
+                    max-width: 1080px;
+                    margin: 0 auto;
+
+                    h2:not(:first-child) {
+                        padding-top: 0.75em;
+                    }
+                }
+            }
+        }
+    }
+}

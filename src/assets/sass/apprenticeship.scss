@@ -1,0 +1,213 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// PAGE STYLES
+// Interior pages have their own stylesheet for styles that only exist on
+// that page. Any styles shared between pages, including repeated sections,
+// should go into root.scss
+// ─────────────────────────────────────────────────────────────────────────────
+
+/*========================================
+==                Our Team              ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#hero:not(.homepage) {
+        .container {
+            .inner {
+                .content {
+                    .content__text-wrapper {
+                        max-width: 71.125rem; /* 1138px */
+
+                        p {
+                            max-width: 918px;
+                        }
+                    }
+                }
+            }
+        }
+    }    
+}
+
+/*========================================
+==               Candidacy              ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#candidacy {
+        .content {
+            ul {
+                li {
+                    font-size: var(--font-size--body-nested);
+                }
+            }
+        }
+    }    
+}
+
+
+/*========================================
+==                 Form                 ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#form {
+        position: relative;
+        padding: 0 var(--spacing--section-outer-h) var(--spacing--section-outer-h);
+        margin: 0;
+        background-color: var(--color--white-off);
+        border-radius: 0 0 var(--border-radius--24) var(--border-radius--24);
+        z-index: 3;
+
+        .container {
+            .inner {
+                .content {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--spacing--heading-text);
+
+                    .eyebrow-wrapper {
+                        padding: 0 var(--spacing--section-inner-h);
+                    }
+
+                    .content__wrapper.split {
+                        display: grid;
+                        grid-template-columns: repeat(1, minmax(0, 1fr));
+                        gap: var(--spacing--gutter-standard);
+                        padding: var(--spacing--section-inner-h);
+                        background-color: var(--color--white);
+                        border-radius: var(--border-radius--24);
+
+                        .content__wrapper-inner {
+                            min-width: 0;
+
+                            .content__text-wrapper {
+                                .text-wrapper {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: var(--spacing--heading-text);
+                                }
+                            }
+
+                            .content__form-wrapper {
+                                display: flex;
+                                flex-direction: column;
+                                gap: var(--spacing--gutter-standard);
+                                padding: var(--spacing--cards);
+                                background-color: var(--color--pine-700);
+                                border-radius: var(--border-radius--12);
+
+                                h3 {
+                                    color: var(--color--white);
+                                    font-size: var(--font-size--h3);
+                                    font-weight: var(--font-weight--medium);
+                                }
+
+                                form {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: calc(var(--spacing--cards) * 0.75);
+
+                                    .form-fields {
+                                        display: grid;
+                                        grid-template-columns: repeat(1, minmax(0, 1fr));
+                                        gap: calc(var(--spacing--cards) * 0.75);
+
+                                        .form-field {
+                                            position: relative;
+                                            min-width: 0;
+
+                                            label {
+                                                position: absolute;
+                                                width: 1px;
+                                                height: 1px;
+                                                padding: 0;
+                                                margin: -1px;
+                                                overflow: hidden;
+                                                clip: rect(0, 0, 0, 0);
+                                                white-space: nowrap;
+                                                border: 0;
+                                            }
+
+                                            input,
+                                            textarea {
+                                                display: block;
+                                                width: 100%;
+                                                padding: 1rem 1.5rem;
+                                                color: var(--color--pine-700);
+                                                background-color: var(--color--pine-50);
+                                                border: none;
+                                                border-radius: var(--border-radius--8);
+                                                font-family: var(--font--uncutsans);
+                                                font-size: var(--font-size--body-nested);
+                                                font-weight: var(--font-weight--medium);
+                                                line-height: 1.5;
+
+                                                &::placeholder {
+                                                    color: var(--color--pine-400);
+                                                    opacity: 1;
+                                                }
+
+                                                &:focus-visible {
+                                                    background-color: var(--color--green-300);
+                                                    outline: none;
+                                                }
+                                            }
+
+                                            textarea {
+                                                min-height: 9rem;
+                                                resize: vertical;
+                                            }
+                                        }
+                                    }
+
+                                    .button-wrapper {
+                                        justify-content: flex-start;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 768px) {
+    section#form {
+        .container {
+            .inner {
+                .content {
+                    .content__wrapper.split {
+                        .content__wrapper-inner {
+                            .content__form-wrapper {
+                                form {
+                                    .form-fields {
+                                        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+                                        .form-field.full-width {
+                                            grid-column: 1 / -1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 992px) {
+    section#form {
+        .container {
+            .inner {
+                .content {
+                    .content__wrapper.split {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                }
+            }
+        }
+    }
+}

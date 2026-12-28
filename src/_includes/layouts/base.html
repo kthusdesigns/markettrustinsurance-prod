@@ -1,0 +1,266 @@
+<!-- A fully fleshed-out <head>, dynamically changing based on client.json and the page front matter -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Standard meta tags -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ client.domain }}{{ page.url }}">
+    <meta name="generator" content="{{ eleventy.generator }}">
+    {% if page.url == '/thank-you/' or page.url == '/404.html' %}
+        <meta name="robots" content="noindex">
+    {% endif %}
+
+    <!--Social Media Display-->
+    <meta property="og:title" content="{{ title }}" />
+    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:type" content="{% if contentType == 'education-post' %}article{% else %}website{% endif %}" />
+    <meta property="og:image" content="{% if image %}{{ client.domain }}{{ image }}{% else %}https://res.cloudinary.com/dxave0gy0/image/upload/v1795033378/OG_Image-1200x630_ajwqln.jpg{% endif %}" />
+    <meta property="og:image:secure_url" content="{% if image %}{{ client.domain }}{{ image }}{% else %}https://res.cloudinary.com/dxave0gy0/image/upload/v1795033378/OG_Image-1200x630_ajwqln.jpg{% endif %}" />
+
+    <!--Favicons-->
+    <!-- https://realfavicongenerator.net/ -->
+    <link rel="icon" type="image/png" href="/assets/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Satus Health & Wellness" />
+    <link rel="manifest" href="/assets/favicons/site.webmanifest" />
+
+    <!-- Browser theme color -->
+    <meta name="msapplication-TileColor" content="#F2F2F2">
+    <meta name="theme-color" content="#F2F2F2">
+
+    <!-- Preloads -->
+    <link rel="preload" as="image" href="/assets/svgs/LOGO_Primary_FullColor.svg">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/UncutSans-Regular.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/UncutSans-Medium.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/UncutSans-SemiBold.woff2" crossorigin>
+
+    <!-- Sitewide Stylesheets and Scripts -->
+    <link rel="stylesheet" href="/assets/css/root.css">
+    <script defer src="/assets/js/nav.js"></script>
+
+    <!-- preloadImg -->
+    {% if preloadImg %}
+        <link rel="preload" as="image" href="{{ preloadImg }}" />
+    {% endif %}
+
+    <!-- Critical styles are loaded first -->
+    <link rel="stylesheet" href="/assets/css/critical.css" />
+
+    {% block head %}{% endblock %}
+
+    <!-- Keen Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/keen-slider@latest/keen-slider.min.css" />
+
+    <!-- Umami Analytics -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="324c3aa8-5edc-4d94-aa7d-8db463fe78d6"></script>
+
+    <!-- Page Title -->
+    <title>{{ title }}</title>
+</head>
+
+<body>
+    <!--Screen reader skip main nav-->
+    <a class="skip" aria-label="skip to main content" href="#main">Click To Skip To Main Content</a>
+
+    {% include "sections/header.html" %}
+
+    <main id="main">
+        {% block body %}{% endblock %}
+    </main>
+
+    {% include "sections/footer.html" %}
+
+    <!-- Keen Slider -->
+    <script src="https://cdn.jsdelivr.net/npm/keen-slider@latest/keen-slider.js"></script>
+
+    <!-- Keen Slider: Initialization -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Initialize all sliders automatically
+            document.querySelectorAll("[data-slider]").forEach(root => {
+
+                const sliderElement = root.querySelector(".keen-slider");
+                if (!sliderElement) return;
+
+                const prevButton = root.querySelector("[data-slider-prev]");
+                const nextButton = root.querySelector("[data-slider-next]");
+
+                const slideCount = sliderElement.querySelectorAll(".keen-slider__slide").length;
+                if (!slideCount) return;
+
+                // Slider configuration
+                const mobile = root.dataset.sliderMobile || "1";
+                const tablet = root.dataset.sliderTablet || "2";
+                const desktop = root.dataset.sliderDesktop || "3";
+
+                const autoplayDelay = Number(root.dataset.sliderAutoplay || 0);
+                const pauseDuration = Number(root.dataset.sliderPause || 3000);
+                const animationDuration = Number(root.dataset.sliderDuration || 800);
+
+                const autoMove = root.dataset.sliderAutoMove === "true";
+                const autoMoveSpeed = Number(root.dataset.sliderAutoSpeed || 8000);
+                const allowLoop = root.dataset.sliderLoop !== "false";
+
+                const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+                let autoplayInterval;
+                let resumeTimeout;
+
+                // Responsive slide settings
+                function slideOptions(value) {
+                    const perView = value === "auto"
+                        ? "auto"
+                        : Math.min(slideCount, Math.max(1, Number(value) || 1));
+
+                    const movable = perView === "auto"
+                        ? slideCount > 1
+                        : slideCount > perView;
+
+                    return {
+                        slides: { perView },
+                        loop: allowLoop && movable,
+                        drag: movable,
+                    };
+                }
+
+                // Continuous automatic movement
+                function AutoMove(slider) {
+                    const moveAnim = {
+                        duration: autoMoveSpeed,
+                        easing: t => t,
+                    };
+
+                    function move() {
+                        if (!slider.options.loop || !slider.track.details) return;
+                        slider.moveToIdx(slider.track.details.abs + 5, true, moveAnim);
+                    }
+
+                    slider.on("created", move);
+                    slider.on("animationEnded", move);
+                    slider.on("updated", move);
+                }
+
+                // Navigation button states
+                function updateArrows(slider) {
+                    const details = slider.track.details;
+                    if (!details) return;
+
+                    if (prevButton) {
+                        prevButton.disabled = !slider.options.drag ||
+                            (!slider.options.loop && details.rel <= details.minIdx);
+                    }
+
+                    if (nextButton) {
+                        nextButton.disabled = !slider.options.drag ||
+                            (!slider.options.loop && details.rel >= details.maxIdx);
+                    }
+                }
+
+                // Autoplay controls
+                function stopAutoplay() {
+                    clearInterval(autoplayInterval);
+                    clearTimeout(resumeTimeout);
+                }
+
+                function startAutoplay(slider) {
+                    clearInterval(autoplayInterval);
+
+                    if (!autoplayDelay || reducedMotion || !slider.options.loop ||
+                        document.hidden || root.matches(":hover") ||
+                        root.contains(document.activeElement)) return;
+
+                    autoplayInterval = setInterval(() => slider.next(), autoplayDelay);
+                }
+
+                function pauseAndResume(slider) {
+                    stopAutoplay();
+
+                    if (!autoplayDelay || reducedMotion) return;
+
+                    resumeTimeout = setTimeout(() => startAutoplay(slider), pauseDuration);
+                }
+
+                // Create slider
+                requestAnimationFrame(() => {
+
+                    const keenSlider = new KeenSlider(
+                        sliderElement,
+                        {
+                            ...slideOptions(mobile),
+                            renderMode: autoMove ? "performance" : "precision",
+                            defaultAnimation: {
+                                duration: reducedMotion ? 0 : animationDuration,
+                            },
+                            breakpoints: {
+                                "(min-width: 600px)": slideOptions(tablet),
+                                "(min-width: 992px)": slideOptions(desktop),
+                            },
+                            created(slider) {
+                                updateArrows(slider);
+                                if (!autoMove) startAutoplay(slider);
+                            },
+                            updated(slider) {
+                                updateArrows(slider);
+                                if (!autoMove) startAutoplay(slider);
+                            },
+                            optionsChanged(slider) {
+                                updateArrows(slider);
+                                if (!autoMove) startAutoplay(slider);
+                            },
+                            slideChanged: updateArrows,
+                        },
+                        autoMove && !reducedMotion ? [AutoMove] : []
+                    );
+
+                    // Navigation events
+                    prevButton?.addEventListener("click", () => {
+                        keenSlider.prev();
+                        pauseAndResume(keenSlider);
+                    });
+
+                    nextButton?.addEventListener("click", () => {
+                        keenSlider.next();
+                        pauseAndResume(keenSlider);
+                    });
+
+                    // Pause autoplay during interaction
+                    if (!autoMove) {
+                        keenSlider.on("dragStarted", () => pauseAndResume(keenSlider));
+
+                        root.addEventListener("mouseenter", stopAutoplay);
+                        root.addEventListener("mouseleave", () => pauseAndResume(keenSlider));
+
+                        root.addEventListener("focusin", stopAutoplay);
+                        root.addEventListener("focusout", event => {
+                            if (!root.contains(event.relatedTarget)) {
+                                pauseAndResume(keenSlider);
+                            }
+                        });
+
+                        document.addEventListener("visibilitychange", () => {
+                            if (document.hidden) {
+                                stopAutoplay();
+                            } else {
+                                pauseAndResume(keenSlider);
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+
+    <!--<script defer src="/assets/js/site-body.js"></script>-->
+
+</body>
+
+</html>

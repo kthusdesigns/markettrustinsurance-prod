@@ -1,0 +1,78 @@
+<!-- ============================================ -->
+<!--                 Navigation                   -->
+<!-- ============================================ -->
+
+{% set navPages = collections.all | eleventyNavigation %}
+
+<header id="navigation">
+    <div class="container">
+        <!-- Logo-->
+        <a href="/" class="nav-logo" aria-label="Go to homepage" data-umami-event="{{ page.url | truncate(24) }}: Nav: Logo (Home)">
+            <img src="/assets/svgs/LOGO_Primary_FullColor.svg" alt="{{client.name}} logo" width="90" height="90" aria-hidden="true" decoding="async">
+        </a>
+        <!-- Nav links -->
+        <nav class="nav-wrapper" role="navigation">
+            <!-- Mobile hamburger menu toggle -->
+            <button class="hamburger-menu" type="button" aria-label="nav-hamburger-menu" aria-expanded="false" aria-controls="navbar-menu" data-umami-event="{{ page.url | truncate(24) }}: Nav: Hamburger">
+                <div class="box" aria-hidden="true">
+                    <span class="line" aria-hidden="true"></span>
+                    <span class="visually-hidden">Menu</span>
+                </div>
+            </button>
+
+            <!-- Main nav links -->
+            <div class="nav-list">
+                <div class="nav-list__inner">
+                    <ul id="expanded" aria-expanded="false">
+
+                        <!-- Services -->
+                        <li class="nav-li">
+                            <a class="nav-link" href="/services/soft-tissue-therapy/" data-umami-event="{{ page.url | truncate(24) }}: Nav: Srv: STT">Soft tissue therapy</a>
+                        </li>
+
+                        <!-- About -->
+                        <li class="nav-li dropdown">
+                            <div class="submenu-toggle">
+                                <a class="nav-link" href="/about/">About</a>
+                                <button class="submenu-button" aria-expanded="false" aria-label="Toggle Services submenu" type="button">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 7.5L10 12.5L15 7.5" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <ul class="dropdown__ul">
+                                <li class="dropdown__li">
+                                    <a href="/about/" class="dropdown__li-link">About Satus Health & Wellness</a>
+                                </li>
+                                <li class="dropdown__li">
+                                    <a href="/about/soft-tissue-therapy-apprenticeship/" class="dropdown__li-link">Soft Tissue Therapy apprenticeship</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Education -->
+                        <li class="nav-li">
+                            <a class="nav-link" href="/education/" data-umami-event="{{ page.url | truncate(24) }}: Nav: Education">Education</a>
+                        </li>
+
+                        <!-- Contact -->
+                        <li class="nav-li">
+                            <a class="nav-link" href="/contact/" data-umami-event="{{ page.url | truncate(24) }}: Nav: Contact">Contact</a>
+                        </li>
+
+                        <li class="nav-li__button-wrapper">
+                            <div class="nav-li__button">
+                                <a class="button primary" href="{{ client.booking.janeapp }}"
+                                    data-umami-event="{{ page.url | truncate(16) }}: Nav: Book appt">
+                                    Book an appointment
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </nav>
+    </div>
+</header>

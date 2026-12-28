@@ -1,0 +1,347 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// PAGE STYLES
+// Interior pages have their own stylesheet for styles that only exist on
+// that page. Any styles shared between pages, including repeated sections,
+// should go into root.scss
+// ─────────────────────────────────────────────────────────────────────────────
+
+/*========================================
+==                  Hero                ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#hero:not(.homepage) {
+        .container {
+            .inner {
+                .content {
+                    max-height: unset;
+                    min-height: unset;
+                }
+            }
+        }
+    }
+}
+
+
+/*========================================*
+*==                 Form                 ==*
+*=========================================*/
+@media screen and (min-width: 0px) {
+    section#form {
+        position: relative;
+        padding: 0 var(--spacing--section-outer-h) var(--spacing--section-outer-h);
+        margin: 0;
+        background-color: var(--color--white-off);
+        border-radius: 0 0 var(--border-radius--24) var(--border-radius--24);
+        z-index: 3;
+
+        .container {
+            .inner {
+                .content {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--spacing--heading-text);
+
+                    .eyebrow-wrapper {
+                        padding: 0 var(--spacing--section-inner-h);
+                    }
+
+                    .content__wrapper.split {
+                        display: grid;
+                        grid-template-columns: repeat(1, minmax(0, 1fr));
+                        gap: var(--spacing--gutter-standard);
+                        padding: var(--spacing--section-inner-h);
+                        background-color: var(--color--white);
+                        border-radius: var(--border-radius--24);
+
+                        .content__wrapper-inner {
+                            min-width: 0;
+
+                            .content__text-wrapper {
+                                .text-wrapper {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: var(--spacing--heading-text);
+                                }
+                            }
+
+                            .content__form-wrapper {
+                                display: flex;
+                                flex-direction: column;
+                                gap: var(--spacing--gutter-standard);
+                                padding: var(--spacing--cards);
+                                background-color: var(--color--pine-700);
+                                border-radius: var(--border-radius--12);
+
+                                h2 {
+                                    color: var(--color--white);
+                                    font-size: var(--font-size--h3);
+                                    font-weight: var(--font-weight--medium);
+                                }
+
+                                form {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: calc(var(--spacing--cards) * 0.75);
+
+                                    .form-fields {
+                                        display: grid;
+                                        grid-template-columns: repeat(1, minmax(0, 1fr));
+                                        gap: calc(var(--spacing--cards) * 0.75);
+
+                                        .form-field {
+                                            position: relative;
+                                            min-width: 0;
+
+                                            label {
+                                                position: absolute;
+                                                width: 1px;
+                                                height: 1px;
+                                                padding: 0;
+                                                margin: -1px;
+                                                overflow: hidden;
+                                                clip: rect(0, 0, 0, 0);
+                                                white-space: nowrap;
+                                                border: 0;
+                                            }
+
+                                            input,
+                                            select,
+                                            textarea {
+                                                display: block;
+                                                width: 100%;
+                                                padding: 1rem 1.5rem;
+                                                color: var(--color--pine-700);
+                                                background-color: var(--color--pine-50);
+                                                border: none;
+                                                border-radius: var(--border-radius--8);
+                                                font-family: var(--font--uncutsans);
+                                                font-size: var(--font-size--body-nested);
+                                                font-weight: var(--font-weight--medium);
+                                                line-height: 1.5;
+
+                                                &::placeholder {
+                                                    color: var(--color--pine-500);
+                                                    opacity: 1;
+                                                }
+
+                                                &:focus-visible {
+                                                    background-color: var(--color--green-300);
+                                                    outline: none;
+                                                }
+                                            }
+
+                                            textarea {
+                                                min-height: 9rem;
+                                                resize: vertical;
+                                            }
+
+                                            &.select {
+                                                select {
+                                                    appearance: none;
+                                                    padding-right: 3.5rem;
+                                                    cursor: pointer;
+
+                                                    &:invalid {
+                                                        color: var(--color--pine-500);
+                                                    }
+
+                                                    @supports (appearance: base-select) {
+                                                        appearance: base-select;
+
+                                                        &::picker-icon {
+                                                            display: none;
+                                                        }
+
+                                                        &::picker(select) {
+                                                            appearance: base-select;
+                                                            padding: 0.5rem;
+                                                            background-color: rgba(255, 255, 255, 0.72);
+                                                            box-shadow: inset 0 0 0 1px var(--color--pine-100);
+                                                            border: none;
+                                                            border-radius: var(--border-radius--12);
+                                                            backdrop-filter: blur(24px);
+                                                        }
+
+                                                        option {
+                                                            padding: 1rem 1.5rem;
+                                                            color: var(--color--pine-700);
+                                                            background-color: transparent;
+                                                            border-radius: var(--border-radius--8);
+                                                            font-family: var(--font--uncutsans);
+                                                            font-size: var(--font-size--body-nested);
+                                                            font-weight: var(--font-weight--medium);
+                                                            cursor: pointer;
+                                                            transition:
+                                                                color var(--transition--standard),
+                                                                background-color var(--transition--standard);
+
+                                                            &::checkmark {
+                                                                display: none;
+                                                            }
+
+                                                            &:hover,
+                                                            &:focus-visible {
+                                                                color: var(--color--white);
+                                                                background-color: var(--color--pine-500);
+                                                            }
+
+                                                            &:disabled {
+                                                                display: none;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                svg {
+                                                    position: absolute;
+                                                    top: 50%;
+                                                    right: 1.5rem;
+                                                    width: 1.25rem;
+                                                    height: 1.25rem;
+                                                    stroke: var(--color--pine-700);
+                                                    stroke-width: 1.75;
+                                                    stroke-linecap: round;
+                                                    stroke-linejoin: round;
+                                                    transform: translateY(-50%);
+                                                    pointer-events: none;
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    .button-wrapper {
+                                        justify-content: flex-start;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &.contact {
+            .container {
+                .inner {
+                    .content {
+                        .content__wrapper.split {
+                            .content__wrapper-inner {
+                                &:first-child {
+                                    order: 1;
+                                }
+
+                                .content__text-wrapper {
+                                    .text-wrapper {
+                                        .contact-details {
+                                            display: flex;
+                                            flex-direction: column;
+                                            gap: calc(var(--spacing--gutter-standard) * 0.75);
+
+                                            .contact-detail {
+                                                display: flex;
+                                                flex-direction: column;
+                                                align-items: flex-start;
+                                                gap: 0.5rem;
+
+                                                h2 {
+                                                    color: var(--color--pine-700);
+                                                    font-size: var(--font-size--h4);
+                                                    font-weight: var(--font-weight--semibold);
+                                                }
+
+                                                a {
+                                                    display: inline-flex;
+                                                    align-items: flex-start;
+                                                    gap: 0.75rem;
+                                                    max-width: 100%;
+                                                    color: var(--color--pine-700);
+                                                    font-size: var(--font-size--body-nested);
+                                                    font-weight: var(--font-weight--medium);
+                                                    text-decoration: none;
+                                                    overflow-wrap: anywhere;
+                                                    transition: color var(--transition--standard);
+
+                                                    span {
+                                                        font-size: inherit;
+                                                        text-decoration: underline;
+                                                        text-decoration-thickness: 0.125rem;
+                                                        text-decoration-color: var(--color--green-500);
+                                                        text-decoration-skip-ink: auto;
+                                                        text-underline-offset: 4px;
+                                                        transition: text-decoration-color var(--transition--standard);
+                                                    }
+
+                                                    svg {
+                                                        flex: 0 0 1.5rem;
+                                                        width: 1.5rem;
+                                                        height: 1.5rem;
+                                                        margin-top: 0.125rem;
+                                                        stroke: var(--color--pine-700);
+                                                        stroke-width: 1.75;
+                                                        stroke-linecap: round;
+                                                        stroke-linejoin: round;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 768px) {
+    section#form.contact {
+        .container {
+            .inner {
+                .content {
+                    .content__wrapper.split {
+                        .content__wrapper-inner {
+                            &:first-child {
+                                order: 0;
+                            }
+                            
+                            .content__form-wrapper {
+                                form {
+                                    .form-fields {
+                                        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+                                        .form-field.full-width {
+                                            grid-column: 1 / -1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 992px) {
+    section#form.contact {
+        .container {
+            .inner {
+                .content {
+                    .content__wrapper.split {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+                        .content__wrapper-inner {
+                            &:first-child {
+                                order: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

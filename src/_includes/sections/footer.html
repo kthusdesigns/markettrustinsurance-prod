@@ -1,0 +1,144 @@
+<!-- ============================================ -->
+<!--                   Footer                     -->
+<!-- ============================================ -->
+
+<footer id="footer">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="upper">
+                    <div class="upper__inner">
+                        <p class="light">Satus Health & Wellness is centered around the belief that everyone deserves to live pain-free and be able to do all the things they want to do.</p>
+
+                        <!-- Logo-->
+                        <a href="/" class="footer-logo" aria-label="Go to homepage" data-umami-event="{{ page.url | truncate(24) }}: Footer: Logo (Home)">
+                            <img src="/assets/svgs/LOGO_Primary_Inverse.svg" alt="{{client.name}} logo in white" width="114" height="114" aria-hidden="true" decoding="async">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="middle">
+                    <div class="column__wrapper">
+                        <!-- Address -->
+                        <div class="column">
+                            <p class="column-heading">Address</p>
+                            <div class="wrapper wrapper__links">
+                                <a class="link" href="https://www.google.com/maps/place/Satus+Health+%26+Wellness+LLC/@39.5634704,-104.867119,17z/data=!4m6!3m5!1s0x876c853a195ea60b:0xca2c9fe65bb3c54f!8m2!3d39.56352!4d-104.8647372!16s%2Fg%2F11xmfs0wwt?entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D" data-umami-event="{{ page.url | truncate(24) }}: Footer: Address" target="_blank">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 10C20 14.993 14.461 20.193 12.601 21.799C12.4277 21.9293 12.2168 21.9998 12 21.9998C11.7832 21.9998 11.5723 21.9293 11.399 21.799C9.539 20.193 4 14.993 4 10C4 7.87827 4.84285 5.84344 6.34315 4.34315C7.84344 2.84285 9.87827 2 12 2C14.1217 2 16.1566 2.84285 17.6569 4.34315C19.1571 5.84344 20 7.87827 20 10Z" />
+                                        <path d="M9 10L11 12L15 8" />
+                                    </svg>
+                                    384 Inverness Pkwy Suite 125<br>Englewood, CO 80112
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Hours -->
+                        <div class="column">
+                            <p class="column-heading">Hours</p>
+                            <div class="wrapper wrapper__hours">
+                                <div class="hour">
+                                    <p class="day">Monday</p>
+                                    <p>8:00am–6:00pm</p>
+                                </div>
+                                <div class="hour">
+                                    <p class="day">Tuesday</p>
+                                    <p>8:00am–2:30pm</p>
+                                </div>
+                                <div class="hour">
+                                    <p class="day">Wednesday</p>
+                                    <p>8:00am–6:00pm</p>
+                                </div>
+                                <div class="hour">
+                                    <p class="day">Thursday</p>
+                                    <p>Closed</p>
+                                </div>
+                                <div class="hour">
+                                    <p class="day">Friday</p>
+                                    <p>11:00am–6:00pm</p>
+                                </div>
+                                <div class="hour">
+                                    <p class="day">Saturday</p>
+                                    <p>8:00am–1:00pm</p>
+                                </div>
+                                <div class="hour">
+                                    <p class="day">Sunday</p>
+                                    <p>Closed</p>
+                                </div>
+                            </div>
+                            <span>All days and times are subject to change.</span>
+                        </div>
+                        <!-- Contact -->
+                        <div class="column">
+                            <p class="column-heading">Contact</p>
+                            <div class="wrapper wrapper__links">
+                                <a class="link" href="mailto:{{ client.emailObfuscated | safe }}" data-umami-event="{{ page.url | truncate(24) }}: Footer: Email">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M14.536 21.6861C14.574 21.7807 14.6401 21.8615 14.7253 21.9176C14.8106 21.9737 14.9109 22.0023 15.0129 21.9997C15.1149 21.9971 15.2136 21.9633 15.2959 21.903C15.3781 21.8426 15.44 21.7586 15.473 21.6621L21.973 2.66206C22.0051 2.57345 22.0112 2.47756 21.9907 2.38561C21.9702 2.29366 21.9239 2.20945 21.8573 2.14283C21.7907 2.07622 21.7064 2.02995 21.6145 2.00945C21.5225 1.98894 21.4267 1.99505 21.338 2.02706L2.33805 8.52706C2.24155 8.56015 2.15747 8.62197 2.09712 8.70423C2.03677 8.78648 2.00302 8.88523 2.00041 8.98722C1.9978 9.0892 2.02644 9.18955 2.08251 9.27478C2.13857 9.36002 2.21937 9.42606 2.31405 9.46406L10.2441 12.6441C10.4947 12.7444 10.7225 12.8945 10.9136 13.0853C11.1047 13.2761 11.2552 13.5036 11.356 13.7541L14.536 21.6861Z" />
+                                        <path d="M21.8539 2.14697L10.9139 13.086" />
+                                    </svg>
+                                    {{ client.emailObfuscated | safe }}
+                                </a>
+                                <a class="link" href="tel:{{ client.phoneForTelObfuscated | safe }}" data-umami-event="{{ page.url | truncate(24) }}: Footer: Call">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M16 8L22 2" />
+                                        <path d="M22 8V2H16" />
+                                        <path d="M13.832 16.568C14.0385 16.6628 14.2712 16.6845 14.4917 16.6294C14.7122 16.5744 14.9073 16.4458 15.045 16.265L15.4 15.8C15.5863 15.5516 15.8279 15.35 16.1056 15.2111C16.3833 15.0723 16.6895 15 17 15H20C20.5304 15 21.0391 15.2107 21.4142 15.5858C21.7893 15.9609 22 16.4696 22 17V20C22 20.5304 21.7893 21.0391 21.4142 21.4142C21.0391 21.7893 20.5304 22 20 22C15.2261 22 10.6477 20.1036 7.27208 16.7279C3.89642 13.3523 2 8.7739 2 4C2 3.46957 2.21071 2.96086 2.58579 2.58579C2.96086 2.21071 3.46957 2 4 2H7C7.53043 2 8.03914 2.21071 8.41421 2.58579C8.78929 2.96086 9 3.46957 9 4V7C9 7.31049 8.92771 7.61672 8.78885 7.89443C8.65 8.17214 8.44839 8.41371 8.2 8.6L7.732 8.951C7.54842 9.09118 7.41902 9.29059 7.36579 9.51535C7.31256 9.74012 7.33878 9.97638 7.44 10.184C8.80668 12.9599 11.0544 15.2048 13.832 16.568Z" />
+                                    </svg>
+                                    {{ client.phoneFormattedObfuscated | safe }}
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Connect -->
+                        <div class="column">
+                            <p class="column-heading">Connect</p>
+                            <div class="wrapper wrapper__links">
+                                <a class="link" href="{{ client.socials.google }}" data-umami-event="{{ page.url | truncate(24) }}: Footer: Google" target="_blank">
+                                    <svg class="fill" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M21.8079 10.1448H12.213V13.9894H17.7263C17.6377 14.5336 17.4387 15.0688 17.1472 15.5569C16.8133 16.1161 16.4006 16.5418 15.9775 16.866C14.7101 17.8372 13.2325 18.0358 12.2063 18.0358C9.61409 18.0358 7.39919 16.3604 6.54176 14.0838C6.50716 14.0012 6.48418 13.9159 6.4562 13.8315C6.26673 13.2521 6.1632 12.6384 6.1632 12.0006C6.1632 11.3369 6.27531 10.7014 6.47972 10.1013C7.28599 7.73451 9.55082 5.96672 12.2082 5.96672C12.7427 5.96672 13.2574 6.03034 13.7455 6.15724C14.861 6.44725 15.6501 7.01843 16.1336 7.47023L19.0511 4.61313C17.2764 2.98597 14.9629 2 12.2033 2C9.99721 1.99995 7.96042 2.68732 6.29133 3.84899C4.93776 4.79107 3.82764 6.0524 3.07844 7.5173C2.38158 8.87555 2 10.3808 2 11.9991C2 13.6176 2.38216 15.1384 3.07902 16.4841V16.4932C3.81508 17.9218 4.89146 19.1519 6.19967 20.0897C7.34254 20.9089 9.39181 22 12.2033 22C13.8202 22 15.2531 21.7085 16.5169 21.1622C17.4285 20.7681 18.2363 20.2541 18.9676 19.5935C19.9339 18.7206 20.6906 17.6409 21.2072 16.3987C21.7237 15.1565 22 13.7518 22 12.2289C22 11.5196 21.9288 10.7993 21.8079 10.1447V10.1448Z" />
+                                    </svg>
+                                    Google
+                                </a>
+                                <a class="link" href="{{ client.socials.instagram }}" data-umami-event="{{ page.url | truncate(24) }}: Footer: Instagram" target="_blank">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23857 14.7614 7 12 7C9.23857 7 7 9.23857 7 12C7 14.7614 9.23857 17 12 17Z" />
+                                        <path d="M1 16.8889V7.11111C1 3.73604 3.73604 1 7.11111 1H16.8889C20.2639 1 23 3.73604 23 7.11111V16.8889C23 20.2639 20.2639 23 16.8889 23H7.11111C3.73604 23 1 20.2639 1 16.8889Z" />
+                                        <path d="M18 5.51L18.01 5.5" />
+                                    </svg>
+                                    Instagram
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+                
+                <div class="lower">
+                    <div class="column__wrapper">
+                        <div class="column">
+                            <a class="link" href="/privacy-policy/" data-umami-event="{{ page.url | truncate(24) }}: Footer: Priv. Policy">
+                                Privacy Policy
+                            </a>
+                            <a class="link" href="/terms-of-use/" data-umami-event="{{ page.url | truncate(24) }}: Footer: ToS">
+                                Terms of use
+                            </a>
+                        </div>
+                        <div class="column">
+                            <a class="link" href="https://kthusdesigns.com" data-umami-event="{{ page.url | truncate(24) }}: Footer: Site Credit" target="_blank">
+                                Designed & developed by kthus designs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,28 @@
+# -------------------------
+# PAGE-SPECIFIC 301 REDIRECTS
+# -------------------------
+
+/apprenticeship   /about/soft-tissue-therapy-apprenticeship/   301!
+/apprenticeship/  /about/soft-tissue-therapy-apprenticeship/   301!
+
+/scheduling       /contact/                                    301!
+/scheduling/      /contact/                                    301!
+
+
+# -------------------------
+# CANONICAL DOMAIN REDIRECTS
+# -------------------------
+
+# Staging preview → production apex
+https://satushealthwellness-stg.netlify.app/* https://satushealthwellness.com/:splat 301!
+
+# Preserve existing alternate preview rule.
+# Intentionally do not redirect satushealthwellness-prod.netlify.app.
+https://satushealthwellness-production.netlify.app/* https://satushealthwellness.com/:splat 301!
+
+# www → apex
+https://www.satushealthwellness.com/* https://satushealthwellness.com/:splat 301!
+
+# HTTP → HTTPS apex
+http://satushealthwellness.com/* https://satushealthwellness.com/:splat 301!
+http://www.satushealthwellness.com/* https://satushealthwellness.com/:splat 301!

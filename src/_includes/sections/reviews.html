@@ -1,0 +1,86 @@
+<!-- ============================================ -->
+<!--                   Reviews                    -->
+<!-- ============================================ -->
+
+{% set filteredReviews = collections.reviews | reviewsByCategory(reviewCategory | default("all")) %}
+
+{% if filteredReviews | length > 0 %}
+
+<section id="reviews"
+    data-slider="reviews"
+    data-slider-mobile="1"
+    data-slider-tablet="2"
+    data-slider-desktop="3"
+    data-slider-loop="false">
+
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="content__wrapper">
+                    <span class="eyebrow">{{ reviewsEyebrow | default("Patient experiences") }}</span>
+
+                    <div class="content__wrapper-inner">
+                        <div class="content__text-wrapper">
+                            <div class="text-wrapper">
+                                <h2>{{ reviewsHeading | default("Words from the people we’ve cared for") }}</h2>
+
+                                <div class="slider-nav">
+                                    <button type="button" class="slider-nav__arrow slider-nav__arrow--prev" data-slider-prev aria-label="Previous review" data-umami-event="{{ page.url | truncate(16) }}: Reviews: Prev">
+                                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="56" height="56" rx="8"/>
+                                            <path d="M31 34L25 28L31 22"/>
+                                        </svg>
+                                    </button>
+
+                                    <button type="button" class="slider-nav__arrow slider-nav__arrow--next" data-slider-next aria-label="Next review" data-umami-event="{{ page.url | truncate(16) }}: Reviews: Next">
+                                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="56" height="56" rx="8"/>
+                                            <path d="M25 34L31 28L25 22"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cards-wrapper">
+                            <div class="keen-slider" aria-label="Patient reviews" aria-roledescription="carousel">
+                                {% for item in filteredReviews %}
+                                    <div class="keen-slider__slide">
+                                        <div class="card">
+                                            <p class="card__review">{{ item.data.review | escape }}</p>
+
+                                            <div class="card__bottom">
+                                                <span class="card__name">{{ item.data.name | escape }}</span>
+
+                                                <div class="card__stars" role="img" aria-label="{{ item.data.rating }} out of 5 stars">
+                                                    {% for star in range(1, 6) %}
+                                                        <svg class="{% if star > item.data.rating %}empty{% endif %}" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aroa-hidden="true">
+                                                            <path d="M10.5324 18.1429C10.682 18.0187 10.7835 17.846 10.8192 17.6549C11.1065 15.9462 11.9194 14.3696 13.1445 13.1444C14.3697 11.9192 15.9463 11.1064 17.655 10.819C17.8462 10.7833 18.0188 10.6819 18.1431 10.5323C18.2673 10.3827 18.3353 10.1943 18.3353 9.99988C18.3353 9.80541 18.2673 9.61706 18.1431 9.46746C18.0188 9.31786 17.8462 9.21642 17.655 9.18071C15.9463 8.89335 14.3697 8.08053 13.1445 6.85535C11.9194 5.63016 11.1065 4.05355 10.8192 2.34488C10.7835 2.15372 10.682 1.98106 10.5324 1.85681C10.3828 1.73256 10.1945 1.66455 10 1.66455C9.80553 1.66455 9.61719 1.73256 9.46758 1.85681C9.31798 1.98106 9.21654 2.15372 9.18084 2.34488C8.89347 4.05355 8.08065 5.63016 6.85547 6.85535C5.63029 8.08053 4.05367 8.89335 2.345 9.18071C2.15384 9.21642 1.98118 9.31786 1.85693 9.46746C1.73269 9.61706 1.66467 9.80541 1.66467 9.99988C1.66467 10.1943 1.73269 10.3827 1.85693 10.5323C1.98118 10.6819 2.15384 10.7833 2.345 10.819C4.05367 11.1064 5.63029 11.9192 6.85547 13.1444C8.08065 14.3696 8.89347 15.9462 9.18084 17.6549C9.21654 17.846 9.31798 18.0187 9.46758 18.1429C9.61719 18.2672 9.80553 18.3352 10 18.3352C10.1945 18.3352 10.3828 18.2672 10.5324 18.1429Z" />
+                                                        </svg>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="button-wrapper">
+                            {% set umamiSection = 'Reviews' %}
+                            {% include "components/cta-primary--book-an-appointment.html" %}
+
+                            <a class="button secondary" href="https://www.google.com/search?q=satus+health+wellness&oq=satus+health+wellness&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIPCAEQLhgNGK8BGMcBGIAEMgkIAhAAGA0YgAQyCQgDEAAYDRiABDIJCAQQABgNGIAEMgkIBRAAGA0YgAQyBggGEEUYPTIGCAcQRRg90gEIMTU1OGowajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x876c853a195ea60b:0xca2c9fe65bb3c54f,3,,,," data-umami-event="{{ page.url | truncate(16) }}: Reviews: Leave Review" target="_blank">
+                                Leave us a review
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endif %}

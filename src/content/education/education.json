@@ -1,0 +1,8 @@
+{
+  "layout": "layouts/post.html",
+  "tags": ["post", "sitemap"],
+  "permalink": "/education/{{ page.fileSlug }}/index.html",
+  "eleventyComputed": {
+    "description": "{{ page.inputPath | educationDescription }}"
+  }
+}

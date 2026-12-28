@@ -1,0 +1,161 @@
+# Use DecapBridge PKCE auth (required)
+backend:
+  name: git-gateway
+  repo: kthusdesigns/satushealthwellness-prod
+  branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/ca9f4249-1c32-4509-9a32-615037b28544/pkce
+  auth_token_endpoint: /sites/ca9f4249-1c32-4509-9a32-615037b28544/token
+  gateway_url: https://gateway.decapbridge.com
+
+  # See who did what (optional)
+  commit_messages:
+    create: Create {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    update: Update {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    delete: Delete {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    uploadMedia: Upload “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    deleteMedia: Delete “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    openAuthoring: Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge
+
+# Enable PKCE fields (optional, recommended)
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
+# Site logo
+logo_url: https://res.cloudinary.com/dxave0gy0/image/upload/v1795568113/Satus_Logo_Admin_twgsna.svg
+
+# Add site links in Decap CMS (optional)
+site_url: https://satushealthwellness.com
+
+# Enable local CMS backend without needing to log in
+local_backend: true
+
+# Blog media, including images inserted into post content
+media_folder: "src/assets/images/education"
+public_folder: "/assets/images/education"
+
+collections:
+  - name: "education"
+    label: "Education"
+    label_singular: "Post"
+    folder: "src/content/education"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}}"
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+        required: true
+
+      - label: "Author"
+        name: "author"
+        widget: "string"
+        required: true
+
+      - label: "Featured Post"
+        name: "featured"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "If multiple posts are featured, only the most recently published one appears in the featured position."
+
+      - label: "Post Image"
+        name: "image"
+        widget: "image"
+        required: true
+        allow_multiple: false
+        hint: "Used on education cards and the article's social sharing preview."
+
+      - label: "Image Alt Text"
+        name: "imageAlt"
+        widget: "string"
+        required: true
+        hint: "Write a description of the image for site visitors using screen readers."
+
+      # These values are assigned by src/admin/index.html on first save/publish.
+      - label: "Content Type"
+        name: "contentType"
+        widget: "hidden"
+        default: "education-post"
+
+      - label: "Publish Date & Time (Denver)"
+        name: "date"
+        widget: "hidden"
+        default: ""
+        required: false
+
+      - label: "Publish Time (Denver)"
+        name: "time"
+        widget: "hidden"
+        default: ""
+        required: false
+
+      - label: "Post Content (required)"
+        name: "body"
+        widget: "markdown"
+        required: true
+        buttons:
+          - bold
+          - italic
+          - link
+          - heading-one
+          - heading-two
+          - heading-three
+          - heading-four
+          - heading-five
+          - heading-six
+          - bulleted-list
+          - numbered-list
+        editor_components: ["image"]
+        default: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        hint: "Replace the placeholder text with your content."
+
+  - name: "reviews"
+    label: "Reviews"
+    label_singular: "Review"
+    folder: "src/content/reviews"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    identifier_field: "name"
+    summary: "{{name}} — {{category}}"
+    fields:
+      - label: "Patient Name"
+        name: "name"
+        widget: "string"
+        required: true
+        hint: "Use the patient's first name and last initial, such as Sean H."
+
+      - label: "Review"
+        name: "review"
+        widget: "text"
+        required: true
+
+      - label: "Star Rating"
+        name: "rating"
+        widget: "number"
+        required: true
+        default: 5
+        value_type: "int"
+        min: 1
+        max: 5
+        step: 1
+
+      - label: "Review Category"
+        name: "category"
+        widget: "select"
+        required: true
+        default: "all"
+        options:
+          - { label: "All categories", value: "all" }
+          - { label: "Soft tissue therapy", value: "soft-tissue-therapy" }
+        hint: "Select the category most relevant to this review."

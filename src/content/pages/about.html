@@ -1,0 +1,217 @@
+---
+title: "About our practice | Satus Health & Wellness | Centennial, CO"
+description: "Get to know Satus Health & Wellness and our approach to care, combining gentle soft tissue therapy, patient education, and individualized treatment."
+permalink: "/about/"
+preloadImg: '/assets/images/PHOTO_About_000-400w.jpeg'
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/about.css">
+    {% include "components/local-schema.html" %}
+{% endblock %}
+
+{% block body %}
+
+<!-- ============================================ -->
+<!--                    Hero                      -->
+<!-- ============================================ -->
+
+<section id="hero" class="hero">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="content__text-wrapper">
+                    <div class="text-wrapper">
+                        <div class="lede">
+                            <span class="eyebrow">About Satus Health & Wellness</span>
+                            <h1>Helping people take a more active role in their care</h1>
+                        </div>
+                        <p>We believe everyone deserves the opportunity to feel better, live more comfortably, and continue doing the things they love. Our practice brings together hands-on treatment, education, and a commitment to helping patients care for their bodies beyond their appointments.</p>
+                    </div>
+                    <div class="button-wrapper">
+                        {% set umamiSection = 'Hero' %}
+                        {% include "components/cta-primary--book-an-appointment.html" %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>    
+</section>
+
+<!-- ============================================ -->
+<!--                Post-Hero: Image              -->
+<!-- ============================================ -->
+
+<section id="post-hero">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="image-wrapper">
+                    {% image './src/assets/images/PHOTO_About_000.jpg', 'Close-up of blooming plants with an out-of-focus background', 'img-bg', 'eager', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', 'high' %}
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                 Our Approach                 -->
+<!-- ============================================ -->
+
+<section id="our-approach">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="content__wrapper blurb">
+                    <span class="eyebrow">Our philosophy of care</span>
+
+                    <div class="content__wrapper-inner">
+                        <div class="content__text-wrapper">
+                            <div class="text-wrapper">
+                                <h2>An approach shaped around your well&#8209;being</h2>
+                                <p>Our approach emphasizes gentle treatment, patient education, and respect for each person's physical needs. We want you to understand what's happening during your sessions and develop the knowledge to care for your body between visits.
+                                <br>
+                                <br>Satus Health & Wellness began with soft tissue therapy, but our vision extends further. As the practice grows, we hope to bring together a wider range of affordable therapies, making individualized care accessible to more people with different needs and experiences.</p>
+                            </div>
+                            <div class="button-wrapper">
+                                {% set umamiSection = 'Approach' %}
+                                {% set umamiAction = 'STT' %}
+                                {% set ctaLink = '/services/soft-tissue-therapy/' %}
+                                {% set ctaCopy = 'Learn about Soft Tissue Therapy' %}
+                                {% include "components/cta-secondary--button.html" %}
+                            </div>
+                        </div>
+                        <div class="image-wrapper">
+                            {% image './src/assets/images/PHOTO_About_001.jpg', 'Lead Soft Tissue Therapy practitioner, Kenny Zwick, assisting female patient with proprioceptic reprogramming', 'img-bg', 'lazy', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', '' %}
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                     Team                    -->
+<!-- ============================================ -->
+
+<section id="our-team">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="content__wrapper split">
+
+                    <div class="content__wrapper-inner">
+                        <div class="content__text-wrapper">
+                            <div class="text-wrapper">
+                                <div class="lede">
+                                    <span class="eyebrow">A personal introduction</span>
+                                    <h2>Treatment starting with the people who care for you</h2>
+                                </div>
+                            </div>
+                            <div class="button-wrapper">
+                                {% set umamiSection = 'How It Works' %}
+                                {% include "components/cta-primary--book-an-appointment.html" %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content__wrapper-inner">
+                        <div class="content__card-wrapper">
+                            <div class="card">
+                                <div class="card__team">
+                                    <div class="image-wrapper">
+                                        {% image './src/assets/images/team/PHOTO_Team-KennyZwick_000.jpg', 'Owner of Satus Health & Wellness and Founder of Soft Tissue Therapy, Kenny Zwick', 'img-bg', 'lazy', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', '' %}
+                                    </div>
+                                    <div class="card__name-title">
+                                        <h3 class="name">Kenny Zwick</h3>
+                                        <h4 class="title">Owner of Satus Health & Wellness & Founder of Soft Tissue Therapy</h4>
+                                    </div>
+                                    <p>Kenny's background in bodywork began with assisted stretching, yoga, and gua sha. Wanting to take a different approach to the methods available, he began developing his own form of bodywork, now known as soft tissue therapy.
+                                    <br>
+                                    <br>His personal experiences with trauma have also shaped how he approaches patient care. He places particular importance on creating a safe, welcoming environment where people with trauma histories can receive bodywork while maintaining control over their treatment.
+                                    <br>
+                                    <br>Looking ahead, Kenny hopes to expand the practice to include a broader range of accessible, affordable therapies.
+                                    <br>
+                                    <br>Outside of his practice, Kenny is an avid rock climber who also coaches high school students at a local climbing gym. He enjoys spending time outdoors, reading, and exchanging book recommendations with patients.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                    Reviews                   -->
+<!-- ============================================ -->
+
+{% set reviewCategory = "all" %}
+{% set reviewsEyebrow = "Treatment success stories" %}
+{% set reviewsHeading = "Meaningful differences treatment has made" %}
+{% include "sections/reviews.html" %}
+
+<!-- ============================================ -->
+<!--                Apprenticeship                -->
+<!-- ============================================ -->
+
+<section id="apprenticeship">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="content__wrapper blurb">
+                    <span class="eyebrow">Soft Tissue Therapy apprenticeship</span>
+
+                    <div class="content__wrapper-inner">
+                        <div class="content__text-wrapper">
+                            <div class="text-wrapper">
+                                <h2>Creating opportunities through teaching and mentorship</h2>
+                                <p>Education has always been an important part of our approach, from helping patients understand their treatment to sharing the knowledge behind the methods we use.
+                                <br>
+                                <br>Our soft tissue therapy apprenticeship is an extension of that commitment, providing an opportunity to learn about the principles and techniques Kenny has developed.</p>
+                            </div>
+                            <div class="button-wrapper">
+                                {% set umamiSection = 'Approach' %}
+                                {% set umamiAction = 'STT' %}
+                                {% set ctaLink = '/services/soft-tissue-therapy/' %}
+                                {% set ctaCopy = 'Learn about Soft Tissue Therapy' %}
+                                {% include "components/cta-secondary--button.html" %}
+                            </div>
+                        </div>
+                        <div class="image-wrapper">
+                            {% image './src/assets/images/PHOTO_About_002.jpg', 'Soft tissue therapist from Satus Health & Wellness assessing a patient’s back pain', 'img-bg', 'lazy', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', '' %}
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                   Prefooter                  -->
+<!-- ============================================ -->
+
+{% set prefooterEyebrow = 'Begin your wellness journey' %}
+{% set prefooterHeading = 'Let’s talk about your care' %}
+{% set prefooterCopy = 'Interested in learning more about our practice or whether soft tissue therapy may be right for you? We’re here to answer your questions and help you decide on your next step.' %}
+{% set pfImgSrc = 'PHOTO_Prefooter.jpg' %}
+{% set pfImgAlt = 'Plant growing with a green, blurred background' %}
+{% include "sections/prefooter.html" %}
+
+{% endblock %}

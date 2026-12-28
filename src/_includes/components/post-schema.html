@@ -1,0 +1,39 @@
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": {{ (client.domain + page.url + "#article") | dump | safe }},
+    "mainEntityOfPage": {
+        "@id": {{ (client.domain + page.url + "#webpage") | dump | safe }}
+    },
+    "headline": {{ title | dump | safe }},
+    "description": {{ description | dump | safe }},
+    {% if image %}
+    "image": {{ (client.domain + image) | dump | safe }},
+    {% endif %}
+    {% if date %}
+    "datePublished": {{ (date | isoDate) | dump | safe }},
+    {% endif %}
+    {% if updated %}
+    "dateModified": {{ (updated | isoDate) | dump | safe }},
+    {% endif %}
+    "author": {
+        {% if author %}
+        "@type": "Person",
+        "name": {{ author | dump | safe }},
+        "worksFor": {
+            "@id": {{ (client.domain + "/#business") | dump | safe }}
+        }
+        {% else %}
+        "@id": {{ (client.domain + "/#business") | dump | safe }}
+        {% endif %}
+    },
+    "publisher": {
+        "@id": {{ (client.domain + "/#business") | dump | safe }}
+    },
+    "inLanguage": "en-US",
+    "isPartOf": {
+        "@id": {{ (client.domain + "/#website") | dump | safe }}
+    }
+}
+</script>

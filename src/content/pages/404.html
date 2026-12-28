@@ -1,0 +1,47 @@
+---
+title: "404 Not Found | Satus Health & Wellness"
+description: "Page not found."
+permalink: "/404/"
+eleventyExcludeFromCollections: true
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/404.css">
+{% endblock %}
+
+{% block body %}
+
+<!-- ============================================ -->
+<!--                     Hero                     -->
+<!-- ============================================ -->
+
+<section id="not-found" class="hero">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="content__text-wrapper">
+                    <div class="text-wrapper">
+                        <div class="lede">
+                            <span class="eyebrow">404 Not Found</span>
+                            <h1>Page not found</h1>
+                        </div>
+                        <p>Please return to the homepage.</p>
+
+                        <div class="button-wrapper">
+                            {% set umamiSection = 'Hero' %}
+                            {% set ctaCopy = 'Return to homepage' %}
+                            {% set ctaLink = '/' %}
+                            {% include "components/cta-secondary--button.html" %}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

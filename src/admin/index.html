@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Content Manager | Satus Health &amp; Wellness</title>
+</head>
+
+<body>
+    <!-- Decap CMS 3.8.3: required for DecapBridge PKCE authentication -->
+    <script src="https://unpkg.com/decap-cms@3.8.3/dist/decap-cms.js"></script>
+
+    <!-- Register preview styles -->
+    <script>
+        CMS.registerPreviewStyle("/admin/decap-preview-styles.css");
+    </script>
+
+    <!-- Custom Education preview -->
+    <script>
+        var EducationPreview = createClass({
+            componentDidMount: function () {
+                this.updateImageCaptions();
+
+                var body = this.bodyNode;
+
+                if (body && typeof MutationObserver !== "undefined") {
+                    var self = this;
+
+                    this.captionObserver = new MutationObserver(function () {
+                        self.updateImageCaptions();
+                    });
+
+                    this.captionObserver.observe(body, {
+                        childList: true,
+                        subtree: true,
+                        attributes: true,
+                        attributeFilter: ["alt"]
+                    });
+                }
+            },
+
+            componentDidUpdate: function () {
+                this.updateImageCaptions();
+            },
+
+            componentWillUnmount: function () {
+                if (this.captionObserver) {
+                    this.captionObserver.disconnect();
+                }
+            },
+
+            updateImageCaptions: function () {
+                var body = this.bodyNode;
+                if (!body) return;
+
+                Array.from(body.querySelectorAll("img[alt]")).forEach(function (img) {
+                    var alt = (img.getAttribute("alt") || "").trim();
+
+                    if (!alt || img.closest("figure")) return;
+
+                    var imageElement = img.parentElement && img.parentElement.tagName === "PICTURE"
+                        ? img.parentElement
+                        : img;
+
+                    var next = imageElement.nextElementSibling;
+
+                    if (next && next.classList.contains("education-preview-caption")) {
+                        if (next.textContent !== alt) {
+                            next.textContent = alt;
+                        }
+                        return;
+                    }
+
+                    var caption = img.ownerDocument.createElement("span");
+                    caption.className = "education-preview-caption";
+                    caption.textContent = alt;
+
+                    imageElement.insertAdjacentElement("afterend", caption);
+                });
+            },
+
+            render: function () {
+                var entry = this.props.entry;
+                var title = entry.getIn(["data", "title"]) || "Untitled article";
+                var author = entry.getIn(["data", "author"]) || "Satus Health & Wellness";
+
+                return h("article", { className: "education-preview" },
+                    h("div", { className: "education-preview-heading" },
+                        h("span", { className: "eyebrow" }, "Written by " + author),
+                        h("h1", {}, title)
+                    ),
+
+                    h("div", {
+                        className: "education-preview-body",
+                        ref: (node) => {
+                            this.bodyNode = node;
+                        }
+                    }, this.props.widgetFor("body"))
+
+                );
+            }
+        });
+
+        CMS.registerPreviewTemplate("education", EducationPreview);
+    </script>
+
+    <!-- Stamp the first save/publish in Denver local time. Retain date on edits. -->
+    <script>
+        (function () {
+            "use strict";
+
+            function getDenverTimestamp() {
+                const now = new Date();
+                const parts = {};
+
+                new Intl.DateTimeFormat("en-US", {
+                    timeZone: "America/Denver",
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hourCycle: "h23",
+                }).formatToParts(now).forEach(part => {
+                    if (part.type !== "literal") parts[part.type] = part.value;
+                });
+
+                const localTimeAsUTC = Date.UTC(
+                    Number(parts.year), Number(parts.month) - 1, Number(parts.day),
+                    Number(parts.hour), Number(parts.minute), Number(parts.second)
+                );
+
+                const nowToSecond = Math.floor(now.getTime() / 1000) * 1000;
+                const offsetMinutes = Math.round((localTimeAsUTC - nowToSecond) / 60000);
+                const absoluteOffset = Math.abs(offsetMinutes);
+
+                const offset = (offsetMinutes < 0 ? "-" : "+") +
+                    String(Math.floor(absoluteOffset / 60)).padStart(2, "0") + ":" +
+                    String(absoluteOffset % 60).padStart(2, "0");
+
+                const time = `${parts.hour}:${parts.minute}:${parts.second}`;
+                const date = `${parts.year}-${parts.month}-${parts.day}`;
+
+                return {
+                    date: `${date}T${time}${offset}`,
+                    time,
+                };
+            }
+
+            CMS.registerEventListener({
+                name: "preSave",
+                handler: ({ entry }) => {
+                    const data = entry.get("data");
+
+                    if (data.get("contentType") !== "education-post" || data.get("date")) {
+                        return;
+                    }
+
+                    const published = getDenverTimestamp();
+                    return data.set("date", published.date).set("time", published.time);
+                },
+            });
+        })();
+    </script>
+</body>
+
+</html>

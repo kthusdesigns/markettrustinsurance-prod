@@ -1,0 +1,188 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// PAGE STYLES
+// Interior pages have their own stylesheet for styles that only exist on
+// that page. Any styles shared between pages, including repeated sections,
+// should go into root.scss
+// ─────────────────────────────────────────────────────────────────────────────
+
+/*========================================
+==		           Hero          	    ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#hero {
+        .container {
+            .inner {
+                .content {
+                    .content__text-wrapper {
+                        h1 {
+                            text-wrap: balance;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*========================================
+==	         FAQs (Accordions)          ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#faqs {
+        .container {
+            .inner {
+                .content {
+                    .content__text-wrapper {
+                        align-items: center;
+                        text-align: center;
+                    }
+
+                    .accordion {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--spacing--content);
+
+                        .accordion__tab {
+                            position: relative;
+                            display: flex;
+                            flex-direction: column;
+                            border: solid 1px var(--color--pine-50);
+                            border-radius: var(--border-radius--24);
+
+                            * {
+                                cursor: pointer;
+                            }
+
+                            input {
+                                position: absolute;
+                                opacity: 0;
+                                z-index: -1;
+                            }
+
+                            label {
+                                position: relative;
+                                display: grid;
+                                grid-template-columns: 1fr 24px;
+                                justify-content: space-between;
+                                gap: var(--spacing--gutter-standard);
+                                padding: var(--spacing--cards) var(--spacing--cards) var(--spacing--cards) calc(var(--spacing--cards) * 1);
+                                font-size: var(--font-size--h4);
+                                font-weight: 500;
+                                line-height: 1.25;
+                                transition: var(--transition--standard);
+
+                                &:not(i)::after {
+                                    content: url('data:image/svg+xml,<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.818361 3.33438C1.06698 3.32105 1.32402 3.44104 1.50943 3.60992L8.01557 10.4761L14.6018 3.52993C15.3982 2.88997 16.4348 3.94767 15.8069 4.80094L8.576 12.427C8.28946 12.6892 7.90601 12.747 7.57311 12.547C5.04904 9.98721 2.58817 7.34741 0.127295 4.7165C-0.218238 4.14766 0.182075 3.36549 0.818361 3.33438Z" fill="%23303030"/></svg>');
+                                    position: absolute;
+                                    top: calc(var(--spacing--cards) * 1.125);
+                                    right: var(--spacing--cards);
+                                    display: inline-block;
+                                    width: 1rem;
+                                    height: 1rem;
+                                    transition: var(--transition--standard);
+                                    transform-origin: center 10px;
+                                }
+                            }
+
+                            input {
+                                &:checked~label {
+                                    padding: var(--spacing--cards) var(--spacing--cards) calc(var(--spacing--cards) * 0.75) calc(var(--spacing--cards) * 1);
+
+                                    &:not(i)::after {
+                                        transform: rotate(-180deg);
+                                    }
+                                }
+
+                                &:checked~.tab__content {
+                                    height: auto;
+                                    padding-bottom: var(--spacing--cards);
+                                    opacity: 1;
+                                }
+                            }
+
+                            .tab__content {
+                                interpolate-size: allow-keywords;
+                                height: 0;
+                                padding-bottom: 0;
+                                overflow: hidden;
+                                opacity: 0;
+                                cursor: unset;
+                                transition:
+                                    height var(--transition--standard),
+                                    padding-bottom var(--transition--standard),
+                                    opacity var(--transition--standard);
+
+                                .tab__content-inner {
+                                    padding: 0 var(--spacing--cards);
+                                    line-height: 1.5;
+                                    cursor: unset;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 992px) {
+    section#faqs {
+        .container {
+            .inner {
+                .content {
+                    .accordion {
+                        .accordion__tab {
+
+                            label {
+                                position: relative;
+                                display: grid;
+                                grid-template-columns: 1fr 24px;
+                                justify-content: space-between;
+                                gap: var(--spacing--gutter-standard);
+                                padding: var(--spacing--cards) var(--spacing--cards) var(--spacing--cards) calc(var(--spacing--cards) * 1);
+                                font-size: var(--font-size--h4);
+                                font-weight: 500;
+                                line-height: 1.25;
+                                transition: var(--transition--standard);
+
+                                &:not(i)::after {
+                                    content: url('data:image/svg+xml,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.22754 5.00152C1.60047 4.98152 1.98603 5.1615 2.26414 5.41482L12.0234 15.714L21.9027 5.29483C23.0973 4.3349 24.6522 5.92145 23.7104 7.20135L12.864 18.6405C12.4342 19.0338 11.859 19.1204 11.3597 18.8205C7.57356 14.9808 3.88225 11.0211 0.190942 7.07469C-0.327358 6.22142 0.273112 5.04818 1.22754 5.00152Z" fill="%23303030"/></svg>');
+                                    top: var(--spacing--cards);
+                                    right: var(--spacing--cards);
+                                    width: 1.5rem;
+                                    height: 1.5rem;
+                                    transform-origin: center center;
+                                }
+                            }
+
+                            input:checked~.tab__content .tab__content-inner {
+                                padding: 0 calc((var(--spacing--cards) * 2) + 1.5rem) 0 var(--spacing--cards);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*========================================
+==			     Prefooter        	    ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#prefooter {
+        .container {
+            .inner {
+                .content {
+                    picture img {
+                        object-position: 30% center;
+                    }
+                }
+            }
+        }
+    }
+}

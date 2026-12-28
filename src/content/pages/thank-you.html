@@ -1,0 +1,47 @@
+---
+title: "Thank You | Satus Health & Wellness"
+description: "Thank you for reaching out to Satus Health & Wellness! We will be in touch soon."
+permalink: "/thank-you/"
+eleventyExcludeFromCollections: true
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/thank-you.css">
+{% endblock %}
+
+{% block body %}
+
+<!-- ============================================ -->
+<!--                Hero: Thank You               -->
+<!-- ============================================ -->
+
+<section id="thank-you" class="hero">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="content__text-wrapper">
+                    <div class="text-wrapper">
+                        <div class="lede">
+                            <span class="eyebrow">Thank you</span>
+                            <h1>Message received!</h1>
+                        </div>
+                        <p>Thank you for getting in touch with Satus Health & Wellness! We will be in touch soon regarding your message.</p>
+
+                        <div class="button-wrapper">
+                            {% set umamiSection = 'Hero' %}
+                            {% set ctaCopy = 'Return to homepage' %}
+                            {% set ctaLink = '/' %}
+                            {% include "components/cta-secondary--button.html" %}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

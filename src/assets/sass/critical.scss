@@ -1,0 +1,256 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// CRITICAL PAGE STYLES
+// Above-the-fold and high-priority styles for the home page's landing section.
+// Put the first section of the home page in here, so it loads immediately.
+// The rest of the home page styles in local.css will be deferred and
+// ─────────────────────────────────────────────────────────────────────────────
+
+/*========================================
+==			     Utilities     		    ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section,
+    footer,
+    header {
+        .container {
+            max-width: 1680px;
+            width: 100%;
+            margin: 0 auto;
+        }
+    }
+
+    section {
+        margin: 0 0 var(--spacing--section-v);
+        padding: 0 var(--spacing--section-inner-h-constrained);
+
+        &:not(#hero) {
+            .content {
+                display: flex;
+                flex-direction: column;
+                row-gap: var(--spacing--content);
+            }
+
+            .content__wrapper {
+                &.blurb {
+                    display: grid;
+                    grid-template-columns: repeat(1, 1fr);
+                    gap: var(--spacing--heading-text);
+                    background-color: var(--color--white-off); // Used to ensure backdrop-filter: blur(); on nav bar works
+
+                    .content__wrapper-inner {
+                        display: grid;
+                        grid-template-columns: repeat(1, 1fr);
+                        align-items: stretch;
+                        gap: calc(var(--spacing--gutter-standard) * 1.14);
+                    }
+
+                    .text-wrapper {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--spacing--heading-text);
+                    }
+
+                    .image-wrapper {
+                        border-radius: var(--border-radius--24);
+                    }
+                }
+
+                &.split {
+                    display: grid;
+                    grid-template-columns: repeat(1, 1fr);
+                    gap: calc(var(--spacing--gutter-standard) * 1.14);
+                    background-color: var(--color--white-off); // Used to ensure backdrop-filter: blur(); on nav bar works
+
+                    .content__text-wrapper {
+                        position: sticky;
+                        top: calc(var(--spacing--gutter-standard) * 2.75);
+                        left: 0;
+                    }
+
+                    .content__card-wrapper {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--spacing--cards);
+
+                        .card {
+                            display: flex;
+                            flex-direction: column;
+                            gap: var(--spacing--gutter-standard);
+                            padding: var(--spacing--cards);
+                            background-color: var(--color--white);
+                            border-radius: var(--border-radius--24);
+
+                            p {
+                                font-size: var(--font-size--body-nested);
+                            }
+                        }
+                    }
+                }
+            }
+    
+            .content__text-wrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+            }
+        }
+
+        .content__text-wrapper {
+            gap: var(--spacing--gutter-standard);
+            
+            .lede {
+                display: flex;
+                flex-direction: column;
+                gap: var(--spacing--heading-text);
+            }
+
+            .text-wrapper {
+                display: flex;
+                flex-direction: column;
+                gap: var(--spacing--heading-text);
+            }
+        }
+    }
+
+    section#hero:not(.homepage) {
+        margin-bottom: var(--spacing--gutter-standard);
+
+        .container {
+            .inner {
+                .content {
+                    display: grid;
+                    grid-template-columns: repeat(1, 1fr);
+                    align-items: end;
+                    gap: calc(var(--spacing--section-inner-h) * 1.5);
+                    padding: calc(var(--spacing--section-v) * 1.5) 0 var(--spacing--gutter-standard);
+
+                    .content__image-wrapper {
+                        order: 1;
+
+                        .image-wrapper {
+                            border-radius: var(--border-radius--12);
+                            overflow: hidden;
+                        }
+                    }
+
+                    .content__text-wrapper {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--spacing--gutter-standard);
+                        max-width: 918px;
+
+                        h1 {
+                            font-size: var(--font-size--h1-int);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    section#post-hero {
+        padding-left: var(--spacing--section-outer-h);
+        padding-right: var(--spacing--section-outer-h);
+
+        .image-wrapper {
+            aspect-ratio: 1480 / 740;
+        }
+    }
+}
+
+@media screen and (min-width: 992px) {
+    section {
+        &:not(#hero) {
+            .content__wrapper {
+                &.blurb {
+                    .content__wrapper-inner {
+                        grid-template-columns: 5fr 7fr;
+                        align-items: stretch;
+
+                        .content__text-wrapper {
+                            order: 1;
+                        }
+
+                        .image-wrapper {
+                            order: 0;
+                        }
+                    }
+                }
+
+                &.split {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+        }
+    }
+
+    section#hero:not(.homepage) {
+        .container {
+            .inner {
+                .content {
+                    max-height: 896px;
+                    min-height: 100vh;
+                    
+                    .content__image-wrapper {
+                        order: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*========================================
+==			    Hero: Home     		    ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+
+    section#hero.homepage {
+        padding: var(--spacing--section-outer-h);
+
+        .container {
+            .inner {
+                .content {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: end;
+                    align-items: start;
+                    gap: calc(var(--spacing--section-inner-h) * 2.5);
+                    max-height: 760px;
+                    padding: calc(var(--spacing--section-v) * 1.5) var(--spacing--section-inner-h) var(--spacing--gutter-standard);
+                    border-radius: var(--border-radius--12);
+                    overflow: hidden;
+
+                    .content__text-wrapper {
+                        display: grid;
+                        gap: var(--spacing--gutter-standard);
+                        max-width: 918px;
+
+                        .lede {
+                            gap: 1rem;
+                        }
+
+                        h1 {
+                            color: var(--color--white);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 992px) {
+    section#hero.homepage {
+        .container {
+            .inner {
+                .content {
+                    height: 100vh;
+                    max-height: 896px;
+                }
+            }
+        }
+    }
+}
