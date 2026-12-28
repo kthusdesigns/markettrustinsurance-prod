@@ -1,0 +1,843 @@
+---
+title: "Personal Insurance in Colorado | Market Trust Insurance Group"
+description: "Review Colorado homeowners, auto, life, umbrella, flood, renters, and specialty insurance options with Market Trust Insurance Group."
+permalink: "/business-insurance/"
+
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="/assets/css/insurance.css">
+{% include "components/local-schema.html" %}
+{% endblock %}
+
+{% block body %}
+
+<!-- ============================================ -->
+<!--                     Hero                     -->
+<!-- ============================================ -->
+
+<section id="hero" class="hero off-white">
+   <div class="container">
+      <div class="inner">
+         <div class="content">
+
+            <div class="content__text-wrapper">
+               <div class="text-wrapper">
+                  <div class="lede">
+                     <span class="eyebrow">Business Insurance in Colorado</span>
+                     <h1>Business Insurance for Colorado Companies</h1>
+                  </div>
+
+                  <p>Market Trust helps Colorado businesses review commercial insurance for their operations, property, vehicles, employees, and industry-specific risks.</p>
+               </div>
+
+               <div class="button-wrapper">
+                  {% set umamiSection = 'Hero' %}
+                  {% include "components/cta-primary--get-insurance-quote.html" %}
+
+               </div>
+            </div>
+
+            <div class="content__image-wrapper">
+               <div class="image-wrapper">
+                  {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance_000.jpg', 'Downtown Denver, CO commercial buildings with businesses covered by insurance through Market Trust', '', 'eager', '(min-width: 992px) 50vw, 100vw', 'high' %}
+               </div>
+            </div>
+
+         </div>
+      </div>
+   </div>
+</section>
+
+<!-- ============================================ -->
+<!--               Insurance Coverage             -->
+<!-- ============================================ -->
+
+<section id="insurance-coverage">
+   <div class="container">
+      <div class="inner">
+         <div class="content">
+
+            <!-- Sticky navigation -->
+
+            <nav class="insurance-navigation" aria-label="Insurance categories">
+
+               <div class="insurance-navigation__desktop">
+                  <h3>On This Page</h3>
+
+                  <a href="#core-commercial-coverage" data-insurance-jump>
+                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M15 21V13C15 12.7348 14.8946 12.4804 14.7071 12.2929C14.5196 12.1054 14.2652 12 14 12H10C9.73478 12 9.48043 12.1054 9.29289 12.2929C9.10536 12.4804 9 12.7348 9 13V21" />
+                        <path d="M3 9.99999C2.99993 9.70906 3.06333 9.42161 3.18579 9.15771C3.30824 8.8938 3.4868 8.65979 3.709 8.47199L10.709 2.47199C11.07 2.1669 11.5274 1.99951 12 1.99951C12.4726 1.99951 12.93 2.1669 13.291 2.47199L20.291 8.47199C20.5132 8.65979 20.6918 8.8938 20.8142 9.15771C20.9367 9.42161 21.0001 9.70906 21 9.99999V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V9.99999Z" />
+                    </svg>
+                     Business Essentials
+                  </a>
+
+                  <a href="#industry-specific-insurance" data-insurance-jump>
+                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M21 7.99998L19 9.99998L17.5 6.29998C17.3585 5.92131 17.1057 5.5944 16.7747 5.36233C16.4437 5.13026 16.0502 5.00393 15.646 4.99998H8.4C7.9925 4.99062 7.59188 5.10599 7.25177 5.33064C6.91166 5.5553 6.64832 5.8785 6.497 6.25698L5 9.99998L3 7.99998" />
+                        <path d="M7 14H7.01" />
+                        <path d="M17 14H17.01" />
+                        <path d="M5 10H19C20.1046 10 21 10.8954 21 12V16C21 17.1046 20.1046 18 19 18H5C3.89543 18 3 17.1046 3 16V12C3 10.8954 3.89543 10 5 10Z" />
+                        <path d="M5 18V20" />
+                        <path d="M19 18V20" />
+                    </svg>
+                     Specialized Industries
+                  </a>
+
+                  <a href="#agricultural-coverage" data-insurance-jump>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M11 15H13C13.5304 15 14.0391 14.7893 14.4142 14.4142C14.7893 14.0391 15 13.5304 15 13C15 12.4696 14.7893 11.9609 14.4142 11.5858C14.0391 11.2107 13.5304 11 13 11H10C9.4 11 8.9 11.2 8.6 11.6L3 17" />
+                        <path d="M7 21L8.6 19.6C8.9 19.2 9.4 19 10 19H14C15.1 19 16.1 18.6 16.8 17.8L21.4 13.4C21.7859 13.0354 22.0111 12.5323 22.0261 12.0016C22.0411 11.4709 21.8447 10.9559 21.48 10.57C21.1153 10.1841 20.6123 9.95892 20.0816 9.94392C19.5508 9.92891 19.0359 10.1254 18.65 10.49L14.45 14.39" />
+                        <path d="M2 16L8 22" />
+                        <path d="M18.9 9.0001C18.9 10.6017 17.6016 11.9001 16 11.9001C14.3983 11.9001 13.1 10.6017 13.1 9.0001C13.1 7.39847 14.3983 6.1001 16 6.1001C17.6016 6.1001 18.9 7.39847 18.9 9.0001Z" />
+                        <path d="M9 5C9 6.65685 7.65685 8 6 8C4.34315 8 3 6.65685 3 5C3 3.34315 4.34315 2 6 2C7.65685 2 9 3.34315 9 5Z" />
+                    </svg>
+                     Agriculture
+                  </a>
+               </div>
+
+               <div class="insurance-navigation__mobile">
+                  <label for="insurance-category">Jump to a Topic</label>
+
+                  <div class="select-wrapper">
+                     <select id="insurance-category">
+                        <option value="">Select an Insurance Category</option>
+
+                        <option value="core-commercial-coverage">Core Commercial Coverage</option>
+                        <option value="industry-specific-insurance">Industry-Specific Insurance</option>
+                        <option value="agricultural-coverage">Agricultural Coverage</option>
+                     </select>
+
+                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" />
+                     </svg>
+                  </div>
+               </div>
+
+            </nav>
+
+            <!-- Coverage topics -->
+
+            <div class="insurance-topics">
+
+                <!-- Core Commercial Coverage -->
+                <section id="core-commercial-coverage" class="insurance-topic" aria-labelledby="core-commercial-coverage-heading">
+                    <div class="content__text-wrapper">
+                        <div class="lede">
+                            <span class="eyebrow">Core Commercial Coverage</span>
+                            <h2 id="core-commercial-coverage-heading">Essential Business Insurance</h2>
+                        </div>
+                        <p>Core commercial policies address common liability, property, vehicle, and employee-related risks.</p>
+                    </div>
+
+                    <div class="content__accordion-wrapper">
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="general-liability-insurance" name="core-commercial-coverage">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M20 13C20 18 16.5 20.5 12.34 21.95C12.1222 22.0238 11.8855 22.0202 11.67 21.94C7.5 20.5 4 18 4 13V5.99996C4 5.73474 4.10536 5.48039 4.29289 5.29285C4.48043 5.10532 4.73478 4.99996 5 4.99996C7 4.99996 9.5 3.79996 11.24 2.27996C11.4519 2.09896 11.7214 1.99951 12 1.99951C12.2786 1.99951 12.5481 2.09896 12.76 2.27996C14.51 3.80996 17 4.99996 19 4.99996C19.2652 4.99996 19.5196 5.10532 19.7071 5.29285C19.8946 5.48039 20 5.73474 20 5.99996V13Z" />
+                                    <path d="M9 12L11 14L15 10" />
+                                </svg>
+                                <span class="accordion__question">General Liability Insurance</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>General liability insurance can address certain third-party bodily injury, property damage, and related claims arising from business operations. It is a common starting point for businesses with customers, job sites, or other public-facing activities.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-GeneralLiability.jpg', 'Welder working on a commerical manufacturing floor', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="commercial-property-insurance" name="core-commercial-coverage">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M12 10H12.01" />
+                                    <path d="M12 14H12.01" />
+                                    <path d="M12 6H12.01" />
+                                    <path d="M16 10H16.01" />
+                                    <path d="M16 14H16.01" />
+                                    <path d="M16 6H16.01" />
+                                    <path d="M8 10H8.01" />
+                                    <path d="M8 14H8.01" />
+                                    <path d="M8 6H8.01" />
+                                    <path d="M9 22V19C9 18.7348 9.10536 18.4804 9.29289 18.2929C9.48043 18.1054 9.73478 18 10 18H14C14.2652 18 14.5196 18.1054 14.7071 18.2929C14.8946 18.4804 15 18.7348 15 19V22" />
+                                    <path d="M6 2H18C19.1046 2 20 2.89543 20 4V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V4C4 2.89543 4.89543 2 6 2Z" />
+                                </svg>
+                                <span class="accordion__question">Commercial Property Insurance</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Commercial property insurance can protect buildings, inventory, furniture, equipment, and other business property against covered causes of loss. Coverage needs depend on the premises, property values, and how the business uses its physical assets.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-CommercialProperty.jpg', 'Feral Mountain Company in Denver, CO, covered by commercial business insurance', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="workers-compensation-insurance" name="core-commercial-coverage">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M10 10V5C10 4.73478 10.1054 4.48043 10.2929 4.29289C10.4804 4.10536 10.7348 4 11 4H13C13.2652 4 13.5196 4.10536 13.7071 4.29289C13.8946 4.48043 14 4.73478 14 5V10" />
+                                    <path d="M14 6C15.5913 6 17.1174 6.63214 18.2426 7.75736C19.3679 8.88258 20 10.4087 20 12V15" />
+                                    <path d="M4 15V12C4 10.4087 4.63214 8.88258 5.75736 7.75736C6.88258 6.63214 8.4087 6 10 6" />
+                                    <path d="M3 15H21C21.5523 15 22 15.4477 22 16V18C22 18.5523 21.5523 19 21 19H3C2.44772 19 2 18.5523 2 18V16C2 15.4477 2.44772 15 3 15Z" />
+                                </svg>
+                                <span class="accordion__question">Workers’ Compensation Insurance</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Workers compensation insurance can provide benefits for covered work-related employee injuries or illnesses, including medical care and certain lost wages. We offer workers' compensation options for Colorado employers reviewing their obligations and coverage needs.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-WorkersComp.jpg', 'Construction crew in Denver, CO', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="commercial-auto-insurance" name="core-commercial-coverage">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M14 18V6C14 5.46957 13.7893 4.96086 13.4142 4.58579C13.0391 4.21071 12.5304 4 12 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V17C2 17.2652 2.10536 17.5196 2.29289 17.7071C2.48043 17.8946 2.73478 18 3 18H5" />
+                                    <path d="M15 18H9" />
+                                    <path d="M19 18H21C21.2652 18 21.5196 17.8946 21.7071 17.7071C21.8946 17.5196 22 17.2652 22 17V13.35C21.9996 13.1231 21.922 12.903 21.78 12.726L18.3 8.376C18.2065 8.25888 18.0878 8.16428 17.9528 8.0992C17.8178 8.03412 17.6699 8.00021 17.52 8H14" />
+                                    <path d="M19 18C19 19.1046 18.1046 20 17 20C15.8954 20 15 19.1046 15 18C15 16.8954 15.8954 16 17 16C18.1046 16 19 16.8954 19 18Z" />
+                                    <path d="M9 18C9 19.1046 8.10457 20 7 20C5.89543 20 5 19.1046 5 18C5 16.8954 5.89543 16 7 16C8.10457 16 9 16.8954 9 18Z" />
+                                </svg>
+                                <span class="accordion__question">Commercial Auto and Fleet Insurance</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Vehicles used for work may need commercial auto coverage for liability and physical damage. Market Trust also lists fleet, commercial trucking, and hired or non-owned vehicle considerations across its commercial insurance topics.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-CommercialAuto.jpg', 'Parked commercial fleet of semi-trucks in Colorado', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="business-owners-policy" name="core-commercial-coverage">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M12 12H12.01" />
+                                    <path d="M16 6V4C16 3.46957 15.7893 2.96086 15.4142 2.58579C15.0391 2.21071 14.5304 2 14 2H10C9.46957 2 8.96086 2.21071 8.58579 2.58579C8.21071 2.96086 8 3.46957 8 4V6" />
+                                    <path d="M22 13C19.0328 14.959 15.5555 16.0033 12 16.0033C8.44445 16.0033 4.96721 14.959 2 13" />
+                                    <path d="M4 6H20C21.1046 6 22 6.89543 22 8V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V8C2 6.89543 2.89543 6 4 6Z" />
+                                </svg>
+                                <span class="accordion__question">Business Owners Policy (BOP)</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>A business owners policy commonly combines general liability and commercial property insurance into one package. It can be a practical starting point for eligible smaller businesses with both property and liability needs. Commercial package insurance provides another approach to combining business coverages.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-BOP.jpg', '', 'Salon in Denver, CO insured with a Business Owners Policy (BOP)', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="commercial-umbrella-insurance" name="core-commercial-coverage">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M12 13V20C12 20.5304 12.2107 21.0391 12.5858 21.4142C12.9609 21.7893 13.4696 22 14 22C14.5304 22 15.0391 21.7893 15.4142 21.4142C15.7893 21.0391 16 20.5304 16 20" />
+                                    <path d="M12 2V4" />
+                                    <path d="M20.992 13C21.1474 13.0013 21.301 12.9663 21.4405 12.8979C21.5801 12.8294 21.7018 12.7294 21.7959 12.6058C21.8901 12.4821 21.9541 12.3382 21.9829 12.1855C22.0118 12.0328 22.0046 11.8754 21.962 11.726C21.3948 9.51484 20.1081 7.55526 18.3046 6.15597C16.501 4.75667 14.2832 3.99719 12.0005 3.99719C9.71779 3.99719 7.49996 4.75667 5.69643 6.15597C3.89289 7.55526 2.60618 9.51484 2.039 11.726C1.99663 11.8747 1.98933 12.0312 2.01768 12.1833C2.04603 12.3353 2.10926 12.4787 2.20239 12.6022C2.29552 12.7256 2.41603 12.8258 2.55443 12.8948C2.69282 12.9639 2.84535 12.9999 3 13H20.992Z" />
+                                </svg>
+                                <span class="accordion__question">Commercial Umbrella Insurance</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Commercial umbrella or excess liability coverage can add limits above qualifying underlying policies, such as general liability and commercial auto. Coverage and required underlying limits depend on the policy.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-CommercialUmbrella.jpg', 'Blue-collar workers fixing a leaking fire hydrant in a public street in Denver, Colorado', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="button-wrapper">
+                        {% set umamiSection = 'Core Commercial Coverage' %}
+                        {% include "components/cta-primary--get-insurance-quote.html" %}
+                        {% set lightness = '' %}
+                        {% include "components/cta-secondary--ask-insurance-question.html" %}
+                    </div>
+                </section>
+
+                <!-- Industry-Specific Insurance -->
+                <section id="industry-specific-insurance" class="insurance-topic" aria-labelledby="industry-specific-insurance-heading">
+                    <div class="content__text-wrapper">
+                        <div class="lede">
+                            <span class="eyebrow">Industry-Specific Insurance</span>
+                            <h2 id="industry-specific-insurance-heading">Business Insurance by Industry</h2>
+                        </div>
+                        <p>Insurance needs vary with the work performed, the people involved, and a company’s contractual obligations.</p>
+                    </div>
+
+                    <div class="content__accordion-wrapper">
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="contractors-and-construction" name="industry-specific-insurance">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M15.0001 12L5.62706 21.373C5.43007 21.57 5.19621 21.7264 4.93881 21.833C4.68142 21.9397 4.40553 21.9946 4.12691 21.9947C3.56421 21.9948 3.02451 21.7713 2.62656 21.3735C2.2286 20.9757 2.00498 20.4361 2.00488 19.8734C2.00479 19.3107 2.22823 18.771 2.62606 18.373L12.0001 9" />
+                                    <path d="M18 15L22 11" />
+                                    <path d="M21.5 11.5L19.586 9.586C19.2109 9.21101 19.0001 8.70239 19 8.172V7.828C18.9999 7.29761 18.7891 6.78899 18.414 6.414L16.757 4.757C15.6321 3.63232 14.1067 3.00034 12.516 3H9L10.243 4.243C11.3679 5.36812 11.9999 6.89397 12 8.485V10L14 12H15.172C15.7024 12.0001 16.211 12.2109 16.586 12.586L18.5 14.5" />
+                                </svg>
+                                <span class="accordion__question">Contractors and Construction</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Contractors, specialty trades, construction companies, handymen, maintenance contractors, arborists, and pool or spa businesses may need a combination of liability, workers' compensation, commercial auto, builders risk, and tools and equipment coverage.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-Contractors.jpg', 'Construction contractor working on-site', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="transportation-and-automotive" name="industry-specific-insurance">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M13 6V11C13 11.2652 13.1054 11.5196 13.2929 11.7071C13.4804 11.8946 13.7348 12 14 12H20.102C20.2345 12 20.3657 12.0264 20.4879 12.0775C20.6101 12.1287 20.721 12.2036 20.814 12.298L21.712 13.208C21.8965 13.3951 22 13.6473 22 13.91V17C22 17.2652 21.8946 17.5196 21.7071 17.7071C21.5196 17.8946 21.2652 18 21 18H18" />
+                                    <path d="M5 18H3C2.73478 18 2.48043 17.8946 2.29289 17.7071C2.10536 17.5196 2 17.2652 2 17V8C2 7.46957 2.21071 6.96086 2.58579 6.58579C2.96086 6.21071 3.46957 6 4 6H16C17.1 6 18.1 6.8 18.4 7.8L19.576 12" />
+                                    <path d="M9 18H14" />
+                                    <path d="M18 18C18 19.1046 17.1046 20 16 20C14.8954 20 14 19.1046 14 18C14 16.8954 14.8954 16 16 16C17.1046 16 18 16.8954 18 18Z" />
+                                    <path d="M9 18C9 19.1046 8.10457 20 7 20C5.89543 20 5 19.1046 5 18C5 16.8954 5.89543 16 7 16C8.10457 16 9 16.8954 9 18Z" />
+                                </svg>
+                                <span class="accordion__question">Transportation and Automotive</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>We work with insurance needs related to trucking, transportation and logistics, fleet operations, cargo and freight, trailers, tow trucks, vehicle dealers, garage liability and garage keepers, limousines, and rideshare services. Coverage considerations differ by vehicle and service type.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-Transportation.jpg', 'Commercial semi trucks, protected through Market Trust Insurance Group, driving through the Colorado mountain highways', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="food-beverage-and-hospitality" name="industry-specific-insurance">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M10 11V16" />
+                                    <path d="M14 11V16" />
+                                    <path d="M6.00012 12.6501C6.00012 12.1931 5.68412 11.8061 5.27312 11.6091C4.41386 11.1986 3.72923 10.495 3.34233 9.62491C2.95544 8.75478 2.89167 7.77517 3.16248 6.86222C3.43329 5.94927 4.02092 5.16289 4.8197 4.64447C5.61849 4.12605 6.57602 3.90961 7.52012 4.03407C7.77559 4.06523 8.03479 4.03144 8.27374 3.93582C8.51269 3.84021 8.72366 3.68587 8.88712 3.48707C9.26205 3.02259 9.73619 2.64791 10.2748 2.39051C10.8133 2.13311 11.4027 1.99951 11.9996 1.99951C12.5965 1.99951 13.1859 2.13311 13.7245 2.39051C14.263 2.64791 14.7372 3.02259 15.1121 3.48707C15.2756 3.68587 15.4865 3.84021 15.7255 3.93582C15.9644 4.03144 16.2236 4.06523 16.4791 4.03407C17.4233 3.90926 18.3811 4.12546 19.1801 4.64377C19.9792 5.16209 20.567 5.94851 20.838 6.86157C21.109 7.77464 21.0452 8.75443 20.6583 9.6247C20.2713 10.495 19.5866 11.1986 18.7271 11.6091C18.3161 11.8061 18.0001 12.1931 18.0001 12.6491V19.0001C18.0001 19.5305 17.7894 20.0392 17.4143 20.4143C17.0393 20.7894 16.5305 21.0001 16.0001 21.0001H8.00012C7.46968 21.0001 6.96098 20.7894 6.5859 20.4143C6.21083 20.0392 6.00012 19.5305 6.00012 19.0001V12.6501Z" />
+                                    <path d="M6 16H18" />
+                                </svg>
+                                <span class="accordion__question">Food, Beverage, and Hospitality</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Restaurants, catering operations, food trucks, hospitality businesses, and businesses serving alcohol appear in Market Trust's industry offerings. Common discussions may include property, liability, employees, vehicles, and liquor-related exposures.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-Hospitality.jpg', 'Bustling restaurant in Denver, CO that is insured through Market Trust', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="professional-and-health-care-services" name="industry-specific-insurance">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M12 7V11" />
+                                    <path d="M14 21V18C14 17.4696 13.7893 16.9609 13.4142 16.5858C13.0391 16.2107 12.5304 16 12 16C11.4696 16 10.9609 16.2107 10.5858 16.5858C10.2107 16.9609 10 17.4696 10 18V21" />
+                                    <path d="M14 9H10" />
+                                    <path d="M18 11H20C20.5304 11 21.0391 11.2107 21.4142 11.5858C21.7893 11.9609 22 12.4696 22 13V19C22 19.5304 21.7893 20.0391 21.4142 20.4142C21.0391 20.7893 20.5304 21 20 21H4C3.46957 21 2.96086 20.7893 2.58579 20.4142C2.21071 20.0391 2 19.5304 2 19V10C2 9.46957 2.21071 8.96086 2.58579 8.58579C2.96086 8.21071 3.46957 8 4 8H6" />
+                                    <path d="M18 21V5C18 4.46957 17.7893 3.96086 17.4142 3.58579C17.0391 3.21071 16.5304 3 16 3H8C7.46957 3 6.96086 3.21071 6.58579 3.58579C6.21071 3.96086 6 4.46957 6 5V21" />
+                                </svg>
+                                <span class="accordion__question">Professional and Health Care Services</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Our industry coverage includes accounting firms, consultants, law firms, dental practices, doctors and nurses, health care facilities, veterinary offices, and personal trainers. Professional liability can be an important part of these conversations.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-HealthCare.jpg', 'Nurse tending to a happy patient in a Colorado hospital', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="retail-property-and-manufacturing" name="industry-specific-insurance">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M12 16H12.01" />
+                                    <path d="M16 16H16.01" />
+                                    <path d="M3 19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H19C19.5304 21 20.0391 20.7893 20.4142 20.4142C20.7893 20.0391 21 19.5304 21 19V8.5C21.0001 8.4103 20.9761 8.32223 20.9304 8.24502C20.8848 8.1678 20.8192 8.10429 20.7405 8.06114C20.6619 8.01798 20.5731 7.99678 20.4835 7.99975C20.3938 8.00271 20.3066 8.02974 20.231 8.078L15.769 10.922C15.6934 10.9703 15.6062 10.9973 15.5165 11.0003C15.4269 11.0032 15.3381 10.982 15.2595 10.9389C15.1808 10.8957 15.1152 10.8322 15.0696 10.755C15.0239 10.6778 14.9999 10.5897 15 10.5V8.5C15.0001 8.4103 14.9761 8.32223 14.9304 8.24502C14.8848 8.1678 14.8192 8.10429 14.7405 8.06114C14.6619 8.01798 14.5731 7.99678 14.4835 7.99975C14.3938 8.00271 14.3066 8.02974 14.231 8.078L9.77 10.922C9.69437 10.9705 9.60707 10.9978 9.51727 11.0009C9.42747 11.004 9.33849 10.9828 9.2597 10.9396C9.1809 10.8965 9.1152 10.8328 9.0695 10.7555C9.0238 10.6781 8.99979 10.5899 9 10.5V5C9 4.46957 8.78929 3.96086 8.41421 3.58579C8.03914 3.21071 7.53043 3 7 3H5C4.46957 3 3.96086 3.21071 3.58579 3.58579C3.21071 3.96086 3 4.46957 3 5V19Z" />
+                                    <path d="M8 16H8.01" />
+                                </svg>
+                                <span class="accordion__question">Retail, Property, and Manufacturing</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Coverage categories include retailers, manufacturing and distribution, commercial real estate, real estate investors, self-storage, offices, and other property-focused businesses. Their needs can involve buildings, products, inventory, business interruption, and liability.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-Retail.jpg', 'Feral Mountain Company retail apparel', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="technology-creative-and-community-organizations" name="industry-specific-insurance">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M12 17V21" />
+                                    <path d="M8 21H16" />
+                                    <path d="M9 17L15.1 10.9C15.4756 10.5319 15.9811 10.3265 16.5071 10.3284C17.033 10.3303 17.537 10.5392 17.91 10.91L22 15" />
+                                    <path d="M10 9C10 10.1046 9.10457 11 8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9Z" />
+                                    <path d="M4 3H20C21.1046 3 22 3.89543 22 5V15C22 16.1046 21.1046 17 20 17H4C2.89543 17 2 16.1046 2 15V5C2 3.89543 2.89543 3 4 3Z" />
+                                </svg>
+                                <span class="accordion__question">Technology, Creative, and Community Organizations</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>We also work with the insurance needs of technology services, media and advertising firms, videographers, nonprofits, religious organizations, and schools. These organizations may need coverage reflecting their operations, professional responsibilities, events, and property.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-Creative.jpg', 'Woman using tablet to create digital art for her clients in Colorado', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="specialized-and-emerging-operations" name="industry-specific-insurance">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M3 12H13" />
+                                    <path d="M3 8V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V16" />
+                                    <path d="M9 16L13 12L9 8" />
+                                </svg>
+                                <span class="accordion__question">Specialized and Emerging Operations</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Our industry coverage options also extend to cannabis businesses, financial institutions, adult foster care or day care operations, livestock-related businesses, and other specialized industries. The quote process can begin with the nature of the business and its specific exposures.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-SpecializedOperations.jpg', 'Business employee working on touch-screen tablet and referencing a receipt in hand', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="button-wrapper">
+                        {% set umamiSection = 'Industry-Specific Insurance' %}
+                        {% include "components/cta-primary--get-insurance-quote.html" %}
+                        {% set lightness = '' %}
+                        {% include "components/cta-secondary--ask-insurance-question.html" %}
+                    </div>
+                </section>
+
+                <!-- Agricultural Coverage -->
+                <section id="agricultural-coverage" class="insurance-topic" aria-labelledby="agricultural-coverage-heading">
+                    <div class="content__text-wrapper">
+                        <div class="lede">
+                            <span class="eyebrow">Agricultural Coverage</span>
+                            <h2 id="agricultural-coverage-heading">Farm, Crop, and Equine Insurance</h2>
+                        </div>
+                        <p>Farm and agricultural operations have distinct property, equipment, animal, vehicle, and liability exposures.</p>
+                    </div>
+
+                    <div class="content__accordion-wrapper">
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="farm-and-crop-insurance" name="agricultural-coverage">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M2 22L16 8" />
+                                    <path d="M3.46997 12.53L4.99997 11L6.52997 12.53C7.18337 13.186 7.55023 14.0741 7.55023 15C7.55023 15.9259 7.18337 16.814 6.52997 17.47L4.99997 19L3.46997 17.47C2.81657 16.814 2.44971 15.9259 2.44971 15C2.44971 14.0741 2.81657 13.186 3.46997 12.53Z" />
+                                    <path d="M7.46997 8.53L8.99997 7L10.53 8.53C11.1834 9.18598 11.5502 10.0741 11.5502 11C11.5502 11.9259 11.1834 12.814 10.53 13.47L8.99997 15L7.46997 13.47C6.81657 12.814 6.44971 11.9259 6.44971 11C6.44971 10.0741 6.81657 9.18598 7.46997 8.53Z" />
+                                    <path d="M11.47 4.53L13 3L14.53 4.53C15.1834 5.18598 15.5502 6.07413 15.5502 7C15.5502 7.92587 15.1834 8.81402 14.53 9.47L13 11L11.47 9.47C10.8166 8.81402 10.4497 7.92587 10.4497 7C10.4497 6.07413 10.8166 5.18598 11.47 4.53Z" />
+                                    <path d="M20 2H22V4C22 5.06087 21.5786 6.07828 20.8284 6.82843C20.0783 7.57857 19.0609 8 18 8H16V6C16 4.93913 16.4214 3.92172 17.1716 3.17157C17.9217 2.42143 18.9391 2 20 2Z" />
+                                    <path d="M11.47 17.47L13 19L11.47 20.53C10.814 21.1834 9.92587 21.5502 9 21.5502C8.07413 21.5502 7.18598 21.1834 6.53 20.53L5 19L6.53 17.47C7.18598 16.8166 8.07413 16.4497 9 16.4497C9.92587 16.4497 10.814 16.8166 11.47 17.47Z" />
+                                    <path d="M15.47 13.47L17 15L15.47 16.53C14.814 17.1834 13.9259 17.5502 13 17.5502C12.0741 17.5502 11.186 17.1834 10.53 16.53L9 15L10.53 13.47C11.186 12.8166 12.0741 12.4497 13 12.4497C13.9259 12.4497 14.814 12.8166 15.47 13.47Z" />
+                                    <path d="M19.47 9.46997L21 11L19.47 12.53C18.814 13.1834 17.9259 13.5502 17 13.5502C16.0741 13.5502 15.186 13.1834 14.53 12.53L13 11L14.53 9.46997C15.186 8.81657 16.0741 8.44971 17 8.44971C17.9259 8.44971 18.814 8.81657 19.47 9.46997Z" />
+                                </svg>
+                                <span class="accordion__question">Farm and Crop Insurance</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Farm and crop coverage can address property, operational, and agricultural exposures that differ from those of other businesses. We offer crop insurance and farm owners coverage options.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-Farm+Crop.jpg', 'Windmill on a farm in the eastern Colorado plains', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="farm-property-and-vehicles" name="agricultural-coverage">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M10 11L21 11.9C21.2475 11.9487 21.4675 12.0891 21.6158 12.293C21.7642 12.497 21.83 12.7496 21.8 13L21.135 17.158C21.0974 17.3929 20.9773 17.6068 20.7962 17.7611C20.6151 17.9154 20.3849 18.0001 20.147 18H20" />
+                                    <path d="M16 18H11" />
+                                    <path d="M18 5C17.7348 5 17.4804 5.10536 17.2929 5.29289C17.1054 5.48043 17 5.73478 17 6V11.573" />
+                                    <path d="M3 4H11.129C11.3704 4.00014 11.6036 4.08758 11.7855 4.2462C11.9675 4.40481 12.0859 4.62389 12.119 4.863L13 11.246" />
+                                    <path d="M4 11V4" />
+                                    <path d="M7 15H7.01" />
+                                    <path d="M8 10.1V4" />
+                                    <path d="M20 18C20 19.1046 19.1046 20 18 20C16.8954 20 16 19.1046 16 18C16 16.8954 16.8954 16 18 16C19.1046 16 20 16.8954 20 18Z" />
+                                    <path d="M12 15C12 17.7614 9.76142 20 7 20C4.23858 20 2 17.7614 2 15C2 12.2386 4.23858 10 7 10C9.76142 10 12 12.2386 12 15Z" />
+                                </svg>
+                                <span class="accordion__question">Farm Property and Vehicles</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Coverage options include farm dwelling, farm structures, farm equipment, farm auto, and tractor insurance. Coverage can be reviewed based on the property and equipment used.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-FarmProperty.jpg', 'Insured farm tractor running in the fields of a farm', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                        <!-- Accordion Tab -->
+                        <details class="accordion" id="livestock-equine-and-farm-liability" name="agricultural-coverage">
+                            <summary>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="accordion__question-icon">
+                                    <path d="M5 20C5 19.4696 5.21071 18.9609 5.58579 18.5858C5.96086 18.2107 6.46957 18 7 18H17C17.5304 18 18.0391 18.2107 18.4142 18.5858C18.7893 18.9609 19 19.4696 19 20V21C19 21.2652 18.8946 21.5196 18.7071 21.7071C18.5196 21.8946 18.2652 22 18 22H6C5.73478 22 5.48043 21.8946 5.29289 21.7071C5.10536 21.5196 5 21.2652 5 21V20Z" />
+                                    <path d="M16.4999 18C17.4999 16 18.9999 13 18.9999 9C18.9999 7.14348 18.2624 5.36301 16.9496 4.05025C15.6369 2.7375 13.8564 2 11.9999 2H6.63489C6.44488 2.00007 6.25882 2.05428 6.0985 2.15627C5.93818 2.25827 5.81024 2.40383 5.72965 2.57591C5.64907 2.74799 5.61918 2.93946 5.64348 3.12792C5.66779 3.31637 5.74529 3.494 5.86689 3.64L6.99989 5L4.67989 10.802C4.49428 11.2656 4.48883 11.7819 4.66463 12.2494C4.84043 12.7168 5.18476 13.1016 5.62989 13.328L8.49989 14.784" />
+                                    <path d="M15 4.99995L16.425 3.57495" />
+                                    <path d="M17 7.99997L18.53 6.46997" />
+                                    <path d="M9.713 12.1851L7 18.0001" />
+                                </svg>
+                                <span class="accordion__question">Livestock, Equine, and Farm Liability</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="accordion__answer">
+                                <p>Our agricultural insurance topics also include livestock, equine, farm liability, and farm umbrella coverage. Owners can review the exposures associated with animals, farm operations, and higher liability limits.</p>
+                                <div class="image-wrapper">
+                                    {% image './src/assets/images/insurance--business/PHOTO_BusinessInsurance-Livestock.jpg', 'Cows grazing in the fields of a Coloradan farm', '', 'lazy', '(min-width: 992px) 790px, 90vw', '' %}
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="button-wrapper">
+                        {% set umamiSection = 'Agricultural Coverage' %}
+                        {% include "components/cta-primary--get-insurance-quote.html" %}
+                        {% set lightness = '' %}
+                        {% include "components/cta-secondary--ask-insurance-question.html" %}
+                    </div>
+                </section>
+
+            </div>
+
+         </div>
+      </div>
+   </div>
+</section>
+
+<!-- ============================================ -->
+<!--                     FAQs                     -->
+<!-- ============================================ -->
+
+<section id="accordions" class="off-white" aria-labelledby="accordions-heading">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+                <div class="content__text-wrapper">
+                    <div class="lede">
+                        <span class="eyebrow">Frequently Asked Questions</span>
+                        <h2 id="accordions-heading">Business Insurance FAQs</h2>
+                    </div>
+                    <p>Answers to frequent questions about BOPs, business vehicles, certificates, and policy reviews.</p>
+                </div>
+
+                <div class="content__accordion-wrapper">
+                    <!-- Accordion Tab -->
+                    <details class="accordion" name="faqs">
+                        <summary>
+                            <svg class="accordion__question-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" />
+                                <path d="M9 9.5C9 8.83696 9.31607 8.20107 9.87868 7.73223C10.4413 7.26339 11.2044 7 12 7C12.7956 7 13.5587 7.26339 14.1213 7.73223C14.6839 8.20107 15 8.83696 15 9.5C15 11.5 13 11.5 12 13" />
+                                <path d="M12 17H12.01" />
+                            </svg>
+                            <span class="accordion__question">What Does a Business Owners Policy Include?</span>
+                            <span class="accordion__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="accordion__answer">
+                            <p>A business owners policy commonly packages certain general liability and commercial property coverages. Eligibility, optional protections, and limits vary by insurer.</p>
+                        </div>
+                    </details>
+                    <!-- Accordion Tab -->
+                    <details class="accordion" name="faqs">
+                        <summary>
+                            <svg class="accordion__question-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" />
+                                <path d="M9 9.5C9 8.83696 9.31607 8.20107 9.87868 7.73223C10.4413 7.26339 11.2044 7 12 7C12.7956 7 13.5587 7.26339 14.1213 7.73223C14.6839 8.20107 15 8.83696 15 9.5C15 11.5 13 11.5 12 13" />
+                                <path d="M12 17H12.01" />
+                            </svg>
+                            <span class="accordion__question">Does My Business Need Separate Commercial Auto Insurance?</span>
+                            <span class="accordion__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="accordion__answer">
+                            <p>Vehicles used for business can present risks that call for commercial auto coverage. The vehicle, its ownership, and how it is used help determine what policy is appropriate.</p>
+                        </div>
+                    </details>
+                    <!-- Accordion Tab -->
+                    <details class="accordion" name="faqs">
+                        <summary>
+                            <svg class="accordion__question-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" />
+                                <path d="M9 9.5C9 8.83696 9.31607 8.20107 9.87868 7.73223C10.4413 7.26339 11.2044 7 12 7C12.7956 7 13.5587 7.26339 14.1213 7.73223C14.6839 8.20107 15 8.83696 15 9.5C15 11.5 13 11.5 12 13" />
+                                <path d="M12 17H12.01" />
+                            </svg>
+                            <span class="accordion__question">What Does a Certificate of Insurance Show?</span>
+                            <span class="accordion__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="accordion__answer">
+                            <p>A certificate summarizes specified insurance information for a policy holder. You can <a href="/contact/?s=get-in-touch">visit our service center and contact us</a> to request a certificate of insurance.</p>
+                        </div>
+                    </details>
+                    <!-- Accordion Tab -->
+                    <details class="accordion" name="faqs">
+                        <summary>
+                            <svg class="accordion__question-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" />
+                                <path d="M9 9.5C9 8.83696 9.31607 8.20107 9.87868 7.73223C10.4413 7.26339 11.2044 7 12 7C12.7956 7 13.5587 7.26339 14.1213 7.73223C14.6839 8.20107 15 8.83696 15 9.5C15 11.5 13 11.5 12 13" />
+                                <path d="M12 17H12.01" />
+                            </svg>
+                            <span class="accordion__question">Can I Review My Existing Business Policies?</span>
+                            <span class="accordion__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="accordion__answer">
+                            <p>Yes. You can request a business account review by <a href="/contact/?s=get-in-touch">contacting our team</a> to discuss existing coverage, business changes, and available policy options.</p>
+                        </div>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                   Prefooter                  -->
+<!-- ============================================ -->
+
+{% set prefooterEyebrow = 'Business Insurance Quotes' %}
+{% set prefooterHeading = 'Request a Business Insurance Quotes' %}
+{% set prefooterCopy = 'Start a quote for a new business or review existing commercial insurance as your operation changes.' %}
+{% set pfImgSrc = 'PHOTO_Prefooter_BusinessInsurance.jpg' %}
+{% set pfImgAlt = 'Businessman discussing insurance with Market Trust Insurance Group agents' %}
+{% include "sections/prefooter.html" %}
+
+<!-- ============================================ -->
+<!--     Sticky Navigation & Accordion Links      -->
+<!-- ============================================ -->
+
+<script>
+   document.addEventListener("DOMContentLoaded", () => {
+
+      // Initialize insurance coverage navigation.
+      const root = document.querySelector("#insurance-coverage");
+      if (!root) return;
+
+      const header = document.querySelector("#navigation");
+      const navigation = root.querySelector(".insurance-navigation");
+      const select = root.querySelector("#insurance-category");
+      const links = [...root.querySelectorAll("[data-insurance-jump]")];
+      const sections = [...root.querySelectorAll(".insurance-topic")];
+      const mobile = window.matchMedia("(max-width: 991px)");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      let navigationHeight = 0;
+      let jumpHeight = 0;
+      let framePending = false;
+
+      /**
+       * Calculate sticky navigation offsets.
+       * Accounts for the global navbar and mobile category dropdown
+       * so anchor destinations are not obscured when scrolling.
+       */
+      function updateOffsets() {
+         navigationHeight = header
+            ? header.getBoundingClientRect().height
+            : 0;
+
+         jumpHeight = mobile.matches
+            ? navigation.getBoundingClientRect().height
+            : 0;
+
+         root.style.setProperty(
+            "--insurance-nav-height",
+            `${navigationHeight}px`
+         );
+
+         root.style.setProperty(
+            "--insurance-jump-height",
+            `${jumpHeight}px`
+         );
+      }
+
+      /**
+       * Synchronize the active insurance category.
+       * Highlights the desktop navigation link and updates
+       * the selected option in the mobile dropdown.
+       */
+      function setActive(id) {
+         links.forEach(link => {
+            const active = link.hash === `#${id}`;
+
+            link.classList.toggle("is-active", active);
+
+            if (active) {
+               link.setAttribute("aria-current", "location");
+            } else {
+               link.removeAttribute("aria-current");
+            }
+         });
+
+         select.value = id;
+      }
+
+      /**
+       * Determine which insurance section occupies the largest
+       * visible portion of the viewport.
+       * Excludes areas obscured by sticky navigation.
+       */
+      function updateActiveSection() {
+         const viewportTop = navigationHeight + jumpHeight;
+         const viewportBottom = window.innerHeight;
+
+         let active = null;
+         let largestVisibleArea = 0;
+
+         sections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+
+            const visibleArea = Math.max(
+               0,
+               Math.min(rect.bottom, viewportBottom) -
+               Math.max(rect.top, viewportTop)
+            );
+
+            if (visibleArea > largestVisibleArea) {
+               largestVisibleArea = visibleArea;
+               active = section;
+            }
+         });
+
+         // Preserve the selected category through the gaps between topics.
+          if (active) {
+             setActive(active.id);
+          } else if (root.getBoundingClientRect().bottom <= viewportTop ||
+                     root.getBoundingClientRect().top >= viewportBottom) {
+             setActive("");
+          }
+      }
+
+      /**
+       * Schedule active-category updates using requestAnimationFrame.
+       * Prevents excessive calculations during scrolling.
+       */
+      function scheduleUpdate() {
+         if (framePending) return;
+
+         framePending = true;
+
+         requestAnimationFrame(() => {
+            updateActiveSection();
+            framePending = false;
+         });
+      }
+
+      /**
+       * Navigate to an insurance section or individual accordion.
+       * Automatically opens targeted accordions, updates the URL hash,
+       * and respects the user's reduced-motion preference.
+       */
+      function jumpTo(id, updateHistory = true) {
+         const target = document.getElementById(id);
+
+         if (!target || !root.contains(target)) return;
+
+         // Automatically expand directly linked accordions.
+         if (target.matches("details.accordion")) {
+            target.open = true;
+         }
+
+         // Update the URL without reloading the page.
+         if (updateHistory && window.location.hash !== `#${id}`) {
+            history.pushState(null, "", `#${id}`);
+         }
+
+         // Highlight the parent insurance category.
+         const section = target.closest(".insurance-topic");
+
+         if (section) {
+            setActive(section.id);
+         }
+
+         updateOffsets();
+
+         requestAnimationFrame(() => {
+            target.scrollIntoView({
+               behavior: reducedMotion.matches ? "instant" : "smooth",
+               block: "start"
+            });
+         });
+      }
+
+      /**
+       * Desktop category navigation.
+       * Preserves standard browser behavior for modified clicks.
+       */
+      links.forEach(link => {
+         link.addEventListener("click", event => {
+            if (
+               event.ctrlKey ||
+               event.metaKey ||
+               event.shiftKey ||
+               event.altKey
+            ) return;
+
+            event.preventDefault();
+
+            jumpTo(link.hash.slice(1));
+         });
+      });
+
+      /**
+       * Mobile category navigation.
+       * Scrolls to the selected insurance category.
+       */
+      select.addEventListener("change", () => {
+         if (select.value) {
+            jumpTo(select.value);
+         }
+      });
+
+      /**
+       * Handle direct anchor links and browser history navigation.
+       * Example: /business-insurance/#general-liability-insurance
+       */
+      function handleHash() {
+         if (window.location.hash) {
+            jumpTo(window.location.hash.slice(1), false);
+         }
+      }
+
+      window.addEventListener("hashchange", handleHash);
+
+      // Update the active category while scrolling.
+      window.addEventListener("scroll", scheduleUpdate, {
+         passive: true
+      });
+
+      // Recalculate offsets when the viewport changes.
+      window.addEventListener("resize", () => {
+         updateOffsets();
+         scheduleUpdate();
+      });
+
+      /**
+       * Observe layout changes caused by responsive navigation,
+       * accordion expansion, and other content resizing.
+       */
+      const observer = new ResizeObserver(() => {
+         updateOffsets();
+         scheduleUpdate();
+      });
+
+      if (header) observer.observe(header);
+
+      observer.observe(navigation);
+      observer.observe(root);
+
+      // Initialize navigation state.
+      updateOffsets();
+      updateActiveSection();
+
+      // Wait for fonts to load before scrolling to an initial anchor.
+      document.fonts.ready.then(handleHash);
+   });
+</script>
+
+{% endblock %}

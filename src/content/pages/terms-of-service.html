@@ -1,0 +1,126 @@
+---
+title: "Terms of Use | Market Trust Insurance Group"
+description: "Market Trust Insurance Group's terms of use."
+permalink: "/terms-of-service/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/legal.css">
+    {% include "components/local-schema.html" %}
+{% endblock %}
+
+{% block body %}
+
+<!-- ============================================ -->
+<!--               Terms of Service               -->
+<!-- ============================================ -->
+
+<section id="legal" class="terms-of-service">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+                <div class="content__text-wrapper">
+                    <div class="text-wrapper">
+
+                        <p><strong>Last Updated:</strong> December 31, 2026</p>
+                        <h1>Terms of Service</h1>
+                        <p>These Terms of Service ("Terms") govern your use of the website operated by Market Trust
+                            Insurance Group ("Market Trust," "we," "us," or "our") at <a class="inline-link"
+                                href="/">markettrustinsurance.com</a>. By using the website, you agree to these Terms.
+                        </p>
+
+                        <h2>Website Information</h2>
+                        <p>Our website provides general information about insurance products, coverage considerations,
+                            and our agency's services. Information presented here is educational and may not address
+                            every policy provision, eligibility requirement, exclusion, or endorsement. Specific
+                            coverage is determined by the applicable insurance policy and insurer.</p>
+
+                        <h2>Insurance Quotes and Coverage</h2>
+                        <p>Submitting a quote request or receiving an estimate does not create an insurance policy, bind
+                            coverage, or guarantee a rate or eligibility. Quotes and applications are subject to review,
+                            underwriting, approval, and issuance by the relevant insurance company.</p>
+                        <p>Only an authorized confirmation from the applicable insurer or agency, as permitted by law,
+                            can establish or change coverage. Please review the terms of any policy issued to you.</p>
+
+                        <h2>Policy Service and Claims Assistance</h2>
+                        <p>Requests submitted through our contact form, email, voicemail, or other website features do
+                            not automatically change, renew, cancel, or bind insurance coverage. Policy changes require
+                            review and written confirmation.</p>
+                        <p>Our service center may provide contact information for insurance carriers so you can report
+                            claims directly to the appropriate company. Carrier contact details and claim instructions
+                            can change. For urgent claims or time-sensitive matters, use the contact instructions in
+                            your policy or call the insurance carrier directly.</p>
+
+                        <h2>Third-Party Websites and Forms</h2>
+                        <p>Our website may include an embedded RiskAdvisor QuoteForm for insurance inquiries and links
+                            to Canopy Connect for sharing existing insurance information. It may also link to carrier
+                            websites and other independent services. Those services may have their own terms, privacy
+                            policies, and technical requirements. Market Trust does not control their availability or
+                            external content.</p>
+
+                        <h2>Payments</h2>
+                        <p>Our website does not provide online premium-payment processing or request payment-card or
+                            bank account information. Any insurance payment arrangements made outside the website are
+                            governed by the applicable carrier or payment provider's procedures and agreements.</p>
+
+                        <h2>Communications and Text Messages</h2>
+                        <p>If you choose to receive SMS messages from Market Trust, the consent language presented when
+                            you opt in also applies. Depending on your selection, messages may concern insurance
+                            inquiries, quotes, policy updates, or promotional communications. Consent to marketing texts
+                            is not required to request an insurance quote.</p>
+                        <p>Message frequency varies, and message and data rates may apply. You may reply
+                            <strong>STOP</strong> to opt out of text messages or <strong>HELP</strong> for assistance.
+                            You can also contact us at <a class="inline-link" href="tel:{{ client.phoneForTel | safe }}">{{ client.phoneFormattedObfuscated | safe }}</a>.
+                            Our handling of contact information is described in our <a class="inline-link"
+                                href="/privacy-policy/">Privacy Policy</a>.</p>
+
+                        <h2>Acceptable Use</h2>
+                        <p>You agree to use this website lawfully and to provide accurate information when submitting
+                            inquiries or applications. You must not attempt to interfere with website operation, access
+                            restricted systems without authorization, or submit fraudulent or misleading information.
+                        </p>
+
+                        <h2>Intellectual Property</h2>
+                        <p>Unless otherwise indicated, the text, design, graphics, and other original website content
+                            belong to Market Trust or their respective owners and are protected by applicable
+                            intellectual property laws. You may use the website for personal informational purposes but
+                            may not reproduce substantial portions for commercial use without appropriate permission.
+                        </p>
+
+                        <h2>Disclaimer and Limitation of Liability</h2>
+                        <p>We work to maintain accurate and useful information, but the website is provided on an "as
+                            available" basis. To the extent permitted by applicable law, we disclaim warranties
+                            concerning uninterrupted access, completeness, or suitability of website content for a
+                            particular purpose.</p>
+                        <p>To the extent permitted by law, Market Trust is not responsible for losses arising solely
+                            from technical interruptions, inaccurate third-party content, or unauthorized misuse of the
+                            website. Nothing in these Terms limits rights or remedies that cannot lawfully be excluded.
+                        </p>
+
+                        <h2>Privacy</h2>
+                        <p>Our collection and use of information through the website are described in our <a
+                                class="inline-link" href="/privacy-policy/">Privacy Policy</a>.</p>
+
+                        <h2>Changes to These Terms</h2>
+                        <p>We may update these Terms as the website or our services change. Revised Terms will be posted
+                            on this page with a new update date.</p>
+
+                        <h2>Contact Us</h2>
+                        <p>Questions about these Terms may be directed to Market Trust Insurance Group:</p>
+                        <ul>
+                            <li>By email: <a class="inline-link"
+                                    href="mailto:{{ client.email | safe }}">{{ client.emailObfuscated | safe }}</a></li>
+                            <li>By phone: <a class="inline-link" href="tel:{{ client.phoneForTel | safe }}">{{ client.phoneFormattedObfuscated | safe }}</a></li>
+                            <li>Online: <a class="inline-link" href="/contact/">Contact Us</a></li>
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

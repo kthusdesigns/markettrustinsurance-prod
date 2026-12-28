@@ -1,0 +1,400 @@
+[
+    {
+        "id": "Allstate",
+        "name": "Allstate",
+        "logo": "/assets/svgs/carriers/LOGO_Allstate.svg",
+        "logoWidth": 113,
+        "logoMarginTop": 0.5,
+        "verified": true,
+        "phones": [
+            { "number": "800-255-7828", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.allstate.com/claims/file-track" }
+        ]
+    },
+    {
+        "id": "American Modern",
+        "name": "American Modern",
+        "logo": "/assets/svgs/carriers/LOGO_AmericanModern.svg",
+        "logoWidth": 96,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-375-2075", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://myclaim.amig.com/?ref=a" },
+            { "label": "Claims Phone Verification", "url": "https://policyholders.amig.com/content/munichre/amiggrp/policy-holder/storefront/en/landing-page/contact-us.html" }
+        ]
+    },
+    {
+        "id": "AmTrust",
+        "name": "AmTrust",
+        "logoMarginTop": 0,
+        "logo": "/assets/svgs/carriers/LOGO_AmTrust.svg",
+        "logoWidth": 24,
+        "verified": true,
+        "phones": [
+            { "number": "888-239-3909", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://amtrustfinancial.com/claims/report-a-claim" },
+            { "label": "Phone and Reporting Options", "url": "https://amtrustfinancial.com/getmedia/2daf4963-1cb7-49df-aa97-bacfb0239472/Agent_Support_Brochure_MKT6602.pdf?ext=.pdf" }
+        ]
+    },
+    {
+        "id": "BHHC",
+        "name": "Berkshire Hathaway Homestate Companies (BHHC)",
+        "logo": "/assets/svgs/carriers/LOGO_BHHC.png",
+        "logoWidth": 30,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-356-5750", "label": "auto/property" },
+            { "number": "800-661-6029", "label": "workers’ comp" }
+        ],
+        "links": [
+            { "label": "Auto/Property Claims", "url": "https://bhhc.com/pc-claim-information/" },
+            { "label": "Workers’ Compensation Claims", "url": "https://bhhc.com/workers-compensation/claim-services/" }
+        ]
+    },
+    {
+        "id": "Bristol West",
+        "name": "Bristol West",
+        "logo": "/assets/svgs/carriers/LOGO_BristolWest.svg",
+        "logoWidth": 114,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-274-7865", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.bristolwest.com/home/claims" }
+        ]
+    },
+    {
+        "id": "Chubb",
+        "name": "Chubb",
+        "logo": "/assets/svgs/carriers/LOGO_CHUBB.svg",
+        "logoWidth": 119,
+        "logoMarginTop": 6,
+        "verified": true,
+        "phones": [
+            { "number": "800-252-4670", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.chubb.com/us-en/claims/report-claim.html" }
+        ]
+    },
+    {
+        "id": "Coterie",
+        "name": "Coterie",
+        "logo": "/assets/svgs/carriers/LOGO_Coterie.svg",
+        "logoWidth": 111,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "855-680-2440", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://coterieinsurance.com/claims/" }
+        ]
+    },
+    {
+        "id": "Foremost",
+        "name": "Foremost",
+        "logo": "/assets/svgs/carriers/LOGO_Foremost.svg",
+        "logoWidth": 107,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-527-3907", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://claims.foremost.com/claimportal/filealoss" },
+            { "label": "Agent Claims Contact", "url": "https://cp.foremost.com/contact/contact_foremost.htm?searchid=1590018848506" }
+        ]
+    },
+    {
+        "id": "GEICO",
+        "name": "GEICO",
+        "logo": "/assets/svgs/carriers/LOGO_Geico.svg",
+        "logoWidth": 91,
+        "logoMarginTop": 4,
+        "verified": true,
+        "phones": [
+            { "number": "800-841-3000", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.geico.com/claims/" }
+        ],
+        "note": "For home policies placed with another insurer, contact that insurer's claims department."
+    },
+    {
+        "id": "Hagerty",
+        "name": "Hagerty",
+        "logo": "/assets/svgs/carriers/LOGO_Hagerty.svg",
+        "logoWidth": 96,
+        "logoMarginTop": 2,
+        "verified": true,
+        "phones": [
+            { "number": "800-385-0274", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.hagertyagent.com/contact#claims" }
+        ]
+    },
+    {
+        "id": "Hartford",
+        "name": "The Hartford",
+        "logo": "/assets/svgs/carriers/LOGO_TheHartford.svg",
+        "logoWidth": 38,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-243-5860", "label": "non-AARP home/renters" },
+            { "number": "877-805-9918", "label": "AARP" },
+            { "number": "800-327-3636", "label": "business liability" }
+        ],
+        "links": [
+            { "label": "Home/Renters Claims", "url": "https://www.thehartford.com/homeowners-insurance/claims" },
+            { "label": "Business Liability Claims", "url": "https://www.thehartford.com/general-liability-insurance/claims" }
+        ]
+    },
+    {
+        "id": "Hiscox",
+        "name": "Hiscox",
+        "logo": "/assets/svgs/carriers/LOGO_Hiscox.svg",
+        "logoWidth": 48,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "866-424-8508", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.hiscox.com/manage-your-policy/claims-center" }
+        ]
+    },
+    {
+        "id": "Lemonade",
+        "name": "Lemonade",
+        "logo": "/assets/svgs/carriers/LOGO_Lemonade.svg",
+        "logoWidth": 105,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "844-733-8666", "label": "emergency assistance" }
+        ],
+        "links": [
+            { "label": "Claims Instructions", "url": "https://www.lemonade.com/faq" }
+        ],
+        "note": "File through the Lemonade app."
+    },
+    {
+        "id": "Liberty Mutual",
+        "name": "Liberty Mutual",
+        "logo": "/assets/svgs/carriers/LOGO_LibertyMutual.svg",
+        "logoWidth": 118,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-225-2467", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.libertymutual.com/customer-support/claims-support" }
+        ]
+    },
+    {
+        "id": "MGT",
+        "name": "MGT",
+        "logo": "/assets/svgs/carriers/LOGO_MGT.svg",
+        "logoWidth": 91,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-206-0960", "label": "" }
+        ],
+        "links": [
+            { "label": "Claims Reporting Instructions", "url": "https://www.mgtinsurance.com/claims-faq" }
+        ],
+        "note": "Report by phone or email to mgtclaims@us.davies-group.com."
+    },
+    {
+        "id": "Monoline",
+        "name": "Monoline Umbrella",
+        "logo": "/assets/svgs/carriers/LOGO_Monoline.svg",
+        "logoWidth": 101,
+        "logoMarginTop": 4,
+        "verified": true,
+        "phones": [
+            { "number": "612-470-1328", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.monoline.com/products/claims" }
+        ],
+        "note": "Agents can submit through the Monoline platform."
+    },
+    {
+        "id": "National General",
+        "name": "National General",
+        "logo": "/assets/svgs/carriers/LOGO_NationalGeneral.png",
+        "logoWidth": 119,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-468-3466", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://claims.nationalgeneral.com/report" }
+        ],
+        "note": "Use the policy’s claims number if it lists a different one."
+    },
+    {
+        "id": "Nationwide",
+        "name": "Nationwide",
+        "logo": "/assets/svgs/carriers/LOGO_Nationwide.svg",
+        "logoWidth": 96,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-421-3535", "label": "" }
+        ],
+        "links": [
+            { "label": "Claims Reporting Instructions", "url": "https://www.nationwide.com/personal/insurance/claims/faq/" }
+        ]
+    },
+    {
+        "id": "Orion180",
+        "name": "Orion180",
+        "logo": "/assets/svgs/carriers/LOGO_Orion180.png",
+        "logoWidth": 78,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "866-590-3550", "label": "" },
+            { "number": "833-550-1914", "label": "after-hours emergency" }
+        ],
+        "links": [
+            { "label": "Claims Contact Instructions", "url": "https://orion180.com/contact" }
+        ],
+        "note": "Claims email: claims@orion180.com."
+    },
+    {
+        "id": "Eventual",
+        "name": "Premium Lock by Eventual",
+        "logo": "/assets/svgs/carriers/LOGO_Eventual.svg",
+        "logoWidth": 125,
+        "logoMarginTop": 4,
+        "verified": true,
+        "phones": [
+            { "number": "888-392-1209", "label": "general support" }
+        ],
+        "links": [
+            { "label": "Eventual’s Website", "url": "https://eventualclimate.com/" }
+        ],
+        "note": "This is a premium prediction and reimbursement service; no separate public insurance claims reporting page was found."
+    },
+    {
+        "id": "Progressive",
+        "name": "Progressive",
+        "logo": "/assets/svgs/carriers/LOGO_Progressive.svg",
+        "logoWidth": 131,
+        "logoMarginTop": 4,
+        "verified": true,
+        "phones": [
+            { "number": "800-776-4737", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.progressive.com/claims/" }
+        ]
+    },
+    {
+        "id": "Progressive Home",
+        "name": "Progressive Home Insurance (ASI)",
+        "logo": "/assets/svgs/carriers/LOGO_Progressive.svg",
+        "logoWidth": 131,
+        "logoMarginTop": 4,
+        "verified": true,
+        "phones": [
+            { "number": "866-274-5677", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.americanstrategic.com/claims-center/" }
+        ]
+    },
+    {
+        "id": "RPS",
+        "name": "RPS",
+        "logo": "/assets/svgs/carriers/LOGO_RPS.svg",
+        "logoWidth": 60,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "844-777-8323", "label": "" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.rpsins.com/quote-and-pay/file-a-claim/" }
+        ]
+    },
+    {
+        "id": "Safeco",
+        "name": "Safeco",
+        "logo": "/assets/svgs/carriers/LOGO_Safeco.svg",
+        "logoWidth": 118,
+        "logoMarginTop": 0,
+        "verified": true,
+        "phones": [
+            { "number": "800-225-2467", "label": "current Liberty Mutual claims contact" }
+        ],
+        "links": [
+            { "label": "Claims Reporting", "url": "https://www.safeco.com/claims" }
+        ],
+        "note": "Redirects to Liberty Mutual’s claims center."
+    },
+    {
+        "id": "Sola",
+        "name": "Sola",
+        "logo": "/assets/svgs/carriers/LOGO_Sola.svg",
+        "logoWidth": 79,
+        "logoMarginTop": 2,
+        "verified": true,
+        "phones": [
+            { "number": "404-446-0231", "label": "office/support" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://solainsurance.com/claims" },
+            { "label": "Phone Contact", "url": "https://solainsurance.com/contact" }
+        ]
+    },
+    {
+        "id": "Steadily",
+        "name": "Steadily",
+        "logo": "/assets/svgs/carriers/LOGO_Steadily.svg",
+        "logoWidth": 127,
+        "logoMarginTop": 4,
+        "verified": true,
+        "phones": [
+            { "number": "888-966-1611", "label": "support/routing" }
+        ],
+        "links": [
+            { "label": "Report a Claim", "url": "https://www.steadily.com/claims" }
+        ],
+        "note": "Enter your policy number to identify the correct claims team."
+    },
+    {
+        "id": "Travelers",
+        "name": "Travelers",
+        "logo": "/assets/svgs/carriers/LOGO_Travelers.svg",
+        "logoWidth": 99,
+        "logoMarginTop": 2,
+        "verified": true,
+        "phones": [
+            { "number": "800-252-4633", "label": "personal" },
+            { "number": "800-238-6225", "label": "business" }
+        ],
+        "links": [
+            { "label": "Claims Reporting Options", "url": "https://www.travelers.com/contact-us" }
+        ]
+    }
+]

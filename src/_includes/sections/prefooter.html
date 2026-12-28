@@ -3,30 +3,35 @@
       <div class="inner">
          <div class="content">
 
-            <div class="content__text-wrapper">
-               <div class="content__wrapper-inner">
-                  <div class="content__text-wrapper">
-                     <div class="text-wrapper">
-                        <div class="lede">
-                            <span class="eyebrow light">{{ prefooterEyebrow }}</span>
-                            <h2 class="light">{{ prefooterHeading }}</h2>
+            <div class="wrapper">
+               <div class="content__text-wrapper">
+                  <div class="content__wrapper-inner">
+                     <div class="content__text">
+                        <div class="text-wrapper">
+                           <div class="lede">
+                              <span class="eyebrow light">{{ prefooterEyebrow }}</span>
+                              <h2 class="light">{{ prefooterHeading }}</h2>
+                           </div>
+                           <p class="light">{{ prefooterCopy | safe }}</p>
                         </div>
-                        <p class="light">{{ prefooterCopy | safe }}</p>
-                     </div>
-                     <div class="button-wrapper">
-                        {% set umamiSection = 'Prefooter' %}
-                        {% include "components/cta-secondary--book-an-appointment.html" %}
+                        <div class="button-wrapper">
+                           {% set umamiSection = 'Prefooter' %}
+                           {% include "components/cta-primary--get-insurance-quote.html" %}
 
-                        {% set umamiSection = 'Prefooter' %}
-                        {% set ctaCopy = 'Contact us' %}
-                        {% set ctaLink = '/contact/' %}
-                        {% include "components/cta-primary--button.html" %}
+                           {% set umamiSection = 'Prefooter' %}
+                           {% set lightness = 'light' %}
+                           {% include "components/cta-secondary--ask-insurance-question.html" %}
+                        </div>
                      </div>
                   </div>
                </div>
-            </div>
 
-            {% image './src/assets/images/' + pfImgSrc, pfImgAlt, 'img-bg', 'lazy', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', '' %}
+               <div class="content__image-wrapper">
+                  <div class="image-wrapper">
+                     {% image './src/assets/images/' + pfImgSrc, pfImgAlt, 'img-bg', 'lazy', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', '' %}
+                  </div>
+               </div>
+            </div>
 
          </div>
       </div>

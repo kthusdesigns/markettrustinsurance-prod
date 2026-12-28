@@ -1,0 +1,214 @@
+---
+title: "Insurance Insights & Resources | Market Trust Insurance Group"
+description: "Read insurance insights on home, auto, business, life, specialty coverage, and more from Market Trust Insurance Group in Colorado"
+pagination:
+    data: collections.post
+    size: 9
+    alias: insightPosts
+    reverse: true
+    generatePageOnEmptyData: true
+    addAllPagesToCollections: true
+permalink: "/insights/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="/assets/css/insights.css">
+{% endblock %}
+
+{% block body %}
+
+<!-- ============================================ -->
+<!--                   Insights                   -->
+<!-- ============================================ -->
+
+<section id="insights">
+    <div class="container">
+        <div class="inner">
+            <div class="content">
+
+                <div class="content__text-wrapper">
+                    <div class="lede">
+                        <span class="eyebrow">Insurance Education and Updates</span>
+                        <h1>Insurance Insights for Colorado Families and Businesses</h1>
+                    </div>
+
+                    <p>Find practical information about coverage options, insurance questions, policy decisions, and developments affecting Colorado individuals and businesses.</p>
+                </div>
+
+                {% if insightPosts | length > 0 %}
+
+                    <div class="content__insights-wrapper">
+
+                        {% for post in insightPosts %}
+
+                            <a class="insight-card"
+                                href="{{ post.url }}"
+                                aria-labelledby="insight-title-{{ loop.index }}"
+                                data-umami-event="Insights: Read Article"
+                                data-umami-event-article="{{ post.data.title | escape }}">
+
+                                {% if post.data.image %}
+                                    {% set imageSrc = './src' ~ post.data.image %}
+                                    {% image imageSrc, post.data.imageAlt | default('') | escape, 'insight-card__image', 'lazy', '(min-width: 1680px) 480px, (min-width: 992px) 30vw, 90vw', '' %}
+                                {% endif %}
+
+                                <div class="insight-card__content">
+
+                                    <h2 id="insight-title-{{ loop.index }}">
+                                        {{ post.data.title }}
+                                    </h2>
+
+                                    <div class="insight-card__action" aria-hidden="true">
+                                        <span>Read Article</span>
+
+                                        <svg class="insight-card__arrow" width="20" height="20" viewBox="0 0 20 20"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <path d="M6 10H14" />
+                                            <path d="M10 6L14 10L10 14" />
+                                        </svg>
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!--                 Pagination                   -->
+                    <!-- ============================================ -->
+
+                    {% if pagination.pages | length > 1 %}
+
+                        {% set totalPages = pagination.pages | length %}
+                        {% set currentPage = pagination.pageNumber %}
+                        {% set firstVisible = currentPage - 1 %}
+                        {% set lastVisible = currentPage + 1 %}
+
+                        {% if currentPage < 2 %}
+                            {% set firstVisible = 0 %}
+                            {% set lastVisible = 2 %}
+                        {% elif currentPage >= totalPages - 2 %}
+                            {% set firstVisible = totalPages - 3 %}
+                            {% set lastVisible = totalPages - 1 %}
+                        {% endif %}
+
+                        <nav class="pagination" aria-label="Insights pagination">
+
+                            {% if pagination.href.previous %}
+
+                                <a class="pagination__item pagination__arrow"
+                                    href="{{ pagination.href.previous }}"
+                                    rel="prev"
+                                    aria-label="Previous page"
+                                    data-umami-event="Insights: Pagination: Previous">
+
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M14 10H6M10 6L6 10L10 14" />
+                                    </svg>
+
+                                </a>
+
+                            {% else %}
+
+                                <span class="pagination__item pagination__arrow is-disabled" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M14 10H6M10 6L6 10L10 14" />
+                                    </svg>
+                                </span>
+
+                            {% endif %}
+
+                            {% for href in pagination.hrefs %}
+
+                                {% set index = loop.index0 %}
+
+                                {% if totalPages <= 5 or loop.first or loop.last or (index >= firstVisible and index <= lastVisible) %}
+
+                                    {% if index == currentPage %}
+
+                                        <span class="pagination__item is-active"
+                                            aria-current="page"
+                                            aria-label="Page {{ loop.index }}">
+                                            {{ loop.index }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <a class="pagination__item"
+                                            href="{{ href }}"
+                                            aria-label="Page {{ loop.index }}"
+                                            data-umami-event="Insights: Pagination: Page"
+                                            data-umami-event-page="{{ loop.index }}">
+                                            {{ loop.index }}
+                                        </a>
+
+                                    {% endif %}
+
+                                {% elif index == firstVisible - 1 or index == lastVisible + 1 %}
+
+                                    <span class="pagination__ellipsis" aria-hidden="true">…</span>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                            {% if pagination.href.next %}
+
+                                <a class="pagination__item pagination__arrow"
+                                    href="{{ pagination.href.next }}"
+                                    rel="next"
+                                    aria-label="Next page"
+                                    data-umami-event="Insights: Pagination: Next">
+
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M6 10H14M10 6L14 10L10 14" />
+                                    </svg>
+
+                                </a>
+
+                            {% else %}
+
+                                <span class="pagination__item pagination__arrow is-disabled" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M6 10H14M10 6L14 10L10 14" />
+                                    </svg>
+                                </span>
+
+                            {% endif %}
+
+                        </nav>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <h2>New insurance insights and resources are coming soon.</h2>
+
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                   Prefooter                  -->
+<!-- ============================================ -->
+
+{% set prefooterEyebrow = 'Take the Next Step' %}
+{% set prefooterHeading = 'Ready to Discuss Your Insurance Needs?' %}
+{% set prefooterCopy = 'If an article brings up a question about your own coverage, reach out to our team or begin a quote request.' %}
+{% set pfImgSrc = 'PHOTO_Prefooter_Insights.jpg' %}
+{% set pfImgAlt = 'Businessman working remotely and speaking on the phone with Market Trust Insurance Group agents' %}
+{% include "sections/prefooter.html" %}
+
+{% endblock %}

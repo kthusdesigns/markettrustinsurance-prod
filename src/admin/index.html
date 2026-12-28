@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Content Manager | Satus Health &amp; Wellness</title>
+    <title>Content Manager | Market Trust Insurance Group</title>
 </head>
 
 <body>
@@ -14,96 +14,224 @@
 
     <!-- Register preview styles -->
     <script>
+        CMS.registerPreviewStyle("/assets/css/root.css");
+        CMS.registerPreviewStyle("/assets/css/critical.css");
+        CMS.registerPreviewStyle("/assets/css/post.css");
         CMS.registerPreviewStyle("/admin/decap-preview-styles.css");
     </script>
 
-    <!-- Custom Education preview -->
+    <!-- Custom Insights preview -->
     <script>
-        var EducationPreview = createClass({
-            componentDidMount: function () {
-                this.updateImageCaptions();
-
-                var body = this.bodyNode;
-
-                if (body && typeof MutationObserver !== "undefined") {
-                    var self = this;
-
-                    this.captionObserver = new MutationObserver(function () {
-                        self.updateImageCaptions();
-                    });
-
-                    this.captionObserver.observe(body, {
-                        childList: true,
-                        subtree: true,
-                        attributes: true,
-                        attributeFilter: ["alt"]
-                    });
-                }
-            },
-
-            componentDidUpdate: function () {
-                this.updateImageCaptions();
-            },
-
-            componentWillUnmount: function () {
-                if (this.captionObserver) {
-                    this.captionObserver.disconnect();
-                }
-            },
-
-            updateImageCaptions: function () {
-                var body = this.bodyNode;
-                if (!body) return;
-
-                Array.from(body.querySelectorAll("img[alt]")).forEach(function (img) {
-                    var alt = (img.getAttribute("alt") || "").trim();
-
-                    if (!alt || img.closest("figure")) return;
-
-                    var imageElement = img.parentElement && img.parentElement.tagName === "PICTURE"
-                        ? img.parentElement
-                        : img;
-
-                    var next = imageElement.nextElementSibling;
-
-                    if (next && next.classList.contains("education-preview-caption")) {
-                        if (next.textContent !== alt) {
-                            next.textContent = alt;
-                        }
-                        return;
-                    }
-
-                    var caption = img.ownerDocument.createElement("span");
-                    caption.className = "education-preview-caption";
-                    caption.textContent = alt;
-
-                    imageElement.insertAdjacentElement("afterend", caption);
-                });
-            },
-
+        var InsightPreview = createClass({
             render: function () {
                 var entry = this.props.entry;
                 var title = entry.getIn(["data", "title"]) || "Untitled article";
-                var author = entry.getIn(["data", "author"]) || "Satus Health & Wellness";
+                var image = entry.getIn(["data", "image"]);
+                var imageAlt = entry.getIn(["data", "imageAlt"]) || "";
+                var categories = entry.getIn(["data", "categories"]);
 
-                return h("article", { className: "education-preview" },
-                    h("div", { className: "education-preview-heading" },
-                        h("span", { className: "eyebrow" }, "Written by " + author),
-                        h("h1", {}, title)
-                    ),
+                categories = categories && categories.toJS
+                    ? categories.toJS()
+                    : categories || [];
 
-                    h("div", {
-                        className: "education-preview-body",
-                        ref: (node) => {
-                            this.bodyNode = node;
-                        }
-                    }, this.props.widgetFor("body"))
+                var categoryLabels = {
+                    "auto-insurance": "Auto Insurance",
+                    "business-insurance": "Business Insurance",
+                    "home-insurance": "Home Insurance",
+                    "insurance": "Insurance",
+                    "liability-insurance": "Liability Insurance",
+                    "prevention-and-safety": "Prevention and Safety"
+                };
+
+                var imageAsset = image
+                    ? this.props.getAsset(image)
+                    : null;
+
+                return h("section", { id: "single-article" },
+                    h("div", { className: "container" },
+                        h("div", { className: "inner" },
+                            h("div", { className: "content" },
+
+                                h("article", { className: "article__content-wrapper" },
+
+                                    h("div", { className: "article-heading" },
+
+                                        h("h1", {}, title),
+
+                                        categories.length > 0
+                                            ? h("div", { className: "article-categories" },
+
+                                                h("span", {}, "Categories:"),
+
+                                                h("div", { className: "category-tags" },
+                                                    categories.map(function (category) {
+                                                        return h("span", {
+                                                            key: category
+                                                        }, categoryLabels[category] || category);
+                                                    })
+                                                )
+
+                                            )
+                                            : null
+
+                                    ),
+
+                                    imageAsset
+                                        ? h("div", { className: "article__image-wrapper" },
+                                            h("img", {
+                                                src: imageAsset.toString(),
+                                                alt: imageAlt
+                                            })
+                                        )
+                                        : null,
+
+                                    h("div", { className: "article-content" },
+                                        this.props.widgetFor("body")
+                                    )
+
+                                )
+
+                            )
+                        )
+                    )
+                );
+            }
+        });
+
+        CMS.registerPreviewTemplate("insights", InsightPreview);
+    </script>
+
+    <!-- Custom Reviews preview -->
+    <script>
+        var ReviewPreview = createClass({
+            render: function () {
+                var entry = this.props.entry;
+                var name = entry.getIn(["data", "name"]) || "Client Name";
+                var review = entry.getIn(["data", "review"]) || "";
+                var rating = Number(entry.getIn(["data", "rating"]) || 5);
+                var reviewDate = entry.getIn(["data", "reviewDate"]) || "";
+                var reviewUrl = entry.getIn(["data", "reviewUrl"]) || "";
+
+                var formattedDate = /^\d{4}-(0[1-9]|1[0-2])$/.test(reviewDate)
+                    ? new Intl.DateTimeFormat("en-US", {
+                        month: "short",
+                        year: "numeric",
+                        timeZone: "UTC"
+                    }).format(new Date(reviewDate + "-01T00:00:00Z"))
+                    : "";
+
+                return h("div", { className: "review-preview" },
+
+                    h("div", { className: "card" },
+
+                        h("div", { className: "card__top" },
+
+                            h("div", {
+                                className: "card__stars",
+                                role: "img",
+                                "aria-label": rating + " out of 5 stars"
+                            },
+                                Array.from({ length: 5 }, function (_, i) {
+                                    return h("svg", {
+                                        key: i,
+                                        className: i < rating ? "" : "empty",
+                                        width: 20,
+                                        height: 20,
+                                        viewBox: "0 0 20 20",
+                                        fill: "none",
+                                        xmlns: "http://www.w3.org/2000/svg",
+                                        "aria-hidden": "true"
+                                    },
+                                        h("path", {
+                                            d: "M6.02754 11.6442L3.45733 18.8397L10 10.2959L6.02754 11.6442Z",
+                                            fill: "#D8B057"
+                                        }),
+                                        h("path", {
+                                            d: "M7.63624 7.17871H1.52588e-05L10 10.2957L7.63624 7.17871Z",
+                                            fill: "url(#paint0_linear_17586_5252) #E2BB63"
+                                        }),
+                                        h("path", {
+                                            d: "M10 0.625L7.63624 7.17884L10 10.2958V0.625Z",
+                                            fill: "#E2BB63"
+                                        }),
+                                        h("path", {
+                                            d: "M1.52588e-05 7.17871L6.02754 11.644L10 10.2957L1.52588e-05 7.17871Z",
+                                            fill: "#BE974C"
+                                        }),
+                                        h("path", {
+                                            d: "M3.45733 18.8397L10 14.2461V10.2959L3.45733 18.8397Z",
+                                            fill: "#9C7032"
+                                        }),
+                                        h("path", {
+                                            d: "M13.9725 11.644L20 7.17871L10 10.2957L13.9725 11.644Z",
+                                            fill: "#A27A40"
+                                        }),
+                                        h("path", {
+                                            d: "M20 7.17871H12.3638L10 10.2957L20 7.17871Z",
+                                            fill: "#DAB86D"
+                                        }),
+                                        h("path", {
+                                            d: "M12.3638 7.17884L10 0.625V10.2958L12.3638 7.17884Z",
+                                            fill: "#C39B4D"
+                                        }),
+                                        h("path", {
+                                            d: "M10 10.2959L16.5427 18.8397L13.9725 11.6442L10 10.2959Z",
+                                            fill: "#AD8743"
+                                        }),
+                                        h("path", {
+                                            d: "M10 14.2461L16.5427 18.8397L10 10.2959V14.2461Z",
+                                            fill: "#C8A059"
+                                        })
+                                    );
+                                })
+                            ),
+
+                            reviewUrl
+                                ? h("a", {
+                                    className: "card__source",
+                                    href: reviewUrl,
+                                    target: "_blank",
+                                    rel: "noopener noreferrer"
+                                },
+                                    "Google",
+                                    h("svg", {
+                                        width: 16,
+                                        height: 16,
+                                        viewBox: "0 0 16 16",
+                                        fill: "none",
+                                        "aria-hidden": "true"
+                                    },
+                                        h("path", {
+                                            d: "M4 12L12 4M5 4H12V11"
+                                        })
+                                    )
+                                )
+                                : null
+
+                        ),
+
+                        h("blockquote", { className: "card__review" },
+                            h("p", {}, "“" + review + "”")
+                        ),
+
+                        h("div", { className: "card__bottom" },
+                            h("span", { className: "card__name" }, name),
+
+                            formattedDate
+                                ? h("time", {
+                                    className: "card__date",
+                                    dateTime: reviewDate
+                                }, formattedDate)
+                                : null
+                        )
+
+                    )
 
                 );
             }
         });
 
-        CMS.registerPreviewTemplate("education", EducationPreview);
+        CMS.registerPreviewTemplate("reviews", ReviewPreview);
     </script>
 
     <!-- Stamp the first save/publish in Denver local time. Retain date on edits. -->
@@ -129,8 +257,12 @@
                 });
 
                 const localTimeAsUTC = Date.UTC(
-                    Number(parts.year), Number(parts.month) - 1, Number(parts.day),
-                    Number(parts.hour), Number(parts.minute), Number(parts.second)
+                    Number(parts.year),
+                    Number(parts.month) - 1,
+                    Number(parts.day),
+                    Number(parts.hour),
+                    Number(parts.minute),
+                    Number(parts.second)
                 );
 
                 const nowToSecond = Math.floor(now.getTime() / 1000) * 1000;
@@ -155,15 +287,95 @@
                 handler: ({ entry }) => {
                     const data = entry.get("data");
 
-                    if (data.get("contentType") !== "education-post" || data.get("date")) {
+                    if (data.get("contentType") !== "insight-post" || data.get("date")) {
                         return;
                     }
 
                     const published = getDenverTimestamp();
-                    return data.set("date", published.date).set("time", published.time);
+
+                    return data
+                        .set("date", published.date)
+                        .set("time", published.time);
                 },
             });
         })();
+    </script>
+
+    <!-- Custom month and year picker -->
+    <script>
+        CMS.registerWidget("month-year", createClass({
+            render: function () {
+                const { value, onChange, forID, classNameWrapper } = this.props;
+                const [year = "", month = ""] = (value || "").split("-");
+
+                const months = [
+                    "January", "February", "March", "April",
+                    "May", "June", "July", "August",
+                    "September", "October", "November", "December"
+                ];
+
+                const currentYear = new Date().getFullYear();
+
+                const years = Array.from(
+                    { length: currentYear - 2012 + 1 },
+                    (_, i) => String(currentYear - i)
+                );
+
+                const selectStyles = {
+                    appearance: "none",
+                    textIndent: "0",
+                    boxSizing: "border-box",
+                    width: "100%",
+                    minWidth: "0",
+                    padding: "16px 36px 16px 20px",
+                    backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23595959' stroke-width='1.5'/%3E%3C/svg%3E\")",
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "right 16px center",
+                    cursor: "pointer"
+                };
+
+                return h("div", {
+                    style: {
+                        display: "grid",
+                        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                        gap: "12px"
+                    }
+                },
+                    h("select", {
+                        id: forID,
+                        className: classNameWrapper,
+                        style: selectStyles,
+                        "aria-label": "Review month",
+                        value: month,
+                        onChange: e => onChange(`${year}-${e.target.value}`)
+                    },
+                        h("option", { value: "" }, "Select month"),
+                        ...months.map((name, i) =>
+                            h("option", {
+                                key: i,
+                                value: String(i + 1).padStart(2, "0")
+                            }, name)
+                        )
+                    ),
+
+                    h("select", {
+                        className: classNameWrapper,
+                        style: selectStyles,
+                        "aria-label": "Review year",
+                        value: year,
+                        onChange: e => onChange(`${e.target.value}-${month}`)
+                    },
+                        h("option", { value: "" }, "Select year"),
+                        ...years.map(y =>
+                            h("option", {
+                                key: y,
+                                value: y
+                            }, y)
+                        )
+                    )
+                );
+            }
+        }));
     </script>
 </body>
 

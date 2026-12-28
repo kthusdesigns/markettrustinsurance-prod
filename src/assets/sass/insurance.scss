@@ -1,0 +1,622 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// INSURANCE PAGE STYLES
+// ─────────────────────────────────────────────────────────────────────────────
+
+/*========================================
+==              Coverage Layout         ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#insurance-coverage {
+        --insurance-nav-height: 5.75rem;
+        --insurance-jump-height: 0px;
+
+        .container {
+            .inner {
+                .content {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr);
+                    align-items: start;
+                    gap: calc(var(--spacing--gutter-standard) * 1.5);
+
+                    .insurance-navigation {
+                        position: sticky;
+                        top: var(--insurance-nav-height);
+                        min-width: 0;
+                        background-color: var(--color--white);
+                        z-index: 10;
+
+                        .insurance-navigation__desktop {
+                            display: none;
+                        }
+
+                        .insurance-navigation__mobile {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 0.5rem;
+                            padding: 1rem 0;
+
+                            label {
+                                color: var(--color--black-500);
+                                font-size: var(--font-size--eyebrow);
+                                font-weight: var(--font-weight--semibold);
+                                letter-spacing: 0.075em;
+                                text-transform: uppercase;
+                            }
+
+                            .select-wrapper {
+                                position: relative;
+
+                                select {
+                                    appearance: none;
+                                    width: 100%;
+                                    padding: 1rem 2.5rem 1rem 1rem;
+                                    color: var(--color--black-500);
+                                    background-color: var(--color--white-off);
+                                    box-shadow: inset 0 0 0 1px var(--color--black-100);
+                                    font-family: var(--font--instrument-sans);
+                                    font-size: var(--font-size--body-sm);
+                                    font-weight: var(--font-weight--medium);
+                                    border: none;
+                                    outline: none;
+                                    cursor: pointer;
+                                    transition: box-shadow var(--transition--standard);
+
+                                    &:focus {
+                                        box-shadow: inset 0 0 0 0.125rem var(--color--black-350);
+                                    }
+                                }
+
+                                svg {
+                                    position: absolute;
+                                    top: 50%;
+                                    right: 1rem;
+                                    width: 1.25rem;
+                                    height: 1.25rem;
+                                    stroke: var(--color--black-500);
+                                    stroke-width: 1.5;
+                                    stroke-linecap: round;
+                                    stroke-linejoin: round;
+                                    transform: translateY(-50%);
+                                    pointer-events: none;
+                                }
+                            }
+                        }
+                    }
+
+                    .insurance-topics {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--spacing--section-inner-v);
+                        min-width: 0;
+
+                        .insurance-topic {
+                            display: flex;
+                            flex-direction: column;
+                            gap: var(--spacing--gutter-standard);
+                            min-width: 0;
+                            border-top: 1px solid var(--color--black-350);
+                            padding-top: 2.5rem;
+                            scroll-margin-top: calc(
+                                var(--insurance-nav-height) +
+                                var(--insurance-jump-height) +
+                                var(--spacing--gutter-standard)
+                            );
+
+                            .content__text-wrapper {
+                                max-width: none;
+                            }
+
+                            > .button-wrapper {
+                                justify-content: start;
+                            }
+
+                            .insurance-insights {
+                                display: flex;
+                                flex-direction: column;
+                                gap: var(--spacing--gutter-standard);
+                                padding: calc(var(--spacing--gutter-standard) * 0.5) 0 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 992px) {
+    section#insurance-coverage {
+        .container {
+            .inner {
+                .content {
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+
+                    .insurance-topics {
+                        .insurance-topic {
+                            > .button-wrapper {
+                                justify-content: end;
+                            }
+                        }
+                    }
+
+                    .insurance-navigation {
+                        top: calc(
+                            var(--insurance-nav-height) +
+                            var(--spacing--gutter-standard)
+                        );
+
+                        .insurance-navigation__mobile {
+                            display: none;
+                        }
+
+                        .insurance-navigation__desktop {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: start;
+                            gap: 1rem;
+
+                            h3 {
+                                margin-bottom: 0.5rem;
+                            }
+
+                            a {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 0.75rem;
+                                width: fit-content;
+                                padding: 0.75rem;
+                                color: var(--color--black-500);
+                                background-color: color-mix(in srgb, var(--color--gold-500) 20%, var(--color--white));
+                                font-size: 0.75rem;
+                                font-weight: var(--font-weight--semibold);
+                                letter-spacing: 0.075em;
+                                text-transform: uppercase;
+                                transition: background-color var(--transition--standard);
+
+                                svg {
+                                    flex-shrink: 0;
+                                    width: 1.125rem;
+                                    height: 1.125rem;
+                                    stroke: currentColor;
+                                    stroke-width: 2;
+                                    stroke-linecap: round;
+                                    stroke-linejoin: round;
+                                }
+
+                                &:hover {
+                                    background-color: var(--color--gold-300);
+                                }
+
+                                &.is-active {
+                                    background-color: var(--color--gold-500);
+                                }
+
+                                &:focus-visible {
+                                    outline: none;
+                                    box-shadow: inset 0 0 0 0.125rem var(--color--black-350);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*========================================
+==              Accordions              ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#insurance-coverage,
+    section#accordions {
+        .content__accordion-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            padding: calc(var(--spacing--gutter-standard) * 0.5) 0 0;
+
+            .accordion {
+                position: relative;
+                background-color: var(--color--white);
+                box-shadow: inset 0 0 0 1px var(--color--black-100);
+                transition: box-shadow var(--transition--standard);
+
+                summary {
+                    display: grid;
+                    grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+                    align-items: start;
+                    gap: clamp(0.75rem, 1.5vw, 1rem);
+                    padding: clamp(0.75rem, 1.5vw, 1rem);
+                    list-style: none;
+                    cursor: pointer;
+
+                    &::-webkit-details-marker {
+                        display: none;
+                    }
+
+                    &:focus-visible {
+                        outline: none;
+                        box-shadow: inset 0 0 0 0.125rem var(--color--black-350);
+                    }
+
+                    .accordion__question-icon {
+                        width: 1.5rem;
+                        height: 1.5rem;
+                        fill: none;
+                        stroke: var(--color--black-500);
+                        stroke-width: 2;
+                        stroke-linecap: round;
+                        stroke-linejoin: round;
+                    }
+
+                    .accordion__question {
+                        padding-top: 0.15rem;
+                        color: var(--color--black-500);
+                        font-family: var(--font--instrument-sans);
+                        font-size: var(--font-size--accordion-title);
+                        font-weight: var(--font-weight--medium);
+                        line-height: 1.25;
+                    }
+
+                    .accordion__icon {
+                        position: relative;
+                        width: clamp(0.75rem, 1.5vw, 1rem);
+                        height: clamp(0.75rem, 1.5vw, 1rem);
+                        margin-top: 0.324rem;
+                        transform: rotate(0deg);
+                        transition: transform var(--transition--standard);
+
+                        &::before,
+                        &::after {
+                            content: '';
+                            position: absolute;
+                            top: 50%;
+                            left: 50%;
+                            width: 1rem;
+                            height: 0.125rem;
+                            background-color: var(--color--black-500);
+                            border-radius: 0.25rem;
+                            transform: translate(-50%, -50%);
+                            transition: transform var(--transition--standard);
+                        }
+
+                        &::after {
+                            transform: translate(-50%, -50%) rotate(90deg);
+                        }
+                    }
+                }
+
+                .accordion__answer {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--spacing--heading-text);
+                    padding: var(--spacing--accordion-body);
+
+                    .image-wrapper {
+                        width: 100%;
+                        aspect-ratio: 790 / 362;
+                        overflow: hidden;
+                    }
+
+                    a {
+                        color: var(--color--black-500);
+                        font-weight: var(--font-weight--medium);
+                        text-decoration: underline;
+                        text-decoration-color: var(--color--gold-500);
+                        text-decoration-thickness: 0.125rem;
+                        text-underline-offset: 0.125rem;
+                        transition: text-decoration-color var(--transition--standard);
+                    }
+                }
+
+                &[open] {
+                    summary {
+                        .accordion__icon {
+                            transform: rotate(45deg);
+                        }
+                    }
+                }
+
+                @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+                    interpolate-size: allow-keywords;
+
+                    &::details-content {
+                        height: 0;
+                        overflow: clip;
+                        transition:
+                            height var(--transition--standard),
+                            content-visibility var(--transition--standard) allow-discrete;
+                    }
+
+                    &[open]::details-content {
+                        height: auto;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 992px) {
+    section#insurance-coverage,
+    section#accordions {
+        .content__accordion-wrapper {
+            .accordion {
+                &:hover {
+                    box-shadow: inset 0 0 0 1px var(--color--black-350);
+                }
+
+                summary {
+                    .accordion__question {
+                        padding-top: 0.0625rem;
+                    }
+
+                    .accordion__icon {
+                        margin-top: 0.225rem;
+                    }
+                }
+
+                .accordion__answer {
+                    a:hover {
+                        text-decoration-color: var(--color--gold-300);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*========================================
+==          Coverage & FAQ Layout       ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#insurance-coverage {
+        .content__accordion-wrapper {
+            .accordion {
+                background-color: var(--color--white-off);
+                scroll-margin-top: calc(
+                    var(--insurance-nav-height) +
+                    var(--insurance-jump-height) +
+                    var(--spacing--gutter-standard)
+                );
+            }
+        }
+    }
+
+    section#accordions {
+        .container {
+            .inner {
+                .content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: calc(var(--spacing--gutter-standard) * 1.5);
+
+                    .content__text-wrapper {
+                        align-items: center;
+                        text-align: center;
+
+                        .lede {
+                            align-items: center;
+
+                            h2 {
+                                text-wrap: balance;
+                            }
+                        }
+                    }
+
+                    .content__accordion-wrapper {
+                        max-width: 56.5rem;
+                    }
+
+                    .button-wrapper {
+                        justify-content: center;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*========================================
+==              Related Insights        ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+    section#insurance-coverage {
+        .insurance-insights {
+            .content__insights-wrapper {
+                display: grid;
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+                gap: var(--spacing--gutter-standard);
+
+                .insight-card {
+                    position: relative;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: end;
+                    min-width: 0;
+                    aspect-ratio: 1 / 1;
+                    background-color: var(--color--black-500);
+                    text-decoration: none;
+                    overflow: hidden;
+                    isolation: isolate;
+                    cursor: pointer;
+
+                    .insight-card__image {
+                        position: absolute;
+                        inset: 0;
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        z-index: 0;
+
+                        img {
+                            display: block;
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            transition: transform var(--transition--standard);
+                        }
+                    }
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        backdrop-filter: blur(0.125rem);
+                        mask-image: linear-gradient(to bottom, transparent 49%, var(--color--black-500) 65%);
+                        pointer-events: none;
+                        z-index: 1;
+                    }
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        pointer-events: none;
+                        z-index: 3;
+                        transition: box-shadow var(--transition--standard);
+                    }
+
+                    .insight-card__content {
+                        position: relative;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: start;
+                        gap: 1rem;
+                        width: 100%;
+                        padding: 3rem 1.5rem 1.5rem 1.5rem;
+                        z-index: 2;
+
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            inset: 0;
+                            backdrop-filter: blur(0.5rem);
+                            mask-image: linear-gradient(to bottom, transparent 10%, var(--color--black-500) 72%);
+                            pointer-events: none;
+                        }
+
+                        &::after {
+                            content: '';
+                            position: absolute;
+                            inset: 0;
+                            background: linear-gradient(to bottom,
+                                rgba(26, 26, 26, 0) 0%,
+                                var(--color--black-500) 96%);
+                            pointer-events: none;
+                        }
+
+                        >* {
+                            position: relative;
+                            z-index: 1;
+                        }
+
+                        h2,
+                        h3 {
+                            color: var(--color--white);
+                            font-family: var(--font--instrument-sans);
+                            font-size: var(--font-size--body-md);
+                            font-weight: var(--font-weight--medium);
+                            overflow-wrap: anywhere;
+                        }
+
+                        .insight-card__action {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 0.25rem;
+                            color: var(--color--white);
+
+                            span {
+                                color: var(--color--black-100);
+                                font-size: var(--font-size--eyebrow);
+                                font-weight: var(--font-weight--semibold);
+                                letter-spacing: 0.05em;
+                                text-transform: uppercase;
+                                text-decoration: underline;
+                                text-decoration-color: var(--color--gold-500);
+                                text-decoration-thickness: 0.125rem;
+                                text-underline-offset: 0.25rem;
+                                transition: 
+                                    color var(--transition--standard),
+                                    text-decoration-color var(--transition--standard);
+                            }
+
+                            .insight-card__arrow {
+                                display: block;
+                                width: 1.25rem;
+                                height: 1.25rem;
+                                flex-shrink: 0;
+
+                                path {
+                                    stroke: var(--color--black-100);
+                                    stroke-width: 1.5;
+                                    stroke-linecap: round;
+                                    stroke-linejoin: round;
+                                    transition: stroke var(--transition--standard);
+                                }
+                            }
+                        }
+                    }
+
+                    &:focus-visible {
+                        outline: none;
+
+                        &::after {
+                            box-shadow: inset 0 0 0 0.125rem var(--color--gold-500);
+                        }
+
+                        .insight-card__action {
+                            span {
+                                text-decoration-color: var(--color--gold-300);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 992px) {
+    section#insurance-coverage {
+        .insurance-insights {
+            .content__insights-wrapper {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                column-gap: var(--spacing--gutter-standard);
+                row-gap: calc(var(--spacing--gutter-standard) * 1.5);
+
+                .insight-card {
+                    aspect-ratio: 319 / 410;
+
+                    &:hover {
+                        .insight-card__image {
+                            img {
+                                transform: scale(1.05);
+                            }
+                        }
+
+                        .insight-card__action {
+                            span {
+                                color: var(--color--white);
+                                text-decoration-color: var(--color--gold-300);
+                            }
+
+                            .insight-card__arrow {
+                                path {
+                                    stroke: var(--color--white);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

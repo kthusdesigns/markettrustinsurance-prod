@@ -1,35 +1,635 @@
 ---
-title: "Contact Satus Health & Wellness | Centennial, CO"
-description: "Have questions about Soft Tissue Therapy? Contact Satus Health & Wellness in Centennial, CO, to ask about treatment, appointments, or visiting our practice."
+title: "Contact and Insurance Policy Service | Market Trust Insurance Group"
+description: "Request policy changes, report claims, obtain certificates, submit current policies, or contact Market Trust Insurance Group for insurance service."
 permalink: "/contact/"
 ---
 
 {% extends "layouts/base.html" %}
 
 {% block head %}
-    <link rel="stylesheet" href="/assets/css/contact.css">
-    {% include "components/local-schema.html" %}
+<link rel="stylesheet" href="/assets/css/contact.css">
+{% include "components/local-schema.html" %}
 {% endblock %}
 
 {% block body %}
 
+{% macro mainServiceIcon(type) %}
+
+{% set icons = {
+    quote: { src: "ICON_Quote-Unframed.svg", width: 16, height: 20 },
+    policy: { src: "ICON_SharePolicy-Unframed.svg", width: 17, height: 20 },
+    claim: { src: "ICON_ReportAClaim-Unframed.svg", width: 18, height: 20 },
+    message: { src: "ICON_Chat-Unframed.svg", width: 18, height: 18 },
+    phone: { src: "ICON_Phone-Unframed.svg", width: 18, height: 18 }
+} %}
+
+{% set icon = icons[type] %}
+
+<svg class="service-card__icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <image href="/assets/svgs/{{ icon.src }}" x="0" y="{{ (24 - icon.height) / 2 }}" width="{{ icon.width }}"
+        height="{{ icon.height }}" />
+</svg>
+
+{% endmacro %}
+
+{% macro serviceIcon(type) %}
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+    focusable="false">
+    {% if type == "policy" %}
+    <path d="M6 3H14L19 8V21H6V3Z" />
+    <path d="M14 3V8H19M12 17V10M9 13L12 10L15 13" />
+    {% elif type == "phone" %}
+    <path
+        d="M22 16.5V20A2 2 0 0 1 20 22C10 22 2 14 2 4A2 2 0 0 1 4 2H7.5L9 8L6 10C7.5 13.5 10.5 16.5 14 18L16 15L22 16.5Z" />
+    <path d="M15 9L21 3M16 3H21V8" />
+    {% elif type == "clock" %}
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7V12L15 14" />
+    {% elif type == "external" %}
+    <path d="M13 4H20V11M20 4L10 14" />
+    <path d="M10 5H4V20H19V14" />
+    {% elif type == "back" %}
+    <path d="M20 20V13C20 11.9391 19.5786 10.9217 18.8284 10.1716C18.0783 9.42143 17.0609 9 16 9H4" />
+    <path d="M9 14L4 9L9 4" />
+    {% endif %}
+</svg>
+{% endmacro %}
+
 <!-- ============================================ -->
-<!--                    Hero                      -->
+<!--                Service Center                -->
 <!-- ============================================ -->
 
-<section id="hero" class="hero">
+<section id="service-center">
     <div class="container">
         <div class="inner">
             <div class="content">
 
                 <div class="content__text-wrapper">
-                    <div class="text-wrapper">
-                        <div class="lede">
-                            <span class="eyebrow">Contact Satus Health & Wellness</span>
-                            <h1>Let’s get your questions answered</h1>
-                        </div>
-                        <p>Whether you're curious about soft tissue therapy, have questions before scheduling, or need to get in touch about an upcoming appointment, we'd be happy to hear from you.</p>
+                    <div class="lede">
+                        <span class="eyebrow">Contact Market Trust Insurance Group</span>
+                        <h1>Insurance Service and Claims Support</h1>
                     </div>
+
+                    <p>Choose a service request, report a claim, send current policies, or contact our team with a
+                        question. For assistance by phone, call <a class="inline-link" href="tel:+17209002505"
+                            data-umami-event="Contact: Intro: Call">720-900-2505</a>.</p>
+                </div>
+
+                <div class="content__views-wrapper" data-contact-views>
+
+                    <!-- ============================================ -->
+                    <!--                   Main View                  -->
+                    <!-- ============================================ -->
+
+                    <div class="contact-view" data-view="main">
+
+                        <div class="content__services-wrapper">
+
+                            <!-- Get an Insurance Quote -->
+                            <a class="service-card service-card--quote" href="{{ client.quoteFormUrl }}" data-quote-open
+                                aria-haspopup="dialog" aria-controls="quote-lightbox"
+                                data-umami-event="Contact: Start Quote">
+
+                                <div class="service-card__body">
+
+                                    {{ mainServiceIcon("quote") }}
+
+                                    <div class="service-card__text-wrapper">
+                                        <h2>Get an Insurance Quote</h2>
+                                        <p>Request a quote for personal, business, or specialty insurance using our
+                                            online form.</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="service-card__action">
+                                    <span>Start Quote</span>
+                                    <svg class="service-card__arrow" width="20" height="20" viewBox="0 0 20 20"
+                                        fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M6 10H14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                        <path d="M10 6L14 10L10 14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                    </svg>
+                                </div>
+
+                            </a>
+
+                            <!-- Share My Policy -->
+                            <a class="service-card" href="https://app.usecanopy.com/c/MarketTrustInsuranceGroup"
+                                target="_blank" rel="noopener noreferrer" data-umami-event="Contact: Share Policy">
+
+                                <div class="service-card__body">
+
+                                    {{ mainServiceIcon("policy") }}
+
+                                    <div class="service-card__text-wrapper">
+                                        <h2>Share My Policy</h2>
+                                        <p>Securely share your current insurance documents via Canopy so our team can
+                                            review your existing coverage.</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="service-card__action">
+                                    <span>Share Policy</span>
+                                    <svg class="service-card__arrow" width="20" height="20" viewBox="0 0 20 20"
+                                        fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M6 10H14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                        <path d="M10 6L14 10L10 14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                    </svg>
+                                </div>
+
+                            </a>
+
+                            <!-- Report a Claim -->
+                            <a class="service-card" href="/contact/?s=report-a-claim" data-contact-view="report-a-claim"
+                                data-umami-event="Contact: Report Claim">
+
+                                <div class="service-card__body">
+
+                                    {{ mainServiceIcon("claim") }}
+
+                                    <div class="service-card__text-wrapper">
+                                        <h2>Report a Claim</h2>
+                                        <p>Find your insurance carrier’s claims contact information and reporting
+                                            options to begin the claims process.</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="service-card__action">
+                                    <span>View Claims Info</span>
+                                    <svg class="service-card__arrow" width="20" height="20" viewBox="0 0 20 20"
+                                        fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M6 10H14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                        <path d="M10 6L14 10L10 14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                    </svg>
+                                </div>
+
+                            </a>
+
+                            <!-- Get In Touch -->
+                            <a class="service-card" href="/contact/?s=get-in-touch" data-contact-view="get-in-touch"
+                                data-umami-event="Contact: Get In Touch">
+
+                                <div class="service-card__body">
+
+                                    {{ mainServiceIcon("message") }}
+
+                                    <div class="service-card__text-wrapper">
+                                        <h2>Get In Touch</h2>
+                                        <p>Have a question about your insurance or need assistance? Send our team a
+                                            message using our online contact form.</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="service-card__action">
+                                    <span>Fill Out Webform</span>
+                                    <svg class="service-card__arrow" width="20" height="20" viewBox="0 0 20 20"
+                                        fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M6 10H14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                        <path d="M10 6L14 10L10 14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                    </svg>
+                                </div>
+
+                            </a>
+
+                            <!-- Call Our Team -->
+                            <a class="service-card" href="tel:{{ client.phoneForTelObfuscated | safe }}"
+                                data-umami-event="Contact: Call Team">
+
+                                <div class="service-card__body">
+
+                                    {{ mainServiceIcon("phone") }}
+
+                                    <div class="service-card__text-wrapper">
+                                        <h2>Call Our Team</h2>
+                                        <p>Prefer to speak with someone directly? Give us a call to discuss your
+                                            insurance questions or service needs.</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="service-card__action">
+                                    <span>{{ client.phoneFormattedObfuscated | safe }}</span>
+                                    <svg class="service-card__arrow" width="20" height="20" viewBox="0 0 20 20"
+                                        fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M6 10H14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                        <path d="M10 6L14 10L10 14" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke="#595959" />
+                                    </svg>
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!--                  Claims View                 -->
+                    <!-- ============================================ -->
+
+                    <div class="contact-view" data-view="report-a-claim" hidden inert>
+
+                        <div class="back-wrapper">
+                            <a class="back-button" href="/contact/" data-contact-view="main"
+                                data-umami-event="Contact: Claims: Back">
+
+                                {{ serviceIcon("back") }}
+                                Back
+                            </a>
+                        </div>
+
+                        <div class="content__carriers-wrapper">
+
+                            {% for carrier in claimsCarriers %}
+
+                            <article class="carrier-card">
+
+                                <div class="carrier-card__heading">
+
+                                    <h2>{{ carrier.name | escape }}</h2>
+
+                                    <div class="carrier-card__logo"
+                                        style="--carrier-logo-width: {{ carrier.logoWidth | default(96) }}px; --carrier-logo-margin-top: {{ carrier.logoMarginTop | default(0) }}px;">
+
+                                        {% if carrier.logo %}
+
+                                        <img src="{{ carrier.logo | escape }}" alt="" loading="lazy" decoding="async">
+
+                                        {% else %}
+
+                                        <svg width="96" height="32" viewBox="0 0 96 32" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <rect x="1" y="1" width="30" height="30" />
+                                            <path d="M7 23L16 8L25 23H7Z" />
+                                            <path d="M39 11H92M39 21H76" />
+                                        </svg>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="carrier-card__details">
+
+                                    <div class="carrier-card__detail">
+
+                                        {{ serviceIcon("phone") }}
+
+                                        <div class="detail-wrapper">
+
+                                            <span class="detail-label">Claims Phone Number</span>
+
+                                            {% for phone in carrier.phones %}
+
+                                            <div class="detail-line">
+
+                                                {% if phone.number and carrier.verified %}
+
+                                                <a class="inline-link" href="tel:+1{{ phone.number }}"
+                                                    data-umami-event="Claims: {{ carrier.id }}: Phone {{ loop.index }}">
+                                                    {{ phone.number | escape }}
+                                                </a>
+
+                                                {% else %}
+
+                                                <span>Phone number pending</span>
+
+                                                {% endif %}
+
+                                                {% if phone.label %}
+                                                <small>({{ phone.label | escape }})</small>
+                                                {% endif %}
+
+                                            </div>
+
+                                            {% endfor %}
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="carrier-card__detail">
+
+                                        {{ serviceIcon("external") }}
+
+                                        <div class="detail-wrapper">
+
+                                            <span class="detail-label">Claims Reporting URL</span>
+
+                                            {% for link in carrier.links %}
+
+                                            {% if link.url and carrier.verified %}
+
+                                            <a class="inline-link" href="{{ link.url | escape }}" target="_blank"
+                                                rel="noopener noreferrer"
+                                                data-umami-event="Claims: {{ carrier.id }}: Link {{ loop.index }}">
+                                                {{ link.label | escape }}
+                                            </a>
+
+                                            {% else %}
+
+                                            <span class="pending-link">{{ link.label | escape }}</span>
+
+                                            {% endif %}
+
+                                            {% endfor %}
+
+                                            {% if carrier.note %}
+                                            <p class="detail-note">{{ carrier.note | escape }}</p>
+                                            {% endif %}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!--                 Contact Form                 -->
+                    <!-- ============================================ -->
+
+                    <div class="contact-view" data-view="get-in-touch" hidden inert>
+
+                        <div class="back-wrapper">
+                            <a class="back-button" href="/contact/" data-contact-view="main"
+                                data-umami-event="Contact: Form: Back">
+
+                                {{ serviceIcon("back") }}
+                                Back
+                            </a>
+                        </div>
+
+                        <div class="content__contact-wrapper">
+
+                            <div class="content__form-wrapper">
+
+                                <div class="form-heading">
+                                    <h2>Get In Touch</h2>
+                                    <p>Have an insurance question or need help with an existing policy? Complete the
+                                        form below and our team will follow up with you.</p>
+                                </div>
+
+                                <form id="contact-form" name="Contact Form" method="POST" data-cloudflare-form>
+
+                                    <input type="hidden" name="form-subject"
+                                        value="Contact Us Form Submission | markettrustinsurance.com">
+                                    <input type="hidden" name="form-name" value="Contact">
+
+                                    <div class="hidden" hidden>
+                                        <label>
+                                            Don't fill this out if you're human:
+                                            <input name="bot-field" tabindex="-1" autocomplete="off">
+                                        </label>
+                                    </div>
+
+                                    <div class="form-fields">
+
+                                        <div class="form-field">
+                                            <label for="firstName">First Name<span class="required">*</span></label>
+                                            <input required type="text" id="firstName" name="firstName"
+                                                placeholder="Your First Name" autocomplete="given-name">
+                                        </div>
+
+                                        <div class="form-field">
+                                            <label for="lastName">Last Name<span class="required">*</span></label>
+                                            <input required type="text" id="lastName" name="lastName"
+                                                placeholder="Your Last Name" autocomplete="family-name">
+                                        </div>
+
+                                        <div class="form-field full-width">
+                                            <label for="email">Email Address<span class="required">*</span></label>
+                                            <input required type="email" id="email" name="email"
+                                                placeholder="you@example.com" autocomplete="email">
+                                        </div>
+
+                                        <div class="form-field full-width">
+                                            <label for="phoneNumber">Phone Number<span class="required">*</span></label>
+                                            <input required type="tel" id="phoneNumber" name="phoneNumber"
+                                                placeholder="(555) 555-0123" autocomplete="tel">
+                                        </div>
+
+                                        <fieldset class="form-field full-width">
+                                            <legend>Are You an Existing Market Trust Client?<span
+                                                    class="required">*</span></legend>
+
+                                            <div class="radio-wrapper">
+
+                                                <label class="radio-option" for="existingClientYes">
+                                                    <input required type="radio" id="existingClientYes"
+                                                        name="existingClient" value="Yes">
+                                                    Yes
+                                                </label>
+
+                                                <label class="radio-option" for="existingClientNo">
+                                                    <input required type="radio" id="existingClientNo"
+                                                        name="existingClient" value="No">
+                                                    No
+                                                </label>
+
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="form-field full-width select">
+                                            <label for="topic">How Can We Help?<span class="required">*</span></label>
+
+                                            <select required id="topic" name="topic">
+                                                <option value="" disabled selected>Please Select a Topic</option>
+                                                <option value="General Insurance Question">General Insurance Question
+                                                </option>
+                                                <option value="Request a Policy Change">Request a Policy Change</option>
+                                                <option value="Request a Certificate of Insurance">Request a Certificate of Insurance</option>
+                                                <option value="Request a Mortgage Change">Request a Mortgage Change
+                                                </option>
+                                                <option value="Request an Account Review">Request an Account Review</option>
+                                                <option value="Request Insurance Documents or Records">Request Insurance Documents or Records</option>
+                                                <option value="Billing or Policy Question">Billing or Policy Question
+                                                </option>
+                                                <option value="Other">Other</option>
+                                            </select>
+
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <path d="M5 7.5L10 12.5L15 7.5" />
+                                            </svg>
+                                        </div>
+
+                                        <div class="form-field full-width">
+                                            <label for="message">Message / Request Details<span
+                                                    class="required">*</span></label>
+                                            <textarea required id="message" name="message"
+                                                placeholder="Tell us a little more about what we can do for you today."></textarea>
+                                        </div>
+
+                                    </div>
+
+                                    <p class="form-disclaimer">Please avoid including Social Security numbers, payment
+                                        information, or other sensitive personal information. Coverage changes require
+                                        review and written confirmation.</p>
+
+                                    <div class="form-field-group turnstile" data-turnstile-container></div>
+
+                                    <div class="button-wrapper">
+
+                                        <button type="submit" class="button primary"
+                                            data-umami-event="Contact: Form: Submit">
+
+                                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" class="button-icon__primary-icon">
+                                                <path d="M29.9997 19.7327H16.5215" />
+                                                <path
+                                                    d="M14.0788 14.1982C14.0074 14.045 13.9838 13.8739 14.0109 13.7071C14.0381 13.5402 14.1148 13.3854 14.2311 13.2628C14.3474 13.1401 14.4979 13.0553 14.663 13.0193C14.8282 12.9833 15.0003 12.9979 15.1571 13.061L29.4777 18.9577C29.6297 19.0225 29.7593 19.1304 29.8503 19.2682C29.9414 19.406 29.99 19.5675 29.99 19.7327C29.99 19.8979 29.9414 20.0594 29.8503 20.1972C29.7593 20.335 29.6297 20.443 29.4777 20.5077L15.1571 26.4044C15.0003 26.4676 14.8282 26.4821 14.663 26.4461C14.4979 26.4101 14.3474 26.3253 14.2311 26.2026C14.1148 26.08 14.0381 25.9252 14.0109 25.7584C13.9838 25.5916 14.0074 25.4204 14.0788 25.2672L16.1848 20.8194C16.3465 20.48 16.4304 20.1087 16.4304 19.7327C16.4304 19.3567 16.3465 18.9855 16.1848 18.646L14.0788 14.1982Z" />
+                                            </svg>
+
+                                            <!-- Icon: Arrow -->
+                                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" class="button-icon__arrow"
+                                                aria-hidden="true">
+                                                <path d="M13 20H27" />
+                                                <path d="M20 13L27 20L20 27" />
+                                            </svg>
+
+                                            Get In Touch
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                            <aside class="content__details-wrapper" aria-label="Additional contact information">
+
+                                <!-- Call Our Team -->
+                                <div class="contact-card">
+
+                                    <h2>Call Our Team</h2>
+
+                                    <div class="contact-card__detail">
+
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M10.6667 5.33301L14.6667 1.33301" stroke-width="1.5" />
+                                            <path d="M14.6667 5.33301V1.33301H10.6667" stroke-width="1.5" />
+                                            <path
+                                                d="M9.22133 11.045C9.35901 11.1082 9.51413 11.1227 9.66112 11.086C9.80812 11.0492 9.93822 10.9636 10.03 10.843L10.2667 10.533C10.3909 10.3674 10.5519 10.233 10.737 10.1404C10.9222 10.0479 11.1263 9.99967 11.3333 9.99967H13.3333C13.6869 9.99967 14.0261 10.1402 14.2761 10.3902C14.5262 10.6402 14.6667 10.9794 14.6667 11.333V13.333C14.6667 13.6866 14.5262 14.0258 14.2761 14.2758C14.0261 14.5259 13.6869 14.6663 13.3333 14.6663C10.1507 14.6663 7.09848 13.4021 4.84805 11.1516C2.59761 8.90119 1.33333 5.84894 1.33333 2.66634C1.33333 2.31272 1.4738 1.97358 1.72385 1.72353C1.9739 1.47348 2.31304 1.33301 2.66666 1.33301H4.66666C5.02028 1.33301 5.35942 1.47348 5.60947 1.72353C5.85952 1.97358 5.99999 2.31272 5.99999 2.66634V4.66634C5.99999 4.87333 5.9518 5.07749 5.85923 5.26263C5.76666 5.44777 5.63226 5.60881 5.46666 5.73301L5.15466 5.96701C5.03227 6.06046 4.94601 6.1934 4.91052 6.34324C4.87504 6.49308 4.89252 6.65059 4.95999 6.78901C5.87112 8.63958 7.36961 10.1362 9.22133 11.045Z"
+                                                stroke-width="1.5" />
+                                        </svg>
+
+                                        <div class="detail-wrapper">
+                                            <span class="detail-label">Phone Number</span>
+                                            <a class="inline-link" href="tel:{{ client.phoneForTelObfuscated | safe }}"
+                                                data-umami-event="Contact: Form: Call">
+                                                {{ client.phoneFormattedObfuscated | safe }}
+                                            </a>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Share My Policy -->
+                                <div class="contact-card">
+
+                                    <h2>Share My Policy</h2>
+
+                                    <div class="contact-card__detail">
+
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M4.00033 14.6667C3.6467 14.6667 3.30756 14.5262 3.05752 14.2762C2.80747 14.0261 2.66699 13.687 2.66699 13.3334V2.66671C2.66699 2.31309 2.80747 1.97395 3.05752 1.7239C3.30756 1.47385 3.6467 1.33338 4.00033 1.33338H9.33366C9.54469 1.33303 9.75371 1.37444 9.94868 1.45522C10.1436 1.536 10.3207 1.65455 10.4697 1.80404L12.8617 4.19604C13.0116 4.34505 13.1304 4.52227 13.2115 4.71748C13.2925 4.91269 13.334 5.12202 13.3337 5.33338V13.3334C13.3337 13.687 13.1932 14.0261 12.9431 14.2762C12.6931 14.5262 12.3539 14.6667 12.0003 14.6667H4.00033Z"
+                                                stroke-width="1.33" />
+                                            <path
+                                                d="M9.33301 1.33337V4.66671C9.33301 4.84352 9.40325 5.01309 9.52827 5.13811C9.65329 5.26314 9.82286 5.33337 9.99967 5.33337H13.333"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke="#1A1A1A" />
+                                            <path d="M8 8V12" stroke-width="1.33" />
+                                            <path d="M10 10L8 8L6 10" stroke-width="1.33" />
+                                        </svg>
+
+                                        <div class="detail-wrapper">
+                                            <span class="detail-label">Share Insurance Documents</span>
+                                            <a class="inline-link"
+                                                href="https://app.usecanopy.com/c/MarketTrustInsuranceGroup"
+                                                target="_blank" rel="noopener noreferrer"
+                                                data-umami-event="Contact: Form: Share Policy">
+                                                Share Policy
+                                            </a>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Business Hours -->
+                                <div class="contact-card">
+
+                                    <h2>Business Hours</h2>
+
+                                    <div class="contact-card__detail">
+
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M14.6663 8.00004C14.6663 11.6819 11.6816 14.6667 7.99967 14.6667C4.31778 14.6667 1.33301 11.6819 1.33301 8.00004C1.33301 4.31814 4.31778 1.33337 7.99967 1.33337C11.6816 1.33337 14.6663 4.31814 14.6663 8.00004Z"
+                                                stroke-width="1.5" />
+                                            <path d="M7.99967 4V8H5.33301" stroke-width="1.5" />
+                                        </svg>
+
+                                        <div class="detail-wrapper">
+
+                                            <span class="detail-label">Hours of Operation</span>
+
+                                            <dl class="business-hours">
+
+                                                {% for day in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] %}
+                                                <dt>{{ day }}</dt>
+                                                <dd>
+                                                    {% if loop.index <= 5 %}
+                                                    9AM–5PM
+                                                    {% else %}
+                                                    Closed
+                                                    {% endif %}
+                                                </dd>
+                                                {% endfor %}
+
+                                            </dl>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </aside>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -37,149 +637,104 @@ permalink: "/contact/"
     </div>
 </section>
 
-
 <!-- ============================================ -->
-<!--                    Form                    -->
+<!--                      FAQs                    -->
 <!-- ============================================ -->
 
-<section id="form" class="contact">
+<section id="accordions" class="off-white" aria-labelledby="accordions-heading">
     <div class="container">
         <div class="inner">
             <div class="content">
 
-                <div class="content__wrapper split">
-
-                    <div class="content__wrapper-inner">
-                        <div class="content__text-wrapper">
-                            <div class="text-wrapper">
-
-                                <div class="contact-details">
-
-                                    <div class="contact-detail">
-                                        <h2>Want to book an appointment?</h2>
-                                        <a href="{{ client.booking.janeapp }}" data-umami-event="{{ page.url | truncate(16) }}: Contact: Book appt" target="_blank">
-                                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                                <rect x="3" y="5" width="18" height="16" rx="2"/>
-                                                <path d="M7 3V7M17 3V7M3 10H21M9 15L11 17L15 13"/>
-                                            </svg>
-                                            <span>Book an appointment</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="contact-detail">
-                                        <h2>Give us a call</h2>
-                                        <a href="tel:{{ client.phoneForTelObfuscated | safe }}" data-umami-event="{{ page.url | truncate(16) }}: Contact: Phone">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M16 8L22 2" />
-                                                <path d="M22 8V2H16" />
-                                                <path d="M13.832 16.568C14.0385 16.6628 14.2712 16.6845 14.4917 16.6294C14.7122 16.5744 14.9073 16.4458 15.045 16.265L15.4 15.8C15.5863 15.5516 15.8279 15.35 16.1056 15.2111C16.3833 15.0723 16.6895 15 17 15H20C20.5304 15 21.0391 15.2107 21.4142 15.5858C21.7893 15.9609 22 16.4696 22 17V20C22 20.5304 21.7893 21.0391 21.4142 21.4142C21.0391 21.7893 20.5304 22 20 22C15.2261 22 10.6477 20.1036 7.27208 16.7279C3.89642 13.3523 2 8.7739 2 4C2 3.46957 2.21071 2.96086 2.58579 2.58579C2.96086 2.21071 3.46957 2 4 2H7C7.53043 2 8.03914 2.21071 8.41421 2.58579C8.78929 2.96086 9 3.46957 9 4V7C9 7.31049 8.92771 7.61672 8.78885 7.89443C8.65 8.17214 8.44839 8.41371 8.2 8.6L7.732 8.951C7.54842 9.09118 7.41902 9.29059 7.36579 9.51535C7.31256 9.74012 7.33878 9.97638 7.44 10.184C8.80668 12.9599 11.0544 15.2048 13.832 16.568Z" />
-                                            </svg>
-                                            <span>{{ client.phoneFormattedObfuscated | safe }}</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="contact-detail">
-                                        <h2>Reach us by email</h2>
-                                        <a href="mailto:{{ client.emailObfuscated | safe }}" data-umami-event="{{ page.url | truncate(16) }}: Contact: Email">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M14.536 21.6861C14.574 21.7807 14.6401 21.8615 14.7253 21.9176C14.8106 21.9737 14.9109 22.0023 15.0129 21.9997C15.1149 21.9971 15.2136 21.9633 15.2959 21.903C15.3781 21.8426 15.44 21.7586 15.473 21.6621L21.973 2.66206C22.0051 2.57345 22.0112 2.47756 21.9907 2.38561C21.9702 2.29366 21.9239 2.20945 21.8573 2.14283C21.7907 2.07622 21.7064 2.02995 21.6145 2.00945C21.5225 1.98894 21.4267 1.99505 21.338 2.02706L2.33805 8.52706C2.24155 8.56015 2.15747 8.62197 2.09712 8.70423C2.03677 8.78648 2.00302 8.88523 2.00041 8.98722C1.9978 9.0892 2.02644 9.18955 2.08251 9.27478C2.13857 9.36002 2.21937 9.42606 2.31405 9.46406L10.2441 12.6441C10.4947 12.7444 10.7225 12.8945 10.9136 13.0853C11.1047 13.2761 11.2552 13.5036 11.356 13.7541L14.536 21.6861Z" />
-                                                <path d="M21.8539 2.14697L10.9139 13.086" />
-                                            </svg>
-                                            <span>{{ client.emailObfuscated | safe }}</span>
-                                        </a>
-                                    </div>
-
-                                    <div class="contact-detail">
-                                        <h2>Where we’re located</h2>
-                                        <a href="{{ client.address.mapLink }}" target="_blank" rel="noopener noreferrer" data-umami-event="{{ page.url | truncate(16) }}: Contact: Directions">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M20 10C20 14.993 14.461 20.193 12.601 21.799C12.4277 21.9293 12.2168 21.9998 12 21.9998C11.7832 21.9998 11.5723 21.9293 11.399 21.799C9.539 20.193 4 14.993 4 10C4 7.87827 4.84285 5.84344 6.34315 4.34315C7.84344 2.84285 9.87827 2 12 2C14.1217 2 16.1566 2.84285 17.6569 4.34315C19.1571 5.84344 20 7.87827 20 10Z" />
-                                                <path d="M9 10L11 12L15 8" />
-                                            </svg>
-                                            <span>384 Inverness Pkwy Suite 125<br>Englewood, CO 80112</span>
-                                        </a>
-                                    </div>
-
-                                </div>
-
-                            </div>
-                        </div>
+                <div class="content__text-wrapper">
+                    <div class="lede">
+                        <span class="eyebrow">Frequently Asked Questions</span>
+                        <h2 id="accordions-heading">Insurance Service FAQs</h2>
                     </div>
+                    <p>Find quick answers about claims, certificates, and the timing of requested policy changes.</p>
+                </div>
 
-                    <div class="content__wrapper-inner">
-                        <div class="content__form-wrapper">
+                <div class="content__accordion-wrapper">
 
-                            <h2>Get in touch with Satus Health & Wellness today</h2>
+                    <!-- Accordion Tab -->
+                    <details class="accordion" name="service-faqs">
 
-                            <!-- Form -->
-                            <form id="contact-form" name="Contact Form" method="POST" data-cloudflare-form>
+                        <summary data-umami-event="Contact: FAQ: Report Claim">
 
-                                <input type="hidden" name="form-subject" value="Form Submission">
-                                <input type="hidden" name="form-name" value="Contact">
+                            <svg class="accordion__question-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" />
+                                <path
+                                    d="M9 9.5C9 8.83696 9.31607 8.20107 9.87868 7.73223C10.4413 7.26339 11.2044 7 12 7C12.7956 7 13.5587 7.26339 14.1213 7.73223C14.6839 8.20107 15 8.83696 15 9.5C15 11.5 13 11.5 12 13" />
+                                <path d="M12 17H12.01" />
+                            </svg>
 
-                                <div class="hidden" hidden>
-                                    <label>
-                                        Don't fill this out if you're human:
-                                        <input name="bot-field" tabindex="-1" autocomplete="off">
-                                    </label>
-                                </div>
+                            <span class="accordion__question">How Do I Report an Insurance Claim?</span>
+                            <span class="accordion__icon" aria-hidden="true"></span>
 
-                                <div class="form-fields">
+                        </summary>
 
-                                    <div class="form-field">
-                                        <label for="firstName">First name*</label>
-                                        <input required type="text" id="firstName" name="firstName" placeholder="First name*" autocomplete="given-name">
-                                    </div>
-
-                                    <div class="form-field">
-                                        <label for="lastName">Last name*</label>
-                                        <input required type="text" id="lastName" name="lastName" placeholder="Last name*" autocomplete="family-name">
-                                    </div>
-
-                                    <div class="form-field">
-                                        <label for="email">Email address*</label>
-                                        <input required type="email" id="email" name="email" placeholder="Email address*" autocomplete="email">
-                                    </div>
-
-                                    <div class="form-field">
-                                        <label for="phoneNumber">Phone number</label>
-                                        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Phone number" autocomplete="tel">
-                                    </div>
-
-                                    <div class="form-field full-width select">
-                                        <label for="topic">Subject*</label>
-                                        <select required id="topic" name="topic">
-                                            <option value="" disabled selected>Subject*</option>
-                                            <option value="General inquiry">General inquiry</option>
-                                            <option value="Treatment inquiry">Treatment inquiry</option>
-                                            <option value="Soft Tissue Therapy Apprenticeship">Soft Tissue Therapy Apprenticeship</option>
-                                            <option value="Other">Other</option>
-                                        </select>
-
-                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M5 7.5L10 12.5L15 7.5" />
-                                        </svg>
-                                    </div>
-
-                                    <div class="form-field full-width">
-                                        <label for="message">Message*</label>
-                                        <textarea required id="message" name="message" placeholder="Please enter your message for Satus Health & Wellness*"></textarea>
-                                    </div>
-
-                                </div>
-
-                                <div class="form-field-group turnstile" data-turnstile-container></div>
-
-                                <div class="button-wrapper">
-                                    <button type="submit" class="button secondary" data-umami-event="{{ page.url | truncate(16) }}: Contact Form: Submit">
-                                        Send message
-                                    </button>
-                                </div>
-
-                            </form>
-
+                        <div class="accordion__answer">
+                            <p>Choose <a href="/contact/?s=report-a-claim" data-contact-view="report-a-claim"
+                                    data-umami-event="Contact: FAQ: Claims Link">Report a Claim</a> above and reference the
+                                available information to contact your insurance company directly. Market Trust can help coordinate communication as your claim proceeds.</p>
                         </div>
-                    </div>
+
+                    </details>
+
+                    <!-- Accordion Tab -->
+                    <details class="accordion" name="service-faqs">
+
+                        <summary data-umami-event="Contact: FAQ: Certificate">
+
+                            <svg class="accordion__question-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" />
+                                <path
+                                    d="M9 9.5C9 8.83696 9.31607 8.20107 9.87868 7.73223C10.4413 7.26339 11.2044 7 12 7C12.7956 7 13.5587 7.26339 14.1213 7.73223C14.6839 8.20107 15 8.83696 15 9.5C15 11.5 13 11.5 12 13" />
+                                <path d="M12 17H12.01" />
+                            </svg>
+
+                            <span class="accordion__question">How Can I Request a Certificate of Insurance?</span>
+                            <span class="accordion__icon" aria-hidden="true"></span>
+
+                        </summary>
+
+                        <div class="accordion__answer">
+                            <p><a href="/contact/?s=get-in-touch" data-contact-view="get-in-touch"
+                                    data-umami-event="Contact: FAQ: Get In Touch">Use our webform to get in touch</a> and request a certificate of insurance from our team. Please remember to provide the relevant policy and certificate details.</p>
+                        </div>
+
+                    </details>
+
+                    <!-- Accordion Tab -->
+                    <details class="accordion" name="service-faqs">
+
+                        <summary data-umami-event="Contact: FAQ: Policy Change">
+
+                            <svg class="accordion__question-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" />
+                                <path
+                                    d="M9 9.5C9 8.83696 9.31607 8.20107 9.87868 7.73223C10.4413 7.26339 11.2044 7 12 7C12.7956 7 13.5587 7.26339 14.1213 7.73223C14.6839 8.20107 15 8.83696 15 9.5C15 11.5 13 11.5 12 13" />
+                                <path d="M12 17H12.01" />
+                            </svg>
+
+                            <span class="accordion__question">Can a Policy Change Take Effect When I Submit a
+                                Form?</span>
+                            <span class="accordion__icon" aria-hidden="true"></span>
+
+                        </summary>
+
+                        <div class="accordion__answer">
+                            <p>Submitting a request does not bind or change insurance coverage. The agency must confirm
+                                any policy change in writing.</p>
+                        </div>
+
+                    </details>
 
                 </div>
 
@@ -187,5 +742,175 @@ permalink: "/contact/"
         </div>
     </div>
 </section>
+
+<!-- ============================================ -->
+<!--                   Prefooter                  -->
+<!-- ============================================ -->
+
+{% set prefooterEyebrow = 'Need New Coverage?' %}
+{% set prefooterHeading = 'Start Your Quote for New Insurance Coverage' %}
+{% set prefooterCopy = 'If you need a new personal or business insurance policy, start with a quote request.' %}
+{% set pfImgSrc = 'PHOTO_Prefooter_Contact.jpg' %}
+{% set pfImgAlt = 'Insurance professional speaking with a client over the phone' %}
+{% include "sections/prefooter.html" %}
+
+<!-- ============================================ -->
+<!--             Service Center Script            -->
+<!-- ============================================ -->
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const root = document.querySelector("#service-center");
+        const wrapper = root.querySelector("[data-contact-views]");
+        const views = Array.from(wrapper.querySelectorAll("[data-view]"));
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        const validViews = ["main", "report-a-claim", "get-in-touch"];
+
+        let currentView = "main";
+        let requestedView = "main";
+        let switching = false;
+
+        function getViewFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const view = params.get("s");
+
+            return validViews.includes(view) ? view : "main";
+        }
+
+        function setView(view) {
+            views.forEach(panel => {
+                const active = panel.dataset.view === view;
+
+                panel.hidden = !active;
+                panel.inert = !active;
+            });
+
+            currentView = view;
+        }
+
+        function updateURL(view) {
+            const url = new URL(window.location.href);
+
+            if (view === "main") {
+                url.searchParams.delete("s");
+            } else {
+                url.searchParams.set("s", view);
+            }
+
+            if (url.href !== window.location.href) {
+                window.history.pushState(null, "", url);
+            }
+        }
+
+        function waitForFade() {
+            if (reducedMotion.matches) {
+                return Promise.resolve();
+            }
+
+            return new Promise(resolve => {
+                let timeout;
+
+                function finish(event) {
+                    if (event && (
+                        event.target !== wrapper ||
+                        event.propertyName !== "opacity"
+                    )) return;
+
+                    clearTimeout(timeout);
+                    wrapper.removeEventListener("transitionend", finish);
+                    resolve();
+                }
+
+                wrapper.addEventListener("transitionend", finish);
+
+                timeout = setTimeout(finish, 350);
+            });
+        }
+
+        function focusView(view) {
+            const panel = views.find(item => item.dataset.view === view);
+
+            const target = view === "main"
+                ? panel.querySelector("a.service-card")
+                : panel.querySelector(".back-button");
+
+            target?.focus({ preventScroll: true });
+
+            const top = wrapper.getBoundingClientRect().top;
+
+            if (top < 0 || top > window.innerHeight * 0.8) {
+                wrapper.scrollIntoView({
+                    behavior: reducedMotion.matches ? "instant" : "smooth",
+                    block: "start"
+                });
+            }
+        }
+
+        async function switchView(view, updateHistory = true) {
+            if (!validViews.includes(view)) return;
+
+            requestedView = view;
+
+            if (updateHistory) {
+                updateURL(view);
+            }
+
+            if (switching || currentView === requestedView) return;
+
+            switching = true;
+
+            while (currentView !== requestedView) {
+
+                // Fade out the currently visible view.
+                wrapper.classList.add("is-switching");
+
+                await waitForFade();
+
+                // Swap views without re-creating their HTML.
+                setView(requestedView);
+
+                // Render the new view before fading it in.
+                void wrapper.offsetWidth;
+
+                wrapper.classList.remove("is-switching");
+
+                focusView(currentView);
+
+                await waitForFade();
+            }
+
+            switching = false;
+        }
+
+        // Switch between service-center views.
+        document.addEventListener("click", event => {
+            const trigger = event.target.closest("[data-contact-view]");
+
+            if (
+                !trigger ||
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+            ) return;
+
+            event.preventDefault();
+
+            switchView(trigger.dataset.contactView);
+        });
+
+        // Support native browser Back and Forward navigation.
+        window.addEventListener("popstate", () => {
+            switchView(getViewFromURL(), false);
+        });
+
+        // Support direct links without playing an initial transition.
+        setView(getViewFromURL());
+        requestedView = currentView;
+    });
+</script>
 
 {% endblock %}

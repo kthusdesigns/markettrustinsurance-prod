@@ -2,85 +2,457 @@
 <!--                   Reviews                    -->
 <!-- ============================================ -->
 
-{% set filteredReviews = collections.reviews | reviewsByCategory(reviewCategory | default("all")) %}
+{% if collections.reviews | length > 0 %}
 
-{% if filteredReviews | length > 0 %}
-
-<section id="reviews"
-    data-slider="reviews"
-    data-slider-mobile="1"
-    data-slider-tablet="2"
-    data-slider-desktop="3"
-    data-slider-loop="false">
-
+<section id="reviews" aria-labelledby="reviews-heading">
     <div class="container">
         <div class="inner">
             <div class="content">
 
-                <div class="content__wrapper">
-                    <span class="eyebrow">{{ reviewsEyebrow | default("Patient experiences") }}</span>
-
-                    <div class="content__wrapper-inner">
-                        <div class="content__text-wrapper">
-                            <div class="text-wrapper">
-                                <h2>{{ reviewsHeading | default("Words from the people we’ve cared for") }}</h2>
-
-                                <div class="slider-nav">
-                                    <button type="button" class="slider-nav__arrow slider-nav__arrow--prev" data-slider-prev aria-label="Previous review" data-umami-event="{{ page.url | truncate(16) }}: Reviews: Prev">
-                                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <rect width="56" height="56" rx="8"/>
-                                            <path d="M31 34L25 28L31 22"/>
-                                        </svg>
-                                    </button>
-
-                                    <button type="button" class="slider-nav__arrow slider-nav__arrow--next" data-slider-next aria-label="Next review" data-umami-event="{{ page.url | truncate(16) }}: Reviews: Next">
-                                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <rect width="56" height="56" rx="8"/>
-                                            <path d="M25 34L31 28L25 22"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="cards-wrapper">
-                            <div class="keen-slider" aria-label="Patient reviews" aria-roledescription="carousel">
-                                {% for item in filteredReviews %}
-                                    <div class="keen-slider__slide">
-                                        <div class="card">
-                                            <p class="card__review">{{ item.data.review | escape }}</p>
-
-                                            <div class="card__bottom">
-                                                <span class="card__name">{{ item.data.name | escape }}</span>
-
-                                                <div class="card__stars" role="img" aria-label="{{ item.data.rating }} out of 5 stars">
-                                                    {% for star in range(1, 6) %}
-                                                        <svg class="{% if star > item.data.rating %}empty{% endif %}" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aroa-hidden="true">
-                                                            <path d="M10.5324 18.1429C10.682 18.0187 10.7835 17.846 10.8192 17.6549C11.1065 15.9462 11.9194 14.3696 13.1445 13.1444C14.3697 11.9192 15.9463 11.1064 17.655 10.819C17.8462 10.7833 18.0188 10.6819 18.1431 10.5323C18.2673 10.3827 18.3353 10.1943 18.3353 9.99988C18.3353 9.80541 18.2673 9.61706 18.1431 9.46746C18.0188 9.31786 17.8462 9.21642 17.655 9.18071C15.9463 8.89335 14.3697 8.08053 13.1445 6.85535C11.9194 5.63016 11.1065 4.05355 10.8192 2.34488C10.7835 2.15372 10.682 1.98106 10.5324 1.85681C10.3828 1.73256 10.1945 1.66455 10 1.66455C9.80553 1.66455 9.61719 1.73256 9.46758 1.85681C9.31798 1.98106 9.21654 2.15372 9.18084 2.34488C8.89347 4.05355 8.08065 5.63016 6.85547 6.85535C5.63029 8.08053 4.05367 8.89335 2.345 9.18071C2.15384 9.21642 1.98118 9.31786 1.85693 9.46746C1.73269 9.61706 1.66467 9.80541 1.66467 9.99988C1.66467 10.1943 1.73269 10.3827 1.85693 10.5323C1.98118 10.6819 2.15384 10.7833 2.345 10.819C4.05367 11.1064 5.63029 11.9192 6.85547 13.1444C8.08065 14.3696 8.89347 15.9462 9.18084 17.6549C9.21654 17.846 9.31798 18.0187 9.46758 18.1429C9.61719 18.2672 9.80553 18.3352 10 18.3352C10.1945 18.3352 10.3828 18.2672 10.5324 18.1429Z" />
-                                                        </svg>
-                                                    {% endfor %}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                {% endfor %}
-                            </div>
-                        </div>
-
-                        <div class="button-wrapper">
-                            {% set umamiSection = 'Reviews' %}
-                            {% include "components/cta-primary--book-an-appointment.html" %}
-
-                            <a class="button secondary" href="https://www.google.com/search?q=satus+health+wellness&oq=satus+health+wellness&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIPCAEQLhgNGK8BGMcBGIAEMgkIAhAAGA0YgAQyCQgDEAAYDRiABDIJCAQQABgNGIAEMgkIBRAAGA0YgAQyBggGEEUYPTIGCAcQRRg90gEIMTU1OGowajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x876c853a195ea60b:0xca2c9fe65bb3c54f,3,,,," data-umami-event="{{ page.url | truncate(16) }}: Reviews: Leave Review" target="_blank">
-                                Leave us a review
-                            </a>
-                        </div>
+                <div class="content__text-wrapper">
+                    <div class="lede">
+                        <span class="eyebrow">Client Experiences</span>
+                        <h2 id="reviews-heading">What Clients Say About Market Trust Insurance Group</h2>
                     </div>
+                    <p>Hear directly from clients about their experiences working with our agency.</p>
+                </div>
+
+                <div class="cards-wrapper">
+
+                    <div class="reviews-track" data-reviews-slider>
+
+                        {% for item in collections.reviews %}
+
+                        <div class="keen-slider__slide">
+                            <div class="card">
+
+                                <div class="card__top">
+
+                                    <div class="card__stars" role="img"
+                                        aria-label="{{ item.data.rating }} out of 5 stars">
+                                        {% for star in range(1, 6) %}
+                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M6.02754 11.6442L3.45733 18.8397L10 10.2959L6.02754 11.6442Z"
+                                                fill="#D8B057" />
+                                            <path d="M7.63624 7.17871H1.52588e-05L10 10.2957L7.63624 7.17871Z"
+                                                fill="url(#paint0_linear_17586_5252)" />
+                                            <path d="M10 0.625L7.63624 7.17884L10 10.2958V0.625Z" fill="#E2BB63" />
+                                            <path d="M1.52588e-05 7.17871L6.02754 11.644L10 10.2957L1.52588e-05 7.17871Z"
+                                                fill="#BE974C" />
+                                            <path d="M3.45733 18.8397L10 14.2461V10.2959L3.45733 18.8397Z"
+                                                fill="#9C7032" />
+                                            <path d="M13.9725 11.644L20 7.17871L10 10.2957L13.9725 11.644Z"
+                                                fill="#A27A40" />
+                                            <path d="M20 7.17871H12.3638L10 10.2957L20 7.17871Z" fill="#DAB86D" />
+                                            <path d="M12.3638 7.17884L10 0.625V10.2958L12.3638 7.17884Z"
+                                                fill="#C39B4D" />
+                                            <path d="M10 10.2959L16.5427 18.8397L13.9725 11.6442L10 10.2959Z"
+                                                fill="#AD8743" />
+                                            <path d="M10 14.2461L16.5427 18.8397L10 10.2959V14.2461Z" fill="#C8A059" />
+                                        </svg>
+                                        {% endfor %}
+                                    </div>
+
+                                    {% if item.data.reviewUrl %}
+                                    <a class="card__source" href="{{ item.data.reviewUrl | escape }}" target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Read {{ item.data.name | escape }}'s review on Google (opens in a new tab)"
+                                        data-keen-slider-clickable
+                                        data-umami-event="{{ page.url | truncate(16) }}: Reviews: Google">
+                                        Google
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+                                            focusable="false">
+                                            <path d="M4 12L12 4M5 4H12V11" />
+                                        </svg>
+                                    </a>
+                                    {% endif %}
+
+                                </div>
+
+                                <blockquote class="card__review">
+                                    <p>“{{ item.data.review | escape }}”</p>
+                                </blockquote>
+
+                                <div class="card__bottom">
+                                    <span class="card__name">{{ item.data.name | escape }}</span>
+                                    {% if item.data.reviewDate %}
+                                    <time class="card__date"
+                                        datetime="{{ item.data.reviewDate | escape }}">{{ item.data.reviewDate | reviewDate }}</time>
+                                    {% endif %}
+                                </div>
+
+                            </div>
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
                 </div>
 
             </div>
         </div>
     </div>
 </section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const root = document.querySelector("#reviews");
+        if (!root) return;
+
+        const track = root.querySelector("[data-reviews-slider]");
+        const wrapper = root.querySelector(".cards-wrapper");
+        const heading = root.querySelector(".content__text-wrapper");
+
+        const slides = Array.from(track.children);
+        const cards = track.querySelectorAll(".card");
+        const slideCount = slides.length;
+
+        const desktop = window.matchMedia("(min-width: 992px)");
+        const tablet = window.matchMedia("(min-width: 600px)");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        let slider = null;
+        let animationFrame = null;
+        let lastTime = null;
+        let hovered = false;
+        let focused = false;
+        let dragging = false;
+        let manuallyPaused = false;
+        let press = null;
+
+        // Randomize reviews on every page load (Fisher-Yates shuffle).
+        for (let i = slides.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [slides[i], slides[j]] = [slides[j], slides[i]];
+        }
+
+        slides.forEach(slide => track.appendChild(slide));
+
+        // Keep spacing synchronized with the existing SCSS variables.
+        function getSpacing() {
+            return parseFloat(getComputedStyle(wrapper).columnGap) || 0;
+        }
+
+        // Determine responsive card widths.
+        function getPerView() {
+            if (desktop.matches) {
+                const spacing = getSpacing();
+                const cardWidth = (heading.clientWidth - spacing * 2) / 3;
+
+                return (track.clientWidth + spacing) / (cardWidth + spacing);
+            }
+
+            if (tablet.matches) {
+                return slideCount >= 3 ? 2 : 1;
+            }
+
+            // Reveal a portion of the next card on mobile.
+            return 1.15;
+        }
+
+        // Maintain a consistent speed regardless of review count.
+        // Additional reviews automatically extend the loop duration.
+        const scrollSpeed = 35;
+
+        function canScroll() {
+            return slider &&
+                !hovered &&
+                !focused &&
+                !dragging &&
+                !press &&
+                !manuallyPaused &&
+                !reducedMotion.matches &&
+                !document.hidden;
+        }
+
+        function stopScrolling() {
+            if (animationFrame !== null) {
+                cancelAnimationFrame(animationFrame);
+            }
+
+            animationFrame = null;
+            lastTime = null;
+        }
+
+        function scroll(timestamp) {
+            animationFrame = null;
+
+            if (!canScroll()) {
+                lastTime = null;
+                return;
+            }
+
+            if (lastTime === null) {
+                lastTime = timestamp;
+            }
+
+            const elapsed = Math.min(timestamp - lastTime, 50);
+
+            lastTime = timestamp;
+
+            if (!slider.animator.active && slider.track.details && slider.size > 0) {
+                slider.track.add(
+                    (scrollSpeed * elapsed / 1000) / slider.size
+                );
+            }
+
+            animationFrame = requestAnimationFrame(scroll);
+        }
+
+        function updateScrolling() {
+            stopScrolling();
+
+            if (canScroll()) {
+                animationFrame = requestAnimationFrame(scroll);
+            }
+        }
+
+        // Initialize or destroy the slider depending on viewport and review count.
+        function initializeSlider() {
+            const shouldEnable = desktop.matches
+                ? slideCount > 3
+                : slideCount > 1;
+
+            if (!shouldEnable || typeof KeenSlider === "undefined") {
+                stopScrolling();
+
+                if (slider) {
+                    slider.destroy();
+                    slider = null;
+                }
+
+                track.classList.remove("keen-slider", "is-grabbing");
+                wrapper.classList.remove("is-active");
+
+                track.removeAttribute("role");
+                track.removeAttribute("aria-label");
+                track.removeAttribute("aria-roledescription");
+                track.removeAttribute("tabindex");
+
+                hovered = false;
+                focused = false;
+                dragging = false;
+                press = null;
+
+                return;
+            }
+
+            if (slider) {
+                slider.update();
+                updateScrolling();
+                return;
+            }
+
+            wrapper.classList.add("is-active");
+            track.classList.add("keen-slider");
+
+            track.setAttribute("role", "group");
+            track.setAttribute("aria-roledescription", "carousel");
+            track.setAttribute("aria-label", "Client reviews. Use the left and right arrow keys to browse. Press Space to pause or resume automatic scrolling.");
+            track.setAttribute("tabindex", "0");
+
+            slider = new KeenSlider(track, {
+                loop: true,
+                drag: true,
+                mode: "free",
+                renderMode: "precision",
+
+                slides: {
+                    origin: 0,
+                    perView: getPerView,
+                    spacing: getSpacing
+                },
+
+                defaultAnimation: {
+                    duration: reducedMotion.matches ? 0 : 500
+                },
+
+                dragStarted() {
+                    dragging = true;
+                    stopScrolling();
+                },
+
+                dragEnded() {
+                    dragging = false;
+                    updateScrolling();
+                }
+            });
+
+            hovered = window.matchMedia("(any-hover: hover)").matches &&
+                Boolean(track.querySelector(".card:hover"));
+
+            focused = track.contains(document.activeElement) &&
+                document.activeElement.matches(":focus-visible");
+
+            updateScrolling();
+        }
+
+        // Pause only when the mouse is over an individual review card.
+        cards.forEach(card => {
+            card.addEventListener("pointerenter", event => {
+                if (event.pointerType !== "mouse") return;
+
+                hovered = true;
+                updateScrolling();
+            });
+
+            card.addEventListener("pointerleave", event => {
+                if (event.pointerType !== "mouse") return;
+
+                const nextCard = event.relatedTarget?.closest?.(".card");
+
+                hovered = Boolean(nextCard && track.contains(nextCard));
+
+                updateScrolling();
+            });
+        });
+
+        // Pause while pressing or dragging the slider.
+        track.addEventListener("pointerdown", event => {
+            if (!slider || !event.isPrimary || event.button !== 0) return;
+            if (event.target.closest("[data-keen-slider-clickable]")) return;
+
+            press = {
+                id: event.pointerId,
+                type: event.pointerType,
+                x: event.clientX,
+                y: event.clientY,
+                card: event.target.closest(".card"),
+                moved: false
+            };
+
+            if (event.pointerType === "mouse") {
+                track.classList.add("is-grabbing");
+            }
+
+            stopScrolling();
+        });
+
+        // Distinguish taps from dragging on touchscreens.
+        window.addEventListener("pointermove", event => {
+            if (!press || event.pointerId !== press.id) return;
+
+            if (Math.hypot(
+                event.clientX - press.x,
+                event.clientY - press.y
+            ) > 8) {
+                press.moved = true;
+            }
+        }, { passive: true });
+
+        // Restore the cursor and resume after releasing the slider.
+        function releasePointer(event) {
+            if (!press || event.pointerId !== press.id) return;
+
+            const target = document.elementFromPoint(
+                event.clientX,
+                event.clientY
+            );
+
+            if (
+                event.type === "pointerup" &&
+                press.type === "touch" &&
+                !press.moved &&
+                press.card &&
+                target?.closest(".card") === press.card
+            ) {
+                manuallyPaused = !manuallyPaused;
+            }
+
+            press = null;
+
+            track.classList.remove("is-grabbing");
+
+            updateScrolling();
+        }
+
+        window.addEventListener("pointerup", releasePointer);
+        window.addEventListener("pointercancel", releasePointer);
+
+        window.addEventListener("blur", () => {
+            press = null;
+            dragging = false;
+            hovered = false;
+
+            track.classList.remove("is-grabbing");
+
+            stopScrolling();
+        });
+
+        window.addEventListener("focus", updateScrolling);
+
+        // Pause during keyboard interaction and reveal focused reviews.
+        track.addEventListener("focusin", event => {
+            focused = event.target.matches(":focus-visible");
+
+            updateScrolling();
+
+            if (!slider || !focused) return;
+
+            const slide = event.target.closest(".keen-slider__slide");
+            const index = Array.from(track.children).indexOf(slide);
+            const details = slider.track.details;
+
+            if (index >= 0 && details && details.slides[index].portion < 0.99) {
+                slider.moveToIdx(index, false, { duration: 0 });
+            }
+        });
+
+        track.addEventListener("focusout", event => {
+            if (!track.contains(event.relatedTarget)) {
+                focused = false;
+                updateScrolling();
+            }
+        });
+
+        // Keyboard navigation without visible slider controls.
+        track.addEventListener("keydown", event => {
+            if (!slider || event.target !== track) return;
+
+            switch (event.key) {
+                case "ArrowLeft":
+                    event.preventDefault();
+                    slider.prev();
+                    break;
+
+                case "ArrowRight":
+                    event.preventDefault();
+                    slider.next();
+                    break;
+
+                case " ":
+                case "Enter":
+                    event.preventDefault();
+                    manuallyPaused = !manuallyPaused;
+                    updateScrolling();
+                    break;
+            }
+        });
+
+        // Pause when the browser tab is inactive.
+        document.addEventListener("visibilitychange", updateScrolling);
+
+        // Respect changes to the user's reduced-motion preference.
+        reducedMotion.addEventListener("change", event => {
+            if (slider) {
+                slider.update({
+                    ...slider.options,
+                    defaultAnimation: {
+                        duration: event.matches ? 0 : 500
+                    }
+                });
+            }
+
+            updateScrolling();
+        });
+
+        desktop.addEventListener("change", initializeSlider);
+        tablet.addEventListener("change", initializeSlider);
+
+        initializeSlider();
+    });
+</script>
 
 {% endif %}

@@ -1,4 +1,14 @@
-<a class="button secondary" href="{{ ctaLink }}"
+<a href="{{ ctaLink }}" class="button secondary {{ lightness }}"
 	data-umami-event="{{ page.url | truncate(16) }}: {{ umamiSection }}: {{ ctaCopy | truncate(16) }}">
+
+	<!-- Icon: Primary -->
+	{{ primaryIcon | safe }}
+
+	<!-- Icon: Arrow -->
+	<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="button-icon__arrow">
+		<path d="M13 20H27" />
+		<path d="M20 13L27 20L20 27" />
+	</svg>
+
 	{{ ctaCopy }}
 </a>

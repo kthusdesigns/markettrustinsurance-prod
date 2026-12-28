@@ -12,15 +12,17 @@
     <link rel="canonical" href="{{ client.domain }}{{ page.url }}">
     <meta name="generator" content="{{ eleventy.generator }}">
     {% if page.url == '/thank-you/' or page.url == '/404.html' %}
-        <meta name="robots" content="noindex">
+    <meta name="robots" content="noindex">
     {% endif %}
 
     <!--Social Media Display-->
     <meta property="og:title" content="{{ title }}" />
     <meta property="og:description" content="{{ description }}" />
     <meta property="og:type" content="{% if contentType == 'education-post' %}article{% else %}website{% endif %}" />
-    <meta property="og:image" content="{% if image %}{{ client.domain }}{{ image }}{% else %}https://res.cloudinary.com/dxave0gy0/image/upload/v1795033378/OG_Image-1200x630_ajwqln.jpg{% endif %}" />
-    <meta property="og:image:secure_url" content="{% if image %}{{ client.domain }}{{ image }}{% else %}https://res.cloudinary.com/dxave0gy0/image/upload/v1795033378/OG_Image-1200x630_ajwqln.jpg{% endif %}" />
+    <meta property="og:image"
+        content="{% if image %}{{ client.domain }}{{ image }}{% else %}https://res.cloudinary.com/dxave0gy0/image/upload/v1795033378/OG_Image-1200x630_ajwqln.jpg{% endif %}" />
+    <meta property="og:image:secure_url"
+        content="{% if image %}{{ client.domain }}{{ image }}{% else %}https://res.cloudinary.com/dxave0gy0/image/upload/v1795033378/OG_Image-1200x630_ajwqln.jpg{% endif %}" />
 
     <!--Favicons-->
     <!-- https://realfavicongenerator.net/ -->
@@ -28,18 +30,18 @@
     <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg" />
     <link rel="shortcut icon" href="/assets/favicons/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Satus Health & Wellness" />
+    <meta name="apple-mobile-web-app-title" content="{{ client.name }}" />
     <link rel="manifest" href="/assets/favicons/site.webmanifest" />
 
     <!-- Browser theme color -->
-    <meta name="msapplication-TileColor" content="#F2F2F2">
-    <meta name="theme-color" content="#F2F2F2">
+    <meta name="msapplication-TileColor" content="#F8F8F8">
+    <meta name="theme-color" content="#F8F8F8">
 
     <!-- Preloads -->
     <link rel="preload" as="image" href="/assets/svgs/LOGO_Primary_FullColor.svg">
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/UncutSans-Regular.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/UncutSans-Medium.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/UncutSans-SemiBold.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/InstrumentSans-Regular.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/InstrumentSans-SemiBold.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/DMSerifText-Regular.woff2" crossorigin>
 
     <!-- Sitewide Stylesheets and Scripts -->
     <link rel="stylesheet" href="/assets/css/root.css">
@@ -47,7 +49,7 @@
 
     <!-- preloadImg -->
     {% if preloadImg %}
-        <link rel="preload" as="image" href="{{ preloadImg }}" />
+    <link rel="preload" as="image" href="{{ preloadImg }}" />
     {% endif %}
 
     <!-- Critical styles are loaded first -->
@@ -59,7 +61,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/keen-slider@latest/keen-slider.min.css" />
 
     <!-- Umami Analytics -->
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="324c3aa8-5edc-4d94-aa7d-8db463fe78d6"></script>
+    <!--<script defer src="https://cloud.umami.is/script.js" data-website-id="324c3aa8-5edc-4d94-aa7d-8db463fe78d6"></script>-->
 
     <!-- Page Title -->
     <title>{{ title }}</title>
@@ -76,6 +78,147 @@
     </main>
 
     {% include "sections/footer.html" %}
+
+    <!-- ============================================ -->
+    <!--                 Quote Lightbox               -->
+    <!-- ============================================ -->
+
+    <dialog id="quote-lightbox" aria-label="Get an Insurance Quote">
+
+        <div class="quote-lightbox__header">
+            <div class="container">
+                <div class="inner">
+                    <div class="content">
+
+                        <button type="button" class="quote-lightbox__close" data-quote-close
+                            data-umami-event="Quote: Lightbox: Close" autofocus>
+
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <path d="M18 6L6 18" />
+                                <path d="M6 6L18 18" />
+                            </svg>
+
+                            Close
+
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quote-lightbox__body">
+            {{ client.quoteFormEmbed | safe }}
+        </div>
+
+    </dialog>
+
+    <!-- ============================================ -->
+    <!--              Quote Lightbox Script           -->
+    <!-- ============================================ -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const lightbox = document.querySelector("#quote-lightbox");
+            const iframe = lightbox.querySelector("#client-iframe");
+            const closeButton = lightbox.querySelector("[data-quote-close]");
+            const navigation = document.querySelector("#navigation");
+            const hamburger = navigation.querySelector("button.hamburger-menu");
+            const background = document.querySelectorAll("#main, #footer");
+
+            let previousTrigger = null;
+            let navWasOpen = false;
+            let closedByHamburger = false;
+
+            function updateLightboxHeight() {
+                lightbox.style.setProperty(
+                    "--quote-nav-height",
+                    `${Math.max(0, navigation.getBoundingClientRect().bottom)}px`
+                );
+            }
+
+            function openLightbox(trigger) {
+                if (lightbox.open) return;
+
+                previousTrigger = trigger;
+                navWasOpen = hamburger.classList.contains("active");
+                closedByHamburger = false;
+
+                if (navWasOpen) hamburger.click();
+
+                document.documentElement.classList.add("quote-lightbox-open");
+
+                lightbox.show();
+                updateLightboxHeight();
+
+                background.forEach(element => element.inert = true);
+
+                if (!iframe.getAttribute("src")) {
+                    iframe.src = iframe.dataset.src;
+                }
+
+                closeButton.focus({ preventScroll: true });
+            }
+
+            document.addEventListener("click", event => {
+                const trigger = event.target.closest("[data-quote-open]");
+
+                if (!trigger || event.defaultPrevented ||
+                    event.button !== 0 || event.metaKey ||
+                    event.ctrlKey || event.shiftKey || event.altKey) return;
+
+                event.preventDefault();
+                openLightbox(trigger);
+            });
+
+            closeButton.addEventListener("click", () => lightbox.close());
+
+            hamburger.addEventListener("click", () => {
+                if (!lightbox.open) return;
+
+                closedByHamburger = true;
+                lightbox.close();
+
+                window.umami?.track?.("Quote: Lightbox: Nav Close");
+            }, true);
+
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && lightbox.open) {
+                    window.umami?.track?.("Quote: Lightbox: Escape");
+                    lightbox.close();
+                }
+            });
+
+            lightbox.addEventListener("close", () => {
+                document.documentElement.classList.remove("quote-lightbox-open");
+
+                background.forEach(element => element.inert = false);
+
+                if (!closedByHamburger) {
+                    if (navWasOpen &&
+                        window.innerWidth < 992 &&
+                        !hamburger.classList.contains("active")) {
+                        hamburger.click();
+                    }
+
+                    previousTrigger?.focus({ preventScroll: true });
+                }
+
+                previousTrigger = null;
+                navWasOpen = false;
+                closedByHamburger = false;
+            });
+
+            window.addEventListener("resize", () => {
+                if (lightbox.open) updateLightboxHeight();
+            });
+
+            new ResizeObserver(() => {
+                if (lightbox.open) updateLightboxHeight();
+            }).observe(navigation);
+        });
+    </script>
 
     <!-- Keen Slider -->
     <script src="https://cdn.jsdelivr.net/npm/keen-slider@latest/keen-slider.js"></script>
@@ -257,9 +400,6 @@
             });
         });
     </script>
-
-
-    <!--<script defer src="/assets/js/site-body.js"></script>-->
 
 </body>
 

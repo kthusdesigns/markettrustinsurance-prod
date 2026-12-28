@@ -1,0 +1,8 @@
+{
+  "layout": "layouts/post.html",
+  "tags": ["post", "sitemap"],
+  "permalink": "/{{ page.date | insightUrlDate }}/{{ page.fileSlug }}/index.html",
+  "eleventyComputed": {
+      "description": "{{ page.inputPath | insightDescription }}"
+  }
+}

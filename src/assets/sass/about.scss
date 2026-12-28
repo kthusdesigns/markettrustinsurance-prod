@@ -1,216 +1,68 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// PAGE STYLES
-// Interior pages have their own stylesheet for styles that only exist on
-// that page. Any styles shared between pages, including repeated sections,
-// should go into root.scss
+// ABOUT PAGE STYLES
 // ─────────────────────────────────────────────────────────────────────────────
 
 /*========================================
-==                Our Team              ==
+==                Founders              ==
 =========================================*/
 
 @media screen and (min-width: 0px) {
-    section#our-team {
-        .content {
-            .card {
-                .card__team {
-                    display: flex;
-                    flex-direction: column;
-                    gap: var(--spacing--cards);
-
-                    .image-wrapper {
-                        aspect-ratio: 800 / 536;
-                    }
-
-                    .card__name-title {
-                        display: flex;
-                        flex-direction: row;
-                        justify-content: space-between;
-                        align-items: center;
-                        flex-wrap: wrap;
-                        gap: calc(var(--spacing--cards) * 0.25) var(--spacing--cards);
-                        padding: calc(var(--spacing--cards) * 0.75);
-                        background-color: var(--color--pine-50);
-                        border-radius: var(--border-radius--12);
-
-                        h3 {
-                            font-size: var(--font-size--h3);
-                        }
-
-                        h4 {
-                            font-size: var(--font-size--legal);
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@media screen and (min-width: 992px) {
-    section#our-team {
-        .content {
-            .card {
-                .card__team {
-                    .card__name-title {
-                        h4 {
-                            max-width: 13.7rem;
-                            text-wrap: balance;
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-/*========================================
-==                Reviews               ==
-=========================================*/
-
-@media screen and (min-width: 0px) {
-    section#reviews {
-        padding: 0 var(--spacing--section-inner-h-constrained);
-        overflow: hidden;
-
+    section#founders {
         .container {
             .inner {
                 .content {
-                    .content__wrapper {
-                        display: flex;
-                        flex-direction: column;
-                        gap: var(--spacing--heading-text);
+                    gap: calc(var(--spacing--gutter-standard) * 1.5);
+                    padding-bottom: 0;
 
-                        .content__wrapper-inner {
-                            display: flex;
-                            flex-direction: column;
-                            gap: var(--spacing--gutter-standard);
+                    .content__text-wrapper {
+                        max-width: 56rem;
+                    }
 
-                        }
+                    .content__founders-wrapper {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1fr);
+                        gap: var(--spacing--gutter-standard);
 
-                        .text-wrapper {
+                        .founder-card {
                             display: grid;
-                            grid-template-columns: repeat(1, 1fr);
-                            align-items: end;
-                            gap: calc(var(--spacing--gutter-standard) * 1.14);
-                            width: 100%;
-
-                            h2 {
-                                max-width: 42rem;
-                            }
-
-                        }
-
-                        .slider-nav {
-                            display: flex;
-                            justify-content: end;
-                            gap: 1.5rem;
-
-                            button {
-                                display: flex;
-                                padding: 0;
-                                background: transparent;
-                                cursor: pointer;
-
-                                svg {
-                                    rect {
-                                        fill: var(--color--green-500);
-                                    }
-
-                                    path {
-                                        stroke-width: 2;
-                                        stroke-linecap: round;
-                                        stroke-linejoin: round;
-                                        stroke: var(--color--pine-700);
-                                    }
-                                }
-
-                                &:disabled {
-                                    opacity: 0.35;
-                                    cursor: default;
-                                }
-                            }
-                        }
-
-                        .cards-wrapper {
+                            grid-template-columns: minmax(0, 1fr);
                             min-width: 0;
+                            background-color: var(--color--white-off);
+                            box-shadow: inset 0 0 0 1px var(--color--black-100);
 
-                            .keen-slider {
-                                width: calc(100% + var(--spacing--cards));
-                                overflow: visible;
+                            .founder-card__image {
+                                min-width: 0;
+                                margin: 1px;
 
-                                .keen-slider__slide {
-                                    display: flex;
-                                    gap: var(--spacing--cards);
-                                    min-width: 0;
+                                .image-wrapper {
+                                    width: 100%;
+                                    aspect-ratio: 364 / 328;
 
-                                    &::after {
-                                        content: "";
-                                        flex: 0 0 0px;
-                                    }
-
-                                    .card {
-                                        display: flex;
-                                        flex: 1 1 0;
-                                        flex-direction: column;
-                                        justify-content: space-between;
-                                        gap: var(--spacing--gutter-standard);
-                                        min-width: 0;
-                                        padding: var(--spacing--section-inner-v);
-                                        color: var(--color--pine-700);
-                                        background-color: var(--color--white);
-                                        border-radius: var(--border-radius--24);
-
-                                        .card__review {
-                                            color: var(--color--pine-700);
-                                            font-size: var(--font-size--body-nested);
-                                            font-style: italic;
-                                            line-height: 1.5;
-                                            white-space: pre-line;
-
-                                        }
-
-                                        .card__bottom {
-                                            display: flex;
-                                            flex-wrap: wrap;
-                                            align-items: center;
-                                            justify-content: space-between;
-                                            gap: 1rem;
-
-                                            .card__name {
-                                                color: var(--color--pine-700);
-                                                font-size: var(--font-size--h4);
-                                                font-weight: var(--font-weight--semibold);
-                                                line-height: 1.25;
-
-                                            }
-
-                                            .card__stars {
-                                                display: flex;
-                                                align-items: center;
-                                                gap: 0;
-                                                padding: 0.5rem 0.75rem;
-                                                background-color: var(--color--green-500);
-                                                border-radius: 100px;
-
-                                                svg {
-                                                    width: clamp(1rem, 1.5vw, 1.25rem);
-                                                    height: auto;
-                                                    fill: var(--color--pine-700);
-
-                                                    &.empty {
-                                                        opacity: 0.2;
-                                                    }
-                                                }
-                                            }
-                                        }
+                                    img {
+                                        object-position: top center;
                                     }
                                 }
                             }
-                        }
 
-                        .button-wrapper {
-                            justify-content: center;
+                            .founder-card__content {
+                                display: flex;
+                                flex-direction: column;
+                                justify-content: center;
+                                gap: var(--spacing--heading-text);
+                                min-width: 0;
+                                padding: var(--spacing--cards);
+
+                                .lede {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 0.25rem;
+
+                                    p {
+                                        color: var(--color--black-500);
+                                        font-size: var(--font-size--body-md);
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -220,157 +72,29 @@
 }
 
 @media screen and (min-width: 992px) {
-    section#reviews {
+    section#founders {
         .container {
             .inner {
                 .content {
-                    .content__wrapper {
-                        .text-wrapper {
-                            grid-template-columns: repeat(2, 1fr);
-                        }
+                    .content__founders-wrapper {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
 
-                        .slider-nav {
-                            button:not(:disabled) {
+                        .founder-card {
+                            grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
 
-                                svg rect {
-                                    transition: fill var(--transition--standard);
-                                }
+                            .founder-card__content {
+                                min-height: 20.125rem;
+                            }
 
-                                &:hover svg rect {
-                                    fill: var(--color--green-300);
+                            .founder-card__image {
+                                .image-wrapper {
+                                    height: 100%;
+                                    aspect-ratio: unset;
                                 }
                             }
                         }
                     }
                 }
-            }
-        }
-    }
-}
-
-
-/*========================================
-==                FAQs                  ==
-=========================================*/
-
-@media screen and (min-width: 0px) {
-    section#faqs {
-        .container {
-            .inner {
-                .content {
-                    .content__accordion-wrapper {
-                        display: flex;
-                        flex-direction: column;
-                        gap: var(--spacing--cards);
-
-                        .accordion {
-                            interpolate-size: allow-keywords;
-                            background-color: var(--color--white);
-                            border-radius: var(--border-radius--24);
-                            overflow: hidden;
-
-                            &::details-content {
-                                height: 0;
-                                overflow: clip;
-                                transition:
-                                    height var(--transition--standard),
-                                    content-visibility var(--transition--standard) allow-discrete;
-                            }
-
-                            &[open]::details-content {
-                                height: auto;
-                            }
-
-                            summary {
-                                display: flex;
-                                align-items: center;
-                                justify-content: space-between;
-                                gap: 1.5rem;
-                                padding: calc(var(--spacing--cards) * 0.75) var(--spacing--cards);
-                                list-style: none;
-                                cursor: pointer;
-
-                                &::-webkit-details-marker {
-                                    display: none;
-                                }
-
-                                &:focus-visible {
-                                    outline: 2px solid var(--color--pine-700);
-                                    outline-offset: -4px;
-                                    border-radius: var(--border-radius--24);
-                                }
-
-                                .accordion__question {
-                                    color: var(--color--pine-700);
-                                    font-size: var(--font-size--h4);
-                                    font-weight: var(--font-weight--semibold);
-                                    line-height: 1.25;
-                                }
-
-                                .accordion__icon {
-                                    position: relative;
-                                    flex: 0 0 2rem;
-                                    width: 2rem;
-                                    height: 2rem;
-                                    background-color: var(--color--green-500);
-                                    border-radius: var(--border-radius--8);
-
-                                    &::before,
-                                    &::after {
-                                        content: "";
-                                        position: absolute;
-                                        top: 50%;
-                                        left: 50%;
-                                        width: 0.875rem;
-                                        height: 0.125rem;
-                                        background-color: var(--color--pine-700);
-                                        transform: translate(-50%, -50%);
-                                        transition: transform var(--transition--standard);
-                                    }
-
-                                    &::after {
-                                        transform: translate(-50%, -50%) rotate(90deg);
-                                    }
-                                }
-                            }
-
-                            .accordion__answer {
-                                padding: 0 var(--spacing--cards) var(--spacing--cards);
-
-                                p {
-                                    color: var(--color--pine-700);
-                                    font-size: var(--font-size--body-nested);
-                                    line-height: 1.5;
-                                }
-                            }
-
-                            &[open] {
-                                summary {
-                                    .accordion__icon {
-                                        &::after {
-                                            transform: translate(-50%, -50%) rotate(0deg);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    section#faqs .accordion {
-        &::details-content {
-            transition: none;
-        }
-
-        summary .accordion__icon {
-            &::before,
-            &::after {
-                transition: none;
             }
         }
     }

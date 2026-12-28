@@ -35,7 +35,7 @@ async function imageShortcode(
     className,
     loading,
     sizes = '(max-width: 600px) 400px, 1680px',
-    fetchPriority // <-- optional new argument
+    fetchPriority
 ) {
     if (alt === undefined) {
         throw new Error(`Missing \`alt\` on responsiveimage from: ${src}`);
@@ -79,10 +79,10 @@ async function imageShortcode(
 }
 
 /**
- * Education Plain Text
+ * Insight Plain Text
  * Extracts article copy directly from Markdown without rendering the post.
  */
-function educationPlainText(inputPath) {
+function insightPlainText(inputPath) {
     if (!inputPath) return '';
 
     const raw = fs.readFileSync(inputPath, 'utf8');
@@ -107,15 +107,15 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addTransform("cloudflareForms", cloudflareForms);
 
     // ═════════════════════════════════════════════════════════════════════════
-    // EDUCATION
+    // INSIGHTS
     // ═════════════════════════════════════════════════════════════════════════
 
     /**
-     * Education Posts Collection
+     * Insight Posts Collection
      * Sorts posts by publication date, newest first.
      */
-    eleventyConfig.addCollection("educationPosts", function (collectionApi) {
-        return collectionApi.getFilteredByGlob("./src/content/education/*.md")
+    eleventyConfig.addCollection("insightPosts", function (collectionApi) {
+        return collectionApi.getFilteredByGlob("./src/content/insights/*.md")
             .sort((a, b) => {
                 const dateA = new Date(a.data.date || a.date);
                 const dateB = new Date(b.data.date || b.date);
@@ -124,39 +124,79 @@ module.exports = function (eleventyConfig) {
     });
 
     /**
-     * Featured Education Post Filter
-     * Most recently published featured post wins if multiple are flagged.
-     */
-    eleventyConfig.addFilter("featuredEducationPost", function (posts = []) {
-        return posts.find(post => post.data.featured === true) || null;
-    });
-
-    /**
-     * Recent Education Posts Filter
+     * Recent Insight Posts Filter
      * Returns recent posts excluding the current article.
      */
-    eleventyConfig.addFilter("recentEducationPosts", function (posts = [], currentUrl = "", limit = 3) {
+    eleventyConfig.addFilter("recentInsightPosts", function (posts = [], currentUrl = "", limit = 3) {
         return posts.filter(post => post.url !== currentUrl).slice(0, limit);
     });
 
     /**
-     * Education Date Filter
-     * Displays publication dates in Mountain Time.
+     * Insurance Category Insights Filter
+     * Returns the three newest posts matching any specified category.
+     * Supports multiple categories without automatically including others.
      */
-    eleventyConfig.addFilter("educationDate", function (date) {
-        const { DateTime } = require("luxon");
+    eleventyConfig.addFilter("insuranceInsights", function (posts = [], categories = []) {
+        const normalize = value => String(value)
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, "-");
 
-        return DateTime.fromJSDate(new Date(date), { zone: "America/Denver" })
-            .toFormat("MMMM d, yyyy");
+        const allowedCategories = categories.map(normalize);
+
+        return [...posts]
+            .reverse()
+            .filter(post => {
+                const postCategories = (post.data.categories || []).map(normalize);
+
+                return postCategories.some(category =>
+                    allowedCategories.includes(category)
+                );
+            })
+            .slice(0, 3);
     });
 
     /**
-     * Education Description Filter
+     * Insight Date Filter
+     * Displays publication dates in Mountain Time.
+     */
+    eleventyConfig.addFilter("insightDate", function (date) {
+        const { DateTime } = require("luxon");
+
+        return DateTime.fromJSDate(new Date(date), {
+            zone: "America/Denver"
+        }).toFormat("MMMM d, yyyy");
+    });
+
+    /**
+     * Insight Permalink Date Filter
+     * Preserves the existing WordPress-style publication date in URLs.
+     */
+    eleventyConfig.addFilter("insightUrlDate", function (date) {
+        const { DateTime } = require("luxon");
+
+        const published = DateTime.fromJSDate(new Date(date), {
+            zone: "America/Denver"
+        });
+
+        if (!published.isValid) {
+            throw new Error(`Invalid Insight publication date: ${date}`);
+        }
+
+        return published.toFormat("yyyy/MM/dd");
+    });
+
+    /**
+     * Insight Description Filter
      * Generates an SEO description from the first paragraph of a Markdown post.
      */
-    eleventyConfig.addFilter("educationDescription", function (inputPath) {
+    eleventyConfig.addFilter("insightDescription", function (inputPath) {
         const raw = fs.readFileSync(inputPath, "utf8");
-        const body = raw.replace(/^\uFEFF?---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, "").trim();
+
+        const body = raw.replace(
+            /^\uFEFF?---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/,
+            ""
+        ).trim();
 
         for (const block of body.split(/\r?\n\s*\r?\n/)) {
             const paragraph = block.trim();
@@ -187,13 +227,12 @@ module.exports = function (eleventyConfig) {
     });
 
     /**
-     * Education Excerpt Filter
+     * Insight Excerpt Filter
      * Generates excerpts directly from Markdown without accessing templateContent.
-     * Featured articles: 500 characters.
-     * Standard articles: 175 characters.
+     * Defaults to 175 characters.
      */
-    eleventyConfig.addFilter("educationExcerpt", function (inputPath, maxLength = 175) {
-        const text = educationPlainText(inputPath);
+    eleventyConfig.addFilter("insightExcerpt", function (inputPath, maxLength = 175) {
+        const text = insightPlainText(inputPath);
 
         if (text.length <= maxLength) {
             return text;
@@ -238,7 +277,7 @@ module.exports = function (eleventyConfig) {
      */
     eleventyConfig.addPlugin(pluginImages, {
         ...configImages,
-        cache: false // Disable caching in Sharp plugin
+        cache: false
     });
 
     /**
@@ -295,15 +334,33 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addFilter("isoDate", filterIsoDate);
 
     /**
-     * Review Category Filter
-     * Returns reviews relevant to the requested category.
+     * Reviews Date Sorting Filter
+     * Returns reviews sorted newest first without modifying the collection.
      */
-    eleventyConfig.addFilter("reviewsByCategory", function (reviews = [], category = "all") {
-        if (category === "all") {
-            return reviews;
-        }
+    eleventyConfig.addFilter("reviewsNewestFirst", function (reviews = []) {
+        const timestamp = (review) => {
+            const date = new Date(review.data.reviewDate || 0).getTime();
 
-        return reviews.filter(review => review.data.category === category);
+            return Number.isFinite(date) ? date : 0;
+        };
+
+        return [...reviews].sort((a, b) => timestamp(b) - timestamp(a));
+    });
+
+    /**
+     * Review Date Filter
+     * Displays review dates as abbreviated month and year in UTC.
+     */
+    eleventyConfig.addFilter("reviewDate", function (date) {
+        if (!date) return "";
+
+        const { DateTime } = require("luxon");
+
+        const reviewed = DateTime.fromJSDate(new Date(date), {
+            zone: "UTC"
+        });
+
+        return reviewed.isValid ? reviewed.toFormat("MMM yyyy") : "";
     });
 
     /**
@@ -353,10 +410,10 @@ module.exports = function (eleventyConfig) {
 
     return {
         dir: {
-            input: "src",       // Source files directory
-            output: "public",   // Build output directory
+            input: "src",        // Source files directory
+            output: "public",    // Build output directory
             includes: "_includes", // Partial templates directory
-            data: "_data",      // Global data files directory
+            data: "_data",       // Global data files directory
         },
         htmlTemplateEngine: "njk", // Nunjucks for HTML templates
     };

@@ -1,203 +1,137 @@
 ---
-title: "About our practice | Satus Health & Wellness | Centennial, CO"
-description: "Get to know Satus Health & Wellness and our approach to care, combining gentle soft tissue therapy, patient education, and individualized treatment."
+title: "About Market Trust Insurance Group | Market Trust Insurance Group"
+description: "Learn about Market Trust Insurance Group, a veteran-owned independent insurance agency serving Colorado individuals and businesses."
 permalink: "/about/"
-preloadImg: '/assets/images/PHOTO_About_000-400w.jpeg'
 ---
 
 {% extends "layouts/base.html" %}
 
 {% block head %}
-    <link rel="stylesheet" href="/assets/css/about.css">
-    {% include "components/local-schema.html" %}
+<link rel="stylesheet" href="/assets/css/about.css">
+{% include "components/local-schema.html" %}
 {% endblock %}
 
 {% block body %}
 
 <!-- ============================================ -->
-<!--                    Hero                      -->
+<!--                     Hero                     -->
 <!-- ============================================ -->
 
-<section id="hero" class="hero">
+<section id="hero" class="hero about off-white">
     <div class="container">
         <div class="inner">
             <div class="content">
 
                 <div class="content__text-wrapper">
+
                     <div class="text-wrapper">
                         <div class="lede">
-                            <span class="eyebrow">About Satus Health & Wellness</span>
-                            <h1>Helping people take a more active role in their care</h1>
+                            <span class="eyebrow">About Market Trust Insurance Group</span>
+                            <h1>A Veteran-Owned Insurance Agency in Colorado</h1>
                         </div>
-                        <p>We believe everyone deserves the opportunity to feel better, live more comfortably, and continue doing the things they love. Our practice brings together hands-on treatment, education, and a commitment to helping patients care for their bodies beyond their appointments.</p>
+
+                        <p>Market Trust is an independent, veteran-owned agency helping Colorado individuals and businesses navigate personal and commercial insurance.</p>
                     </div>
+
                     <div class="button-wrapper">
                         {% set umamiSection = 'Hero' %}
-                        {% include "components/cta-primary--book-an-appointment.html" %}
+                        {% include "components/cta-primary--get-insurance-quote.html" %}
+
+                        {% set umamiSection = 'Hero' %}
+                        {% set ctaCopy = 'Read Our Insurance Insights' %}
+                        {% set ctaLink = '/insights/' %}
+                        {% set primaryIcon = '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="button-icon__primary-icon">
+                            <path d="M19.9999 13.7778V28" />
+                            <path d="M23.5555 20.8887H25.3333" />
+                            <path d="M23.5555 17.3335H25.3333" />
+                            <path d="M27.112 26.2222C27.5834 26.222 28.0353 26.0346 28.3685 25.7012C28.7017 25.3678 28.8889 24.9158 28.8889 24.4444V13.7778C28.8889 13.3064 28.7017 12.8544 28.3685 12.521C28.0353 12.1876 27.5834 12.0002 27.112 12L23.5556 12.0018C22.8658 12.0016 22.1854 12.1667 20 13.7778C17.815 12.1667 17.1342 12.0016 16.4444 12.0018H12.8889C11.907 12.0018 11.1111 12.7978 11.1111 13.7778V24.4444C11.1111 25.4263 11.907 26.2222 12.8889 26.2222H16.4444L20 28L23.5556 26.2222H27.112Z" />
+                            <path d="M14.6666 20.8887H16.4444" />
+                            <path d="M14.6666 17.3335H16.4444" />
+                        </svg>' %}
+                        {% set lightness = '' %}
+                        {% include "components/cta-secondary--button.html" %}
+                    </div>
+
+                    <div class="mission hero-callout">
+                        <h2>Our Mission to Clients</h2>
+                        <p>We believe insurance should come with someone you trust. Our mission is to build lasting relationships with our clients, guide them through important decisions and be there when it matters most.</p>
+                    </div>
+
+                </div>
+
+                <div class="content__image-wrapper">
+                    <div class="image-wrapper">
+                        {% image './src/assets/images/PHOTO_About_000.jpg', 'Union Station in downtown Denver, Colorado', '', 'eager', '(min-width: 992px) 48vw, 100vw', 'high' %}
                     </div>
                 </div>
 
-            </div>
-        </div>
-    </div>    
-</section>
-
-<!-- ============================================ -->
-<!--                Post-Hero: Image              -->
-<!-- ============================================ -->
-
-<section id="post-hero">
-    <div class="container">
-        <div class="inner">
-            <div class="content">
-
-                <div class="image-wrapper">
-                    {% image './src/assets/images/PHOTO_About_000.jpg', 'Close-up of blooming plants with an out-of-focus background', 'img-bg', 'eager', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', 'high' %}
-                </div>
-                
             </div>
         </div>
     </div>
 </section>
 
 <!-- ============================================ -->
-<!--                 Our Approach                 -->
+<!--                    Founders                  -->
 <!-- ============================================ -->
 
-<section id="our-approach">
+<section id="founders">
     <div class="container">
         <div class="inner">
             <div class="content">
 
-                <div class="content__wrapper blurb">
-                    <span class="eyebrow">Our philosophy of care</span>
-
-                    <div class="content__wrapper-inner">
-                        <div class="content__text-wrapper">
-                            <div class="text-wrapper">
-                                <h2>An approach shaped around your well&#8209;being</h2>
-                                <p>Our approach emphasizes gentle treatment, patient education, and respect for each person's physical needs. We want you to understand what's happening during your sessions and develop the knowledge to care for your body between visits.
-                                <br>
-                                <br>Satus Health & Wellness began with soft tissue therapy, but our vision extends further. As the practice grows, we hope to bring together a wider range of affordable therapies, making individualized care accessible to more people with different needs and experiences.</p>
-                            </div>
-                            <div class="button-wrapper">
-                                {% set umamiSection = 'Approach' %}
-                                {% set umamiAction = 'STT' %}
-                                {% set ctaLink = '/services/soft-tissue-therapy/' %}
-                                {% set ctaCopy = 'Learn about Soft Tissue Therapy' %}
-                                {% include "components/cta-secondary--button.html" %}
-                            </div>
-                        </div>
-                        <div class="image-wrapper">
-                            {% image './src/assets/images/PHOTO_About_001.jpg', 'Lead Soft Tissue Therapy practitioner, Kenny Zwick, assisting female patient with proprioceptic reprogramming', 'img-bg', 'lazy', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', '' %}
-                        </div>
+                <div class="content__text-wrapper">
+                    <div class="lede">
+                        <span class="eyebrow">Our Story</span>
+                        <h2>Meet the Founders of Market Trust</h2>
                     </div>
+
+                    <p>Market Trust was founded by Ted Jamison and BJ Casey, a West Point graduate and U.S. Army veteran. Ted brings experience in personal and commercial insurance; and BJ brings experience in operations and business leadership. Together, they lead an independent agency serving the Denver metro area, Colorado Springs, and other communities.</p>
                 </div>
-                
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- ============================================ -->
-<!--                     Team                    -->
-<!-- ============================================ -->
+                <div class="content__founders-wrapper">
 
-<section id="our-team">
-    <div class="container">
-        <div class="inner">
-            <div class="content">
+                    <!-- Ted Jamison -->
+                    <article class="founder-card">
 
-                <div class="content__wrapper split">
-
-                    <div class="content__wrapper-inner">
-                        <div class="content__text-wrapper">
-                            <div class="text-wrapper">
-                                <div class="lede">
-                                    <span class="eyebrow">A personal introduction</span>
-                                    <h2>Treatment starting with the people who care for you</h2>
-                                </div>
-                            </div>
-                            <div class="button-wrapper">
-                                {% set umamiSection = 'How It Works' %}
-                                {% include "components/cta-primary--book-an-appointment.html" %}
+                        <div class="founder-card__image">
+                            <div class="image-wrapper">
+                                {% image './src/assets/images/PHOTO_Founder-TedJamison_000.jpg', 'Ted Jamison, Founder and Principal Broker of Market Trust Insurance Group', '', 'lazy', '(min-width: 992px) 25vw, 90vw', '' %}
                             </div>
                         </div>
-                    </div>
 
-                    <div class="content__wrapper-inner">
-                        <div class="content__card-wrapper">
-                            <div class="card">
-                                <div class="card__team">
-                                    <div class="image-wrapper">
-                                        {% image './src/assets/images/team/PHOTO_Team-KennyZwick_000.jpg', 'Owner of Satus Health & Wellness and Founder of Soft Tissue Therapy, Kenny Zwick', 'img-bg', 'lazy', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', '' %}
-                                    </div>
-                                    <div class="card__name-title">
-                                        <h3 class="name">Kenny Zwick</h3>
-                                        <h4 class="title">Owner of Satus Health & Wellness & Founder of Soft Tissue Therapy</h4>
-                                    </div>
-                                    <p>Kenny's background in bodywork began with assisted stretching, yoga, and gua sha. Wanting to take a different approach to the methods available, he began developing his own form of bodywork, now known as soft tissue therapy.
-                                    <br>
-                                    <br>His personal experiences with trauma have also shaped how he approaches patient care. He places particular importance on creating a safe, welcoming environment where people with trauma histories can receive bodywork while maintaining control over their treatment.
-                                    <br>
-                                    <br>Looking ahead, Kenny hopes to expand the practice to include a broader range of accessible, affordable therapies.
-                                    <br>
-                                    <br>Outside of his practice, Kenny is an avid rock climber who also coaches high school students at a local climbing gym. He enjoys spending time outdoors, reading, and exchanging book recommendations with patients.</p>
-                                </div>
+                        <div class="founder-card__content">
+                            <div class="lede">
+                                <h3>Ted Jamison</h3>
+                                <p>Founder &amp; Principal Broker</p>
+                            </div>
+
+                            <p>A Denver native licensed in insurance since 2013, Ted brings experience in personal and commercial insurance to Market Trust. He leads the agency’s sales strategy and works with clients on coverage decisions.</p>
+                        </div>
+
+                    </article>
+
+                    <!-- BJ Casey -->
+                    <article class="founder-card">
+
+                        <div class="founder-card__image">
+                            <div class="image-wrapper">
+                                {% image './src/assets/images/PHOTO_Founder-BJCasey_000.jpg', 'BJ Casey, Founder and Principal Broker of Market Trust Insurance Group', '', 'lazy', '(min-width: 992px) 25vw, 90vw', '' %}
                             </div>
                         </div>
-                    </div>
+
+                        <div class="founder-card__content">
+                            <div class="lede">
+                                <h3>BJ Casey</h3>
+                                <p>Founder &amp; Principal Broker</p>
+                            </div>
+
+                            <p>BJ is a West Point graduate, U.S. Army veteran, and UNC MBA graduate. His background includes operations, marketing, and profit-and-loss leadership roles. At Market Trust, he leads business operations and strategic growth.</p>
+                        </div>
+
+                    </article>
 
                 </div>
-                
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- ============================================ -->
-<!--                    Reviews                   -->
-<!-- ============================================ -->
-
-{% set reviewCategory = "all" %}
-{% set reviewsEyebrow = "Treatment success stories" %}
-{% set reviewsHeading = "Meaningful differences treatment has made" %}
-{% include "sections/reviews.html" %}
-
-<!-- ============================================ -->
-<!--                Apprenticeship                -->
-<!-- ============================================ -->
-
-<section id="apprenticeship">
-    <div class="container">
-        <div class="inner">
-            <div class="content">
-
-                <div class="content__wrapper blurb">
-                    <span class="eyebrow">Soft Tissue Therapy apprenticeship</span>
-
-                    <div class="content__wrapper-inner">
-                        <div class="content__text-wrapper">
-                            <div class="text-wrapper">
-                                <h2>Creating opportunities through teaching and mentorship</h2>
-                                <p>Education has always been an important part of our approach, from helping patients understand their treatment to sharing the knowledge behind the methods we use.
-                                <br>
-                                <br>Our soft tissue therapy apprenticeship is an extension of that commitment, providing an opportunity to learn about the principles and techniques Kenny has developed.</p>
-                            </div>
-                            <div class="button-wrapper">
-                                {% set umamiSection = 'Approach' %}
-                                {% set umamiAction = 'STT' %}
-                                {% set ctaLink = '/services/soft-tissue-therapy/' %}
-                                {% set ctaCopy = 'Learn about Soft Tissue Therapy' %}
-                                {% include "components/cta-secondary--button.html" %}
-                            </div>
-                        </div>
-                        <div class="image-wrapper">
-                            {% image './src/assets/images/PHOTO_About_002.jpg', 'Soft tissue therapist from Satus Health & Wellness assessing a patient’s back pain', 'img-bg', 'lazy', '(max-width: 850px) 720px, (min-width: 601px) 1680px, 1920px', '' %}
-                        </div>
-                    </div>
-                </div>
-                
             </div>
         </div>
     </div>
@@ -207,11 +141,11 @@ preloadImg: '/assets/images/PHOTO_About_000-400w.jpeg'
 <!--                   Prefooter                  -->
 <!-- ============================================ -->
 
-{% set prefooterEyebrow = 'Begin your wellness journey' %}
-{% set prefooterHeading = 'Let’s talk about your care' %}
-{% set prefooterCopy = 'Interested in learning more about our practice or whether soft tissue therapy may be right for you? We’re here to answer your questions and help you decide on your next step.' %}
-{% set pfImgSrc = 'PHOTO_Prefooter.jpg' %}
-{% set pfImgAlt = 'Plant growing with a green, blurred background' %}
+{% set prefooterEyebrow = 'Let Market Trust Help' %}
+{% set prefooterHeading = 'Talk With Market Trust About Your Coverage' %}
+{% set prefooterCopy = 'Have an insurance question, an existing policy to review, or a new coverage need?' %}
+{% set pfImgSrc = 'PHOTO_Prefooter_About.jpg' %}
+{% set pfImgAlt = 'Woman sitting near a window holding her phone, content about her insurance coverage provided through Market Trust Insurance Group' %}
 {% include "sections/prefooter.html" %}
 
 {% endblock %}

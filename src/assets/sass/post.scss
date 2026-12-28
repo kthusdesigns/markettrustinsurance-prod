@@ -1,0 +1,182 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// INSIGHT POST STYLES
+// ─────────────────────────────────────────────────────────────────────────────
+
+/*========================================
+==                Insight Post          ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+   section#single-article {
+      .container {
+         .inner {
+            .content {
+               .article__content-wrapper {
+                  display: flex;
+                  flex-direction: column;
+                  gap: calc(var(--spacing--gutter-standard) * 1.5);
+                  width: 100%;
+                  max-width: 904px;
+                  margin: 0 auto;
+
+                  .article-heading {
+                     display: flex;
+                     flex-direction: column;
+                     gap: calc(var(--spacing--gutter-standard) * 1.5);
+
+                     .article-categories {
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        gap: 0.5rem;
+
+                        >span {
+                           color: var(--color--back-500);
+                           font-size: var(--font-size--body-sm);
+                           font-weight: var(--font-weight--medium);
+                        }
+
+                        .category-tags {
+                           display: flex;
+                           flex-wrap: wrap;
+                           align-items: center;
+                           gap: 0.5rem;
+
+                           span {
+                              padding: 0.5rem 0.75rem;
+                              color: var(--color--white-off);
+                              background-color: var(--color--black-500);
+                              font-size: 0.75rem;
+                              font-weight: var(--font-weight--semibold);
+                              text-transform: uppercase;
+                              letter-spacing: 0.075em;
+                           }
+                        }
+                     }
+                  }
+
+                  .article__image-wrapper {
+                     width: 100%;
+
+                     picture,
+                     img {
+                        position: static;
+                        display: block;
+                        width: 100%;
+                        height: auto;
+                     }
+                  }
+
+                  .article-content {
+                     display: flex;
+                     flex-direction: column;
+                     gap: 1.5rem;
+                     min-width: 0;
+                     overflow-wrap: anywhere;
+
+                     h2,
+                     h3,
+                     h4,
+                     h5,
+                     h6 {
+                        margin-top: 1rem;
+                     }
+
+                     ul,
+                     ol {
+                        padding-left: 1.5rem;
+                     }
+
+                     ul {
+                        list-style-type: disc;
+                     }
+
+                     ol {
+                        list-style-type: decimal;
+                     }
+
+                     a {
+                        color: var(--color--black-500);
+                        font-weight: var(--font-weight--medium);
+                        text-decoration: underline;
+                        text-decoration-color: var(--color--gold-500);
+                        text-decoration-thickness: 0.125rem;
+                        text-underline-offset: 0.125rem;
+                        transition: text-decoration-color var(--transition--standard);
+                     }
+
+                     picture,
+                     img {
+                        display: block;
+                        max-width: 100%;
+                        height: auto;
+                     }
+
+                     figure {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.5rem;
+
+                        figcaption {
+                           color: var(--color--black-350);
+                           font-size: var(--font-size--legal);
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+}
+
+@media screen and (min-width: 992px) {
+   section#single-article {
+      .article-content {
+         a:hover {
+            text-decoration-color: var(--color--gold-300);
+         }
+      }
+   }
+}
+
+/*========================================
+==            Additional Insights       ==
+=========================================*/
+
+@media screen and (min-width: 0px) {
+   section#recent-insights {
+      .container {
+         .inner {
+            .content {
+               padding-bottom: var(--spacing--section-inner-v);
+
+               .content__text-wrapper {
+                  max-width: none;
+                  gap: var(--spacing--heading-text);
+               }
+            }
+         }
+      }
+   }
+}
+
+@media screen and (min-width: 992px) {
+   section#recent-insights {
+      .container {
+         .inner {
+            .content {
+               .content__text-wrapper {
+                  flex-direction: row;
+                  justify-content: space-between;
+                  align-items: end;
+
+                  .button-wrapper {
+                     flex-shrink: 0;
+                  }
+               }
+            }
+         }
+      }
+   }
+}

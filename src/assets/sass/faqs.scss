@@ -42,14 +42,12 @@
                     .accordion {
                         display: flex;
                         flex-direction: column;
-                        gap: var(--spacing--content);
 
                         .accordion__tab {
                             position: relative;
                             display: flex;
                             flex-direction: column;
-                            border: solid 1px var(--color--pine-50);
-                            border-radius: var(--border-radius--24);
+                            border: solid 1px var(--color--white-off);
 
                             * {
                                 cursor: pointer;

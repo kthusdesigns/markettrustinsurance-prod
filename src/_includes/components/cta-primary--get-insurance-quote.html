@@ -1,0 +1,24 @@
+<a href="{{ client.quoteFormUrl }}"
+    class="button primary"
+    data-quote-open
+    aria-haspopup="dialog"
+    aria-controls="quote-lightbox"
+    data-umami-event="{{ page.url | truncate(16, true, '') }}: {{ umamiSection | default('CTA') | truncate(16, true, '') }}: Get Ins Quote">
+
+    <!-- Icon: Primary -->
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="button-icon__primary-icon" aria-hidden="true">
+        <path d="M14.75 28.75C14.2859 28.75 13.8408 28.5656 13.5126 28.2374C13.1844 27.9092 13 27.4641 13 27V13C13 12.5359 13.1844 12.0908 13.5126 11.7626C13.8408 11.4344 14.2859 11.25 14.75 11.25H21.75C22.027 11.2496 22.3013 11.3039 22.5572 11.4099C22.8131 11.5159 23.0455 11.6715 23.241 11.8678L26.3805 15.0073C26.5772 15.2028 26.7333 15.4354 26.8396 15.6916C26.9459 15.9479 27.0004 16.2226 27 16.5V27C27 27.4641 26.8156 27.9092 26.4874 28.2374C26.1592 28.5656 25.7141 28.75 25.25 28.75H14.75Z" />
+        <path d="M21.75 11.25V15.625C21.75 15.8571 21.8422 16.0796 22.0063 16.2437C22.1704 16.4078 22.3929 16.5 22.625 16.5H27" />
+        <path d="M18.25 17.375H16.5" />
+        <path d="M23.5 20.875H16.5" />
+        <path d="M23.5 24.375H16.5" />
+    </svg>
+
+    <!-- Icon: Arrow -->
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="button-icon__arrow" aria-hidden="true">
+        <path d="M13 20H27" />
+        <path d="M20 13L27 20L20 27" />
+    </svg>
+
+    Get an Insurance Quote
+</a>
