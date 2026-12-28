@@ -111,19 +111,6 @@ module.exports = function (eleventyConfig) {
     // ═════════════════════════════════════════════════════════════════════════
 
     /**
-     * Insight Posts Collection
-     * Sorts posts by publication date, newest first.
-     */
-    eleventyConfig.addCollection("insightPosts", function (collectionApi) {
-        return collectionApi.getFilteredByGlob("./src/content/insights/*.md")
-            .sort((a, b) => {
-                const dateA = new Date(a.data.date || a.date);
-                const dateB = new Date(b.data.date || b.date);
-                return dateB - dateA;
-            });
-    });
-
-    /**
      * Recent Insight Posts Filter
      * Returns recent posts excluding the current article.
      */

@@ -1,97 +1,43 @@
 {% set businessId = client.domain + "/#business" %}
-{% set personId = client.domain + "/#kenny-zwick" %}
 {% set websiteId = client.domain + "/#website" %}
 {% set pageId = client.domain + page.url + "#webpage" %}
 
-{% set breadcrumbName = title %}
-{% set breadcrumbParentName = "" %}
-{% set breadcrumbParentUrl = "" %}
-
-{% if page.url == "/about/" %}
-    {% set breadcrumbName = "About" %}
-{% elif page.url == "/about/soft-tissue-therapy-apprenticeship/" %}
-    {% set breadcrumbName = "Soft tissue therapy apprenticeship" %}
-    {% set breadcrumbParentName = "About" %}
-    {% set breadcrumbParentUrl = "/about/" %}
-{% elif page.url == "/services/soft-tissue-therapy/" %}
-    {% set breadcrumbName = "Soft tissue therapy" %}
-{% elif page.url == "/education/" %}
-    {% set breadcrumbName = "Education" %}
-{% elif contentType == "education-post" %}
-    {% set breadcrumbParentName = "Education" %}
-    {% set breadcrumbParentUrl = "/education/" %}
-{% elif page.url == "/contact/" %}
-    {% set breadcrumbName = "Contact" %}
-{% elif page.url == "/privacy-policy/" %}
-    {% set breadcrumbName = "Privacy policy" %}
-{% elif page.url == "/terms-of-use/" %}
-    {% set breadcrumbName = "Terms of use" %}
-{% endif %}
-
+<!-- Insurance agency and webpage structured data -->
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@graph": [
         {
-            "@type": "LocalBusiness",
+            "@type": "InsuranceAgency",
             "@id": {{ businessId | dump | safe }},
-            "name": "Satus Health & Wellness",
-            "legalName": {{ client.name | dump | safe }},
-            "description": "Satus Health & Wellness provides personalized soft tissue therapy, movement-focused techniques, and patient education to help address muscle tension, discomfort, and restricted mobility.",
+            "name": {{ client.name | dump | safe }},
+            "description": "Veteran-owned independent insurance agency serving Colorado individuals, families, and businesses.",
             "url": {{ (client.domain + "/") | dump | safe }},
             "logo": {{ (client.domain + "/assets/svgs/LOGO_Primary_FullColor.svg") | dump | safe }},
             "telephone": {{ client.phoneForTel | dump | safe }},
             "email": {{ client.email | dump | safe }},
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": {{ (client.address.lineOne + ", " + client.address.lineTwo) | dump | safe }},
-                "addressLocality": {{ client.address.city | dump | safe }},
-                "addressRegion": {{ client.address.state | dump | safe }},
-                "postalCode": {{ client.address.zip | dump | safe }},
-                "addressCountry": "US"
+            "areaServed": {
+                "@type": "State",
+                "name": "Colorado"
             },
-            "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 39.56352,
-                "longitude": -104.8647372
-            },
-            "hasMap": {{ client.address.mapLink | dump | safe }},
-            "areaServed": [
+            "founder": [
                 {
-                    "@type": "City",
-                    "name": "Centennial, Colorado"
+                    "@type": "Person",
+                    "name": "Ted Jamison"
                 },
                 {
-                    "@type": "City",
-                    "name": "Englewood, Colorado"
-                },
-                {
-                    "@type": "AdministrativeArea",
-                    "name": "Denver metropolitan area, Colorado"
+                    "@type": "Person",
+                    "name": "BJ Casey"
                 }
             ],
-            "founder": {
-                "@id": {{ personId | dump | safe }}
-            },
             "sameAs": [
-                {% for platform, url in client.socials %}
-                    {{ url | dump | safe }}{% if not loop.last %},{% endif %}
-                {% endfor %}
+                {{ client.socials.google | dump | safe }}
             ]
-        },
-        {
-            "@type": "Person",
-            "@id": {{ personId | dump | safe }},
-            "name": "Kenny Zwick",
-            "jobTitle": "Owner and soft tissue therapy practitioner",
-            "worksFor": {
-                "@id": {{ businessId | dump | safe }}
-            }
         },
         {
             "@type": "WebSite",
             "@id": {{ websiteId | dump | safe }},
-            "name": "Satus Health & Wellness",
+            "name": {{ client.name | dump | safe }},
             "url": {{ (client.domain + "/") | dump | safe }},
             "inLanguage": "en-US",
             "publisher": {
@@ -99,7 +45,7 @@
             }
         },
         {
-            "@type": "WebPage",
+            "@type": "{% if page.url == '/about/' %}AboutPage{% elif page.url == '/contact/' %}ContactPage{% elif page.url == '/insights/' %}CollectionPage{% else %}WebPage{% endif %}",
             "@id": {{ pageId | dump | safe }},
             "url": {{ (client.domain + page.url) | dump | safe }},
             "name": {{ title | dump | safe }},
@@ -111,54 +57,21 @@
             "about": {
                 "@id": {{ businessId | dump | safe }}
             }
-            {% if page.url == "/services/soft-tissue-therapy/" %},
-            "mainEntity": {
-                "@id": {{ (client.domain + "/services/soft-tissue-therapy/#service") | dump | safe }}
-            }
-            {% endif %}
         }
-        {% if page.url != "/" %},
-        {
-            "@type": "BreadcrumbList",
-            "@id": {{ (client.domain + page.url + "#breadcrumb") | dump | safe }},
-            "itemListElement": [
-                {
-                    "@type": "ListItem",
-                    "position": 1,
-                    "name": "Home",
-                    "item": {{ (client.domain + "/") | dump | safe }}
-                }
-                {% if breadcrumbParentName %},
-                {
-                    "@type": "ListItem",
-                    "position": 2,
-                    "name": {{ breadcrumbParentName | dump | safe }},
-                    "item": {{ (client.domain + breadcrumbParentUrl) | dump | safe }}
-                }
-                {% endif %},
-                {
-                    "@type": "ListItem",
-                    "position": {% if breadcrumbParentName %}3{% else %}2{% endif %},
-                    "name": {{ breadcrumbName | dump | safe }},
-                    "item": {{ (client.domain + page.url) | dump | safe }}
-                }
-            ]
-        }
-        {% endif %}
-        {% if page.url == "/services/soft-tissue-therapy/" %},
+        {% if page.url == "/personal-insurance/" or page.url == "/business-insurance/" %},
         {
             "@type": "Service",
-            "@id": {{ (client.domain + "/services/soft-tissue-therapy/#service") | dump | safe }},
-            "name": "Soft tissue therapy",
-            "serviceType": "Soft tissue therapy",
-            "description": "Personalized soft tissue therapy combining manual techniques, guided movement, and patient education.",
-            "url": {{ (client.domain + "/services/soft-tissue-therapy/") | dump | safe }},
+            "@id": {{ (client.domain + page.url + "#service") | dump | safe }},
+            "name": "{% if page.url == '/personal-insurance/' %}Personal Insurance{% else %}Business Insurance{% endif %}",
+            "serviceType": "{% if page.url == '/personal-insurance/' %}Personal Insurance{% else %}Commercial Insurance{% endif %}",
+            "description": {{ description | dump | safe }},
+            "url": {{ (client.domain + page.url) | dump | safe }},
             "provider": {
                 "@id": {{ businessId | dump | safe }}
             },
             "areaServed": {
-                "@type": "AdministrativeArea",
-                "name": "Denver metropolitan area, Colorado"
+                "@type": "State",
+                "name": "Colorado"
             }
         }
         {% endif %}

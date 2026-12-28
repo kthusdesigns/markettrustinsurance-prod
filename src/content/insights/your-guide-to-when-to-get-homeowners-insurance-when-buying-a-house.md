@@ -3,7 +3,7 @@ title: Your Guide to When to Get Homeowners Insurance When Buying a House
 categories:
   - home-insurance
 image: /assets/images/insights/your-guide-to-when-to-get-homeowners-insurance-when-buying-a-house.jpg
-imageAlt: Man filling out Homeownwers Insurance policy
+imageAlt: Man filling out Homeowners Insurance policy
 contentType: insight-post
 date: 2025-04-29T19:44:38-07:00
 time: 19:24:38

@@ -10,7 +10,7 @@ time: 19:50:12
 ---
 I was recently asked this question by one of our clients, and thought I would share the answer here for our readers.
 
-[There are a lot of things](/2020/12/15/will-credit-rating-change-insurance-rates/) that go into homeowners and auto insurance rates, one of them being credit. I’ve heard a lot of complaints from people who don’t like the fact that insurance companies use credit in their underwriting.
+[There are a lot of things](/2020/12/15/will-my-credit-rating-change-my-insurance-rates/) that go into homeowners and auto insurance rates, one of them being credit. I’ve heard a lot of complaints from people who don’t like the fact that insurance companies use credit in their underwriting.
 
 Some people have absolutely no idea that it’s used in the rate at all.
 

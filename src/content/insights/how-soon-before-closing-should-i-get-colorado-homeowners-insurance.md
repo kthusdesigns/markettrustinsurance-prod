@@ -3,7 +3,7 @@ title: How Soon Before Closing Should I Get Colorado Homeowners Insurance?
 categories:
   - home-insurance
 image: /assets/images/insights/how-soon-before-closing-should-i-get-florida-homeowners-insurance.jpg
-imageAlt: Man filing out home insurance policy paperwork
+imageAlt: Man filling out home insurance policy paperwork
 contentType: insight-post
 date: 2025-04-29T19:32:31-07:00
 time: 19:37:31
@@ -24,4 +24,4 @@ Given that the annual premium you pay for your Colorado Homeowners Insurance is 
 
 To determine how much dwelling coverage is required, the following question must be asked – If the house is totally destroyed, how much will it cost to rebuilt it.  Hence, Insurance companies require that a Replacement Cost Estimator be used to determine the REPLACEMENT COST of the property.  In addition, lenders insist that the policy must cover the dwelling for an amount equal to 100% of its replacement cost.  Don’t worry, your insurance agent will guide you in this process.  However, now you will understand when they tell you that they can’t simply insure the property for an amount equal to the loan value or some other figure.  With regards to your personal property, you have a lot more flexibility.  Because the personal property is not used as collateral when issuing a mortgage lenders do not require you to have insurance for your personal property.  However, be thoughtful before deciding to forego coverage for all your belongings.  The cost of replacing items you have accumulated over the years can be substantial.
 
-When you are preparing to buy a home, you have a lot of things to take care of.  Let the experts at [Market Trust Insurance Group of Littleton, Colorado](/personal-insurance-quote/?lob=Home) assist you with the details of securing insurance.  We’ll make it easier for you to have a great experience – and to ensure you’re protected for whatever the future my bring!
+When you are preparing to buy a home, you have a lot of things to take care of.  Let the experts at [Market Trust Insurance Group of Littleton, Colorado](https://quoteforms.app/market-trust-insurance-group/forms/a30af30c-fb57-41d5-a77e-9091f16aa3f2/respond) assist you with the details of securing insurance.  We’ll make it easier for you to have a great experience – and to ensure you’re protected for whatever the future my bring!

@@ -1,28 +1,360 @@
-# -------------------------
-# PAGE-SPECIFIC 301 REDIRECTS
-# -------------------------
-
-/apprenticeship   /about/soft-tissue-therapy-apprenticeship/   301!
-/apprenticeship/  /about/soft-tissue-therapy-apprenticeship/   301!
-
-/scheduling       /contact/                                    301!
-/scheduling/      /contact/                                    301!
+# =========================================
+# MARKET TRUST INSURANCE GROUP
+# WordPress to Eleventy Migration
+# =========================================
 
 
-# -------------------------
-# CANONICAL DOMAIN REDIRECTS
-# -------------------------
+# -----------------------------------------
+# Personal Insurance
+# -----------------------------------------
 
-# Staging preview → production apex
-https://satushealthwellness-stg.netlify.app/* https://satushealthwellness.com/:splat 301!
+/auto-insurance/specialty-auto-insurance/ /personal-insurance/#specialty-vehicle-insurance 301
+/auto-insurance/ /personal-insurance/#auto-insurance 301
+/auto-insurance/* /personal-insurance/#auto-insurance 301
 
-# Preserve existing alternate preview rule.
-# Intentionally do not redirect satushealthwellness-prod.netlify.app.
-https://satushealthwellness-production.netlify.app/* https://satushealthwellness.com/:splat 301!
+/personal-insurance/home-insurance/ /personal-insurance/#homeowners-insurance 301
+/personal-insurance/home-insurance/property-insurance/ /personal-insurance/#homeowners-insurance 301
+/personal-insurance/home-insurance/homeowners-liability/ /personal-insurance/#homeowners-insurance 301
+/personal-insurance/home-insurance/identity-theft/ /personal-insurance/#identity-theft-insurance 301
+/personal-insurance/home-insurance/scheduled-property-insurance/ /personal-insurance/#scheduled-property-insurance 301
 
-# www → apex
-https://www.satushealthwellness.com/* https://satushealthwellness.com/:splat 301!
+/personal-insurance/earthquake-insurance/ /personal-insurance/#earthquake-insurance 301
+/personal-insurance/condo-insurance/ /personal-insurance/#condo-insurance 301
+/personal-insurance/private-client/ /personal-insurance/#private-client-insurance 301
+/personal-insurance/recreational-vehicle-insurance/ /personal-insurance/#rv-insurance 301
+/personal-insurance/landlords-insurance/ /personal-insurance/#landlord-insurance 301
+/personal-insurance/rental-reimbursement/ /personal-insurance/#auto-insurance 301
+/personal-insurance/renters-insurance/ /personal-insurance/#renters-insurance 301
+/personal-insurance/specialty-dwelling-insurance/ /personal-insurance/#specialty-dwelling-insurance 301
+/personal-insurance/special-event-insurance/ /personal-insurance/#special-event-insurance 301
+/personal-insurance/boat-insurance/ /personal-insurance/#boat-insurance 301
 
-# HTTP → HTTPS apex
-http://satushealthwellness.com/* https://satushealthwellness.com/:splat 301!
-http://www.satushealthwellness.com/* https://satushealthwellness.com/:splat 301!
+/motorcycle-insurance/ /personal-insurance/#motorcycle-insurance 301
+/powersports-insurance/ /personal-insurance/#powersports-insurance 301
+/umbrella-insurance/ /personal-insurance/#umbrella-insurance 301
+/golf-cart-insurance/ /personal-insurance/#golf-cart-insurance 301
+/flood-insurance/ /personal-insurance/#flood-insurance 301
+/private-client/ /personal-insurance/#private-client-insurance 301
+/pet-health/ /personal-insurance/ 301
+
+/life-insurance/ /personal-insurance/ 301
+/life-insurance/* /personal-insurance/ 301
+
+# Remaining legacy personal insurance coverage pages
+/personal-insurance/* /personal-insurance/ 301
+
+
+# -----------------------------------------
+# Core Commercial Insurance
+# -----------------------------------------
+
+/commercial-insurance/ /business-insurance/ 301
+/commercial-property/ /business-insurance/#commercial-property-insurance 301
+/business-insurance/business-owners-policy/ /business-insurance/#business-owners-policy 301
+/business-insurance/commercial-package-insurance/ /business-insurance/#business-owners-policy 301
+/business-insurance/commercial-umbrella-insurance/ /business-insurance/#commercial-umbrella-insurance 301
+/business-insurance/workers-compensation-insurance/ /business-insurance/#workers-compensation-insurance 301
+/business-insurance/commercial-auto-insurance/ /business-insurance/#commercial-auto-insurance 301
+/business-insurance/general-liability-insurance/ /business-insurance/#general-liability-insurance 301
+/business-insurance/commercial-property-insurance/ /business-insurance/#commercial-property-insurance 301
+/business-insurance/professional-liability-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/builders-risk-insurance/ /business-insurance/#contractors-and-construction 301
+/business-insurance/cannabis-insurance/ /business-insurance/#specialized-and-emerging-operations 301
+/business-insurance/contractors-insurance/ /business-insurance/#contractors-and-construction 301
+/business-insurance/commercial-trucking-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/cargo-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/farm-crop-insurance/ /business-insurance/#farm-and-crop-insurance 301
+/business-insurance/videographer-insurance/ /business-insurance/#technology-creative-and-community-organizations 301
+/business-insurance/restaurant-insurance/ /business-insurance/#food-beverage-and-hospitality 301
+
+
+# -----------------------------------------
+# Industry-Specific Insurance
+# -----------------------------------------
+
+/industries/ /business-insurance/#industry-specific-insurance 301
+/contractors/ /business-insurance/#contractors-and-construction 301
+/business-insurance/industries/ /business-insurance/#industry-specific-insurance 301
+
+/business-insurance/industries/cargo-insurance-and-freight-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/industries/accounting-firm-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/industries/car-dealership-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/industries/catering-insurance/ /business-insurance/#food-beverage-and-hospitality 301
+/business-insurance/industries/cleaning-business-insurance/ /business-insurance/#contractors-and-construction 301
+/business-insurance/industries/construction-insurance/ /business-insurance/#contractors-and-construction 301
+/business-insurance/industries/consulting-firm-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/industries/financial-institution-insurance/ /business-insurance/#specialized-and-emerging-operations 301
+/business-insurance/industries/food-truck-insurance/ /business-insurance/#food-beverage-and-hospitality 301
+/business-insurance/industries/fleet-insurance/ /business-insurance/#commercial-auto-insurance 301
+/business-insurance/industries/handyman-insurance/ /business-insurance/#contractors-and-construction 301
+/business-insurance/industries/garage-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/industries/healthcare-facility-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/industries/doctors-nurses-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/industries/dental-practice-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/industries/insurance-for-arborists/ /business-insurance/#contractors-and-construction 301
+/business-insurance/industries/law-firm-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/industries/non-profit-insurance/ /business-insurance/#technology-creative-and-community-organizations 301
+/business-insurance/industries/personal-trainer-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/industries/pool-spa-insurance/ /business-insurance/#contractors-and-construction 301
+/business-insurance/industries/real-estate-business-insurance/ /business-insurance/#retail-property-and-manufacturing 301
+/business-insurance/industries/limousine-services-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/industries/livestock-insurance/ /business-insurance/#livestock-equine-and-farm-liability 301
+/business-insurance/industries/liquor-liability-insurance/ /business-insurance/#food-beverage-and-hospitality 301
+/business-insurance/industries/maintenance-contractors-insurance/ /business-insurance/#contractors-and-construction 301
+/business-insurance/industries/manufacturing-insurance/ /business-insurance/#retail-property-and-manufacturing 301
+/business-insurance/industries/media-advertising-insurance/ /business-insurance/#technology-creative-and-community-organizations 301
+/business-insurance/industries/medical-malpractice-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/industries/specialty-trade-contractors-insurance/ /business-insurance/#contractors-and-construction 301
+/business-insurance/industries/retail-business-insurance/ /business-insurance/#retail-property-and-manufacturing 301
+/business-insurance/industries/self-storage-insurance/ /business-insurance/#retail-property-and-manufacturing 301
+/business-insurance/industries/technology-services-insurance/ /business-insurance/#technology-creative-and-community-organizations 301
+/business-insurance/industries/tractor-insurance/ /business-insurance/#farm-property-and-vehicles 301
+/business-insurance/industries/tow-trucks-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/industries/uber-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/industries/veterinary-insurance/ /business-insurance/#professional-and-health-care-services 301
+
+
+# -----------------------------------------
+# Additional Commercial Coverages
+# -----------------------------------------
+
+/business-insurance/coverages/commercial-real-estate-insurance/ /business-insurance/#retail-property-and-manufacturing 301
+/business-insurance/coverages/errors-and-omissions-insurance/ /business-insurance/#professional-and-health-care-services 301
+/business-insurance/coverages/office-insurance/ /business-insurance/#retail-property-and-manufacturing 301
+/business-insurance/coverages/shipping-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/coverages/small-business-insurance/ /business-insurance/#business-owners-policy 301
+/business-insurance/coverages/storage-insurance/ /business-insurance/#retail-property-and-manufacturing 301
+/business-insurance/coverages/technology-insurance/ /business-insurance/#technology-creative-and-community-organizations 301
+/business-insurance/coverages/trailer-insurance/ /business-insurance/#transportation-and-automotive 301
+/business-insurance/coverages/transportation-insurance/ /business-insurance/#transportation-and-automotive 301
+
+# Remaining legacy business insurance pages, including employee benefits
+/business-insurance/* /business-insurance/ 301
+
+
+# -----------------------------------------
+# Agricultural Insurance
+# -----------------------------------------
+
+/farm-insurance/ /business-insurance/#agricultural-coverage 301
+/farm-insurance/crop-insurance/ /business-insurance/#farm-and-crop-insurance 301
+/farm-insurance/equine-insurance/ /business-insurance/#livestock-equine-and-farm-liability 301
+/farm-insurance/farm-equipment-insurance/ /business-insurance/#farm-property-and-vehicles 301
+/farm-insurance/farm-dwelling-insurance/ /business-insurance/#farm-property-and-vehicles 301
+/farm-insurance/farm-auto-insurance/ /business-insurance/#farm-property-and-vehicles 301
+/farm-insurance/farm-owners-insurance/ /business-insurance/#farm-and-crop-insurance 301
+/farm-insurance/farm-livestock-insurance/ /business-insurance/#livestock-equine-and-farm-liability 301
+/farm-insurance/farm-structures-insurance/ /business-insurance/#farm-property-and-vehicles 301
+/farm-insurance/farm-umbrella-insurance/ /business-insurance/#livestock-equine-and-farm-liability 301
+/farm-insurance/farm-liability-insurance/ /business-insurance/#livestock-equine-and-farm-liability 301
+/farm-insurance/* /business-insurance/ 301
+
+
+# -----------------------------------------
+# Specialty Insurance
+# -----------------------------------------
+
+/specialty/commercial-property/ /business-insurance/#commercial-property-insurance 301
+/specialty/workers-compensation/ /business-insurance/#workers-compensation-insurance 301
+/specialty/commercial-auto/ /business-insurance/#commercial-auto-insurance 301
+/specialty/restaurants-hospitality/ /business-insurance/#food-beverage-and-hospitality 301
+/specialty/contractors-trades/ /business-insurance/#contractors-and-construction 301
+/specialty/transportation-logistics/ /business-insurance/#transportation-and-automotive 301
+/specialty/manufacturing-distribution/ /business-insurance/#retail-property-and-manufacturing 301
+/specialty/real-estate-investors-reits/ /business-insurance/#retail-property-and-manufacturing 301
+/specialty/general-liability/ /business-insurance/#general-liability-insurance 301
+
+/specialty/ /business-insurance/ 301
+/specialty/* /business-insurance/ 301
+/specialty-category/* /business-insurance/ 301
+
+
+# -----------------------------------------
+# Former Quote Forms
+# -----------------------------------------
+
+/adult-foster-care-insurance-quote/ / 301
+/boat-quote/ / 301
+/auto-quote/ / 301
+/business-insurance-quote/ / 301
+/commercial-auto-quote/ / 301
+/construction-quote/ / 301
+/equine-quote/ / 301
+/flood-quote/ / 301
+/home-quote/ / 301
+/quick-quote/ / 301
+/jewelry-quote/ / 301
+/life-quote/ / 301
+/non-profit-insurance-quote/ / 301
+/non-profit-insurance-quote/* / 301
+/motorcycle-quote/ / 301
+/pollution-insurance-quote/ / 301
+/religious-organization-insurance-quote/ / 301
+/religious-organization-insurance-quote/* / 301
+/renters-quote/ / 301
+/school-insurance-quote/ / 301
+/school-insurance-quote/* / 301
+/quotes/ / 301
+/land-quote/ / 301
+/trucking-quote/ / 301
+/trucking-insurance-calculator/ / 301
+/golf-cart-insurance-quote/ / 301
+/medicare-quote/ / 301
+/personal-insurance-quote/ / 301
+/send/ / 301
+
+
+# -----------------------------------------
+# Service Center
+# -----------------------------------------
+
+/service/ /contact/ 301
+/contact-us/ /contact/ 301
+/claim/ /contact/?s=report-a-claim 301
+/claim/* /contact/?s=report-a-claim 301
+/support/ /contact/?s=get-in-touch 301
+/account-review/ /contact/?s=get-in-touch 301
+/account-review-business/ /contact/?s=get-in-touch 301
+/aor/ /contact/?s=get-in-touch 301
+/contractor-renewal/ /contact/?s=get-in-touch 301
+/coi-requirements/ /contact/?s=get-in-touch 301
+/changemortgagee/ /contact/?s=get-in-touch 301
+/loss-runs-request/ /contact/?s=get-in-touch 301
+/media-inquiries/ /contact/?s=get-in-touch 301
+/mvr-request/ /contact/?s=get-in-touch 301
+/subcontractor-coi/ /contact/?s=get-in-touch 301
+/subcontractor-coi/* /contact/?s=get-in-touch 301
+/property-application/ /contact/?s=get-in-touch 301
+/certificate-of-insurance/ /contact/?s=get-in-touch 301
+/sms/ /contact/?s=get-in-touch 301
+/referrals/ /contact/?s=get-in-touch 301
+/make-a-payment/ /contact/?s=get-in-touch 301
+
+
+# -----------------------------------------
+# Frequently Asked Questions
+# -----------------------------------------
+
+/faqs/ /#accordions 301
+/faq-items/ /#accordions 301
+
+# General insurance and service FAQs
+/faq-items/what-happens-if-i-need-to-make-changes-to-my-policy/ /contact/?s=get-in-touch 301
+/faq-items/what-should-i-do-if-i-need-to-file-a-claim-2/ /contact/?s=report-a-claim 301
+/faq-items/how-do-i-file-a-claim-with-my-professional-liability-insurance/ /contact/?s=report-a-claim 301
+/faq-items/how-do-i-file-a-claim-under-my-environmental-liability-insurance-policy/ /contact/?s=report-a-claim 301
+/faq-items/how-do-i-file-a-claim-on-my-builders-risk-insurance-policy/ /contact/?s=report-a-claim 301
+/faq-items/what-should-i-do-if-i-need-to-file-a-garage-liability-claim/ /contact/?s=report-a-claim 301
+/faq-items/how-do-i-file-a-claim-for-a-commercial-crime-loss/ /contact/?s=report-a-claim 301
+/faq-items/what-should-i-do-if-a-claim-is-filed-against-my-business/ /contact/?s=report-a-claim 301
+/faq-items/what-should-i-do-if-i-receive-a-claim/ /contact/?s=report-a-claim 301
+/faq-items/what-happens-in-the-event-of-a-claim/ /contact/?s=report-a-claim 301
+/faq-items/when-should-i-file-a-claim/ /contact/?s=report-a-claim 301
+/faq-items/what-information-do-i-need-to-provide-to-get-a-quote/ / 301
+/faq-items/whats-the-timeframe-to-get-a-quote-and-be-covered/ / 301
+/faq-items/how-do-i-lower-my-insurance/ /#accordions 301
+/faq-items/how-do-i-know-if-im-getting-a-good-deal-on-my-insurance/ /#accordions 301
+
+# Personal insurance FAQs
+/faq-items/is-my-insurance-rate-impacted-by-my-personal-driving-record/ /personal-insurance/#auto-insurance 301
+/faq-items/can-i-cancel-my-policy-before-it-expires-if-i-dont-want-to-renew/ /personal-insurance/#accordions 301
+/faq-items/ive-been-driving-for-10-years-why-is-my-rate-so-high/ /personal-insurance/#auto-insurance 301
+/faq-items/how-long-will-a-claim-affect-my-premium/ /personal-insurance/#auto-insurance 301
+/faq-items/why-do-i-need-uninsured-motorist-coverage-isnt-it-a-law-that-everyone-has-to-have-insurance/ /personal-insurance/#auto-insurance 301
+/faq-items/will-my-auto-insurance-cover-other-drivers/ /personal-insurance/#accordions 301
+/faq-items/does-my-auto-insurance-cover-a-rental-car/ /personal-insurance/#accordions 301
+/faq-items/can-i-cancel-my-insurance-policy-before-it-expires/ /personal-insurance/#accordions 301
+/faq-items/what-is-med-pay-do-i-need-it/ /personal-insurance/#auto-insurance 301
+/faq-items/will-my-auto-insurance-cover-other-drivers-2/ /personal-insurance/#accordions 301
+
+# FAQ categories
+/faq_category/claims/ /contact/?s=report-a-claim 301
+/faq_category/insurance/ /#accordions 301
+/faq_category/workers-compensation/ /business-insurance/#workers-compensation-insurance 301
+/faq_category/commercial-auto/ /business-insurance/#commercial-auto-insurance 301
+/faq_category/commercial-property/ /business-insurance/#commercial-property-insurance 301
+/faq_category/commercial-umbrella/ /business-insurance/#commercial-umbrella-insurance 301
+/faq_category/business-owners-policy/ /business-insurance/#business-owners-policy 301
+/faq_category/commercial-package-policy/ /business-insurance/#business-owners-policy 301
+
+# Remaining commercial FAQs
+/faq-items/* /business-insurance/ 301
+/faq_category/* /business-insurance/ 301
+
+
+# -----------------------------------------
+# General Pages and Team
+# -----------------------------------------
+
+/products/ /#find-coverage 301
+/reviews/ /#reviews 301
+/team/ /about/#founders 301
+/team/* /about/#founders 301
+/agency-role/* /about/#founders 301
+/cookie-policy/ /privacy-policy/ 301
+
+
+# -----------------------------------------
+# Service Areas and Locations
+# -----------------------------------------
+
+/states/ / 301
+/states/* / 301
+/locations/ /contact/ 301
+/locations/* /contact/ 301
+/locations-category/* /contact/ 301
+/office-location/* /contact/ 301
+
+
+# -----------------------------------------
+# Insights and Archives
+# -----------------------------------------
+
+/blog/ /insights/ 301
+/common-insurance-terms/ /insights/ 301
+/insurance-dictionary/ /insights/ 301
+/category/* /insights/ 301
+/tag/* /insights/ 301
+
+
+# -----------------------------------------
+# Migrated Insight Posts
+# -----------------------------------------
+
+/2020/12/15/will-credit-rating-change-insurance-rates/ /2020/12/15/will-my-credit-rating-change-my-insurance-rates/ 301
+/2020/12/15/auto-insurance-rates-keep-going-even-though-car-keeps-getting-older/ /2020/12/15/why-do-my-auto-insurance-rates-keep-going-up-even-though-my-car-keeps-getting-older/ 301
+/2025/04/29/which-florida-home-improvement-projects-will-most-increase-your-property-value/ /2025/04/29/which-colorado-home-improvement-projects-will-most-increase-your-property-value/ 301
+/2025/04/29/how-soon-before-closing-should-i-get-florida-homeowners-insurance/ /2025/04/29/how-soon-before-closing-should-i-get-colorado-homeowners-insurance/ 301
+
+
+# -----------------------------------------
+# Legacy Sitemaps
+# -----------------------------------------
+
+/sitemap/ /sitemap.xml 301
+/sitemap_index.xml /sitemap.xml 301
+/agency_role-sitemap.xml /sitemap.xml 301
+/avada_faq-sitemap.xml /sitemap.xml 301
+/category-sitemap.xml /sitemap.xml 301
+/faq_category-sitemap.xml /sitemap.xml 301
+/geo-sitemap.xml /sitemap.xml 301
+/office_location-sitemap.xml /sitemap.xml 301
+/page-sitemap.xml /sitemap.xml 301
+/post-sitemap.xml /sitemap.xml 301
+/post_tag-sitemap.xml /sitemap.xml 301
+/specialty-category-sitemap.xml /sitemap.xml 301
+/specialty-sitemap.xml /sitemap.xml 301
+/team-sitemap.xml /sitemap.xml 301
+/wpseo_locations-sitemap.xml /sitemap.xml 301
+/wpseo_locations_category-sitemap.xml /sitemap.xml 301
+
+
+# -----------------------------------------
+# Canonical Domain Redirects
+# Uncomment at production cutover
+# -----------------------------------------
+
+# https://markettrustinsurance-prod.netlify.app/* https://markettrustinsurance.com/:splat 301!
+# https://www.markettrustinsurance.com/* https://markettrustinsurance.com/:splat 301!
+# http://markettrustinsurance.com/* https://markettrustinsurance.com/:splat 301!
+# http://www.markettrustinsurance.com/* https://markettrustinsurance.com/:splat 301!
