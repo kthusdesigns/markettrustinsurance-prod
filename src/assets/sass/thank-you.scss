@@ -11,19 +11,21 @@
 
 @media screen and (min-width: 0px) {
    section#thank-you {
-      padding-top: calc(var(--spacing--section-v) * 1.5);
-
       .container {
          .inner {
             grid-template-columns: repeat(1, 1fr);
 
             .content {
-               max-width: 600px;
+               max-width: 800px;
                min-height: unset;
                margin: 0 auto;
                display: grid;
                grid-template-columns: repeat(1, 1fr);
                gap: 1.5rem;
+
+               .content__text-wrapper {
+                  align-items: center;
+               }
 
                span.eyebrow {
                   align-self: center;
