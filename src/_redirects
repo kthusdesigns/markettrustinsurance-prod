@@ -354,7 +354,7 @@
 # Uncomment at production cutover
 # -----------------------------------------
 
-# https://markettrustinsurance-prod.netlify.app/* https://markettrustinsurance.com/:splat 301!
-# https://www.markettrustinsurance.com/* https://markettrustinsurance.com/:splat 301!
-# http://markettrustinsurance.com/* https://markettrustinsurance.com/:splat 301!
-# http://www.markettrustinsurance.com/* https://markettrustinsurance.com/:splat 301!
+https://markettrustinsurance-prod.netlify.app/* https://markettrustinsurance.com/:splat 301!
+https://www.markettrustinsurance.com/* https://markettrustinsurance.com/:splat 301!
+http://markettrustinsurance.com/* https://markettrustinsurance.com/:splat 301!
+http://www.markettrustinsurance.com/* https://markettrustinsurance.com/:splat 301!
